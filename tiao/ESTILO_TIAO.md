@@ -11,13 +11,17 @@ Um personagem fixo, **Tião**, vive "bicos" e confusões. Episódios de ~3 min, 
   · Lia (criança, ainda sem voz; usar voz feminina jovem +3,2 semitons) · Pipoca (cachorro) · Pombo · **Bicicleta dourada** (Ep.2, personagem com olhos, sino e asas).
 - Cada fala = 1 chamada (`audio_synthesize`, ~US$ 0,00005/fala). Duas gerações do mesmo texto soam diferentes: gerar uma vez e guardar.
 
-## 2. Fórmula de episódio
-1. **Gancho** (0–12 s): Tião já em apuros (ex.: preso numa árvore) + pergunta/frase que prende. Música triste/sparsa.
-2. **Título** em card grande ("EP. 2 · A BICICLETA FUGITIVA") + apresentação "Fala, galera! Eu sou o Tião…".
-3. **3–5 "planos/bicos"**, cada um: cartaz (`PLANO n/3`) → plano ridículo → deu errado de um jeito visual → fala curta de vizinho (Neide/Zé/Marcão) → onomatopeia.
-4. **Virada emocional** (pôr do sol, música baixa): o Tião entende algo e a "vilã" vira amiga.
-5. **Teaser absurdo** (asas, pombo) + "Se inscreve pra ver…" + end card (EP. n+1 EM BREVE).
-Ritmo: nova câmera a cada 1,5–3 s; gag visual a cada ~10 s; falas ≤ 7 s.
+## 2. Fórmula de episódio (REVISADA após feedback do Maicon no Ep.2)
+**Lição do Ep.2:** a animação/estilo foi aprovada, mas a história foi rejeitada ("não entendi o contexto, ficou bagunçado, por que o cara corre atrás da bicicleta?"). Uma sequência de gags soltas NÃO prende. O episódio precisa de **história com sentido**:
+1. **Querer claro nos primeiros 10 s**: o espectador entende SOZINHO (sem ter visto outros episódios) o que o Tião quer e por quê (ex.: precisa de R$ 200 → vaga de entregador).
+2. **Obstáculo/mentira + pergunta aberta** logo no começo ("como uma mentirinha quase estragou a festa?").
+3. **Relógio/risco visível** na tela (HUD de contagem regressiva) para dar urgência.
+4. **Causa e efeito**: cada cena existe PORQUE a anterior aconteceu (cada pessoa força o Tião a provar a mentira → mentira maior). Nada de cena "porque é engraçado".
+5. **Escalada em 3 degraus** com medidor na tela (Mentirômetro 1/3 → 2/3 → 3/3) e clímax visual (salto, tudo desmorona).
+6. **Payoff que responde à pergunta do início** + consequência (bolo no Zé, conta R$ 3) + **moral dita em 1 frase**.
+7. **CTA de comentário** ("qual foi a maior mentirinha que você já contou?") + teaser do próximo episódio + end card.
+Ritmo: nova câmera a cada 1,5–3 s; gag visual a cada ~10 s; falas ≤ 9 s; ~3:30 total.
+Câmera: para ver o rosto, `az` ≈ ângulo do rosto (±15–30); personagens frente a frente: virar cada um ~±0,9 rad para a câmera (evita ver nuca / ombro cobrindo o outro).
 
 ## 3. Pipeline (pasta `tiao/engine` + `tiao/epN`)
 1. `script.json` → `[["L01","T","fala"],…]` (T=Tião, N=Neide, Z=Zé, M=Marcão).
@@ -46,8 +50,10 @@ Ritmo: nova câmera a cada 1,5–3 s; gag visual a cada ~10 s; falas ≤ 7 s.
 - **Ep.1 "Tião e os 5 Bicos"** (2:59): 5 bicos → compra bike dourada de R$ 500 → bike foge.
 - **Ep.2 "Tião vs. a Bicicleta Fugitiva"** (~2:48): árvore → laço (peruca do Zé) → isca de óleo (lagoa, Dona Neide) → escada (Marcão) → pôr do sol, amizade, **asas**. Teaser Ep.3: "Tião aprende a voar?".
 
+- **Ep.3 "Tião e a Mentira que Cresce"** (3:36): quer o bico de entregador (R$ 200) → mente "sei dirigir" (Neide) → "categoria Z" (Marcão, cones) → "sou dublê" (valeta) → salta, grita a verdade, bolo cai na cabeça do Seu Zé → Neide ensina; salário R$ 3. Props novos: van PÃO QUENTE (`CAR`), cones, valeta+rampa (`GAP`), festa (`PARTY`), bolo (`CAKE`), HUD relógio e mentirômetro. Teaser Ep.4: "Tião na Autoescola".
+
 ## 6. Ideias de próximos episódios
-Ep.3 "Tião voa" (pilotos e pombos) · "Tião e a Greve dos Pombos" · "Tião Delivery do Espaço" · "Tião na Cozinha da Dona Neide" · "Tião Detetive" · "Tião no Banco (a fila infinita)".
+Ep.4 "Tião na Autoescola" · "Primeiro dia de emprego" · "Bolo de aniversário" · "Tião e a Greve dos Pombos" · "Tião Delivery do Espaço" · "Tião na Cozinha da Dona Neide" · "Tião Detetive" · "Tião no Banco (a fila infinita)".
 
 ## 7. Rascunho de skill (aguardando aprovação do Maicon)
 `tiao-serie`: "Use ao criar episódios 3D da série Tião: roteiro com gancho, 3 planos, virada emocional e teaser; vozes fixas; motor em `tiao/engine`; entrega MP4 1080p + thumb sem texto + título/descrição/tags".
