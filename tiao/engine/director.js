@@ -63,11 +63,12 @@ function onomato(text){const e=$('sfxT');e.textContent=text;e.classList.remove('
 function flash(a){const f=$('flash');f.style.transition='none';f.style.opacity=a||.9;void f.offsetWidth;f.style.transition='opacity .25s';f.style.opacity=0;}
 let CAP=null;
 function showCap(text,dur,label){const words=text.split(' '),wt=words.map(w=>w.length+2),sum=wt.reduce((a,b)=>a+b,0);let acc=0;const starts=wt.map(x=>{const s=acc/sum*(dur*.94);acc+=x;return s});
-  $('cap').innerHTML=words.map(w=>`<span>${w}</span>`).join(' ');CAP={t0:simT,dur,starts,spans:[...$('cap').children],idx:-1};
-  const sp=$('spk');if(label){sp.textContent=label;sp.classList.add('on');}else sp.classList.remove('on');}
+  // legenda em blocos curtos (até ~34 caracteres, quebra em pontuação): 1 linha por vez
+  const chunk=[];let c=0,len=0;words.forEach((w,i)=>{if(i>0&&(len+w.length+1>34||(/[.!?,;:…]$/.test(words[i-1])&&len>12))){c++;len=0;}chunk.push(c);len+=w.length+1;});
+  $('cap').innerHTML=words.map(w=>`<span>${w}</span>`).join(' ');CAP={t0:simT,dur,starts,chunk,spans:[...$('cap').children],idx:-2};}
 function stepCap(){if(!CAP)return;const t=simT-CAP.t0;let idx=-1;for(let i=0;i<CAP.starts.length;i++)if(t>=CAP.starts[i])idx=i;
-  if(idx!==CAP.idx){CAP.idx=idx;CAP.spans.forEach((s,i)=>s.classList.toggle('on',i===idx));}
-  if(t>CAP.dur+.25){$('cap').innerHTML='';$('spk').classList.remove('on');CAP=null;}}
+  if(idx!==CAP.idx){CAP.idx=idx;const ck=idx>=0?CAP.chunk[idx]:-1;CAP.spans.forEach((s,i)=>s.classList.toggle('show',CAP.chunk[i]===ck));}
+  if(t>CAP.dur+.25){$('cap').innerHTML='';CAP=null;}}
 function endCard(on){$('end').classList.toggle('on',on);}
 /* ---------- animações por tempo ---------- */
 const TICKERS=[];
