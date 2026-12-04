@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tião vs. a Bicicleta Fugitiva</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Anton&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#14101a}
+body{font-family:"Fredoka",system-ui,sans-serif;display:flex;justify-content:center}
+.stage{--u:6.4px;position:relative;width:640px;aspect-ratio:16/9;overflow:hidden;background:#9ad0f0;color:#fff}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(130% 120% at 50% 50%,rgba(0,0,0,0) 60%,rgba(30,10,40,.34) 100%)}
+#cap{position:absolute;left:8%;right:8%;bottom:6%;text-align:center;font-weight:700;font-size:calc(var(--u)*4.3);line-height:1.1;color:#fff;text-transform:uppercase;pointer-events:none;-webkit-text-stroke:calc(var(--u)*.42) #1a0f1f;paint-order:stroke fill;text-shadow:0 calc(var(--u)*.35) 0 rgba(0,0,0,.45)}
+#cap span{display:inline-block;margin:0 .12em;transition:transform .12s}
+#cap span.on{color:#ffe14d;transform:scale(1.13)}
+#spk{position:absolute;left:50%;bottom:calc(6% + var(--u)*9.6);transform:translateX(-50%);opacity:0;font-weight:700;font-size:calc(var(--u)*2.3);letter-spacing:.08em;background:#e5533d;color:#fff;padding:calc(var(--u)*.35) calc(var(--u)*1.6);border-radius:999px;border:calc(var(--u)*.3) solid #1a0f1f;white-space:nowrap}
+#spk.on{opacity:1}
+#sfxT{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%) scale(0) rotate(-8deg);font-weight:700;font-size:calc(var(--u)*10);color:#ffe14d;-webkit-text-stroke:calc(var(--u)*.7) #1a0f1f;paint-order:stroke fill;text-shadow:0 calc(var(--u)*.8) 0 #e5533d;pointer-events:none;opacity:0;white-space:nowrap}
+#sfxT.go{animation:pop .95s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes pop{0%{opacity:1;transform:translate(-50%,-50%) scale(.2) rotate(-14deg)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.18) rotate(6deg)}45%{transform:translate(-50%,-50%) scale(1) rotate(-3deg)}85%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-3deg)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.1) rotate(-3deg)}}
+#money{position:absolute;left:2.6%;top:4%;display:flex;align-items:center;gap:calc(var(--u)*1);background:rgba(36,26,46,.92);border:calc(var(--u)*.3) solid #ffe14d;border-radius:calc(var(--u)*2.6);padding:calc(var(--u)*.9) calc(var(--u)*1.8) calc(var(--u)*.9) calc(var(--u)*.9);opacity:0;transform:translateY(-40%) scale(.8);transition:opacity .3s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+#money.on{opacity:1;transform:none}
+#money .coin{width:calc(var(--u)*3.8);height:calc(var(--u)*3.8);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3a8,#ffcf2e 60%,#d9a010);border:calc(var(--u)*.25) solid #8a5a00;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:calc(var(--u)*1.9);color:#7a4a00}
+#money .col{display:flex;flex-direction:column;gap:calc(var(--u)*.45)}
+#money b{font-size:calc(var(--u)*3.4);line-height:1;color:#fff;letter-spacing:.02em;white-space:nowrap}
+#money b i{font-style:normal;font-size:calc(var(--u)*1.7);color:#b9aec7;margin-left:.35em}
+#money .bar{width:calc(var(--u)*17);height:calc(var(--u)*1.1);background:#4a3d56;border-radius:99px;overflow:hidden}
+#money .bar u{display:block;height:100%;width:0;background:linear-gradient(90deg,#7be36a,#ffe14d);border-radius:99px;text-decoration:none}
+#money.hit{animation:hit .5s}
+@keyframes hit{0%,100%{transform:none}20%{transform:translateX(-6%) rotate(-3deg)}40%{transform:translateX(5%) rotate(2deg)}60%{transform:translateX(-3%)}}
+#pop{position:absolute;left:2.6%;top:20%;font-weight:700;font-size:calc(var(--u)*6);opacity:0;-webkit-text-stroke:calc(var(--u)*.5) #1a0f1f;paint-order:stroke fill;text-shadow:0 calc(var(--u)*.5) 0 rgba(0,0,0,.4)}
+#pop.go{animation:pup 1.5s ease-out forwards}
+@keyframes pup{0%{opacity:0;transform:translateY(40%) scale(.5)}15%{opacity:1;transform:translateY(0) scale(1.2)}30%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-60%) scale(1)}}
+#bico{position:absolute;right:2.6%;top:4%;display:flex;align-items:center;gap:calc(var(--u)*1.2);background:#e5533d;border:calc(var(--u)*.3) solid #1a0f1f;border-radius:calc(var(--u)*2.6);padding:calc(var(--u)*.9) calc(var(--u)*2.2);font-weight:700;font-size:calc(var(--u)*2.6);opacity:0;transform:translateY(-40%) scale(.8);transition:opacity .3s,transform .35s cubic-bezier(.3,1.6,.5,1);white-space:nowrap;box-shadow:0 calc(var(--u)*.5) 0 #1a0f1f}
+#bico.on{opacity:1;transform:none}#bico em{font-style:normal;color:#ffe14d}
+#chap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;opacity:0}
+#chap.on{animation:chap 2.4s cubic-bezier(.2,1.2,.4,1) forwards}
+@keyframes chap{0%{opacity:0;transform:scale(.4) rotate(-6deg)}14%{opacity:1;transform:scale(1.08) rotate(2deg)}24%{transform:scale(1) rotate(0)}82%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.15)}}
+#chap .n{font-family:Anton,Impact,sans-serif;font-size:calc(var(--u)*7);color:#fff;letter-spacing:.14em;-webkit-text-stroke:calc(var(--u)*.7) #1a0f1f;paint-order:stroke fill;text-shadow:0 calc(var(--u)*.7) 0 #e5533d}
+#chap .t{font-family:Anton,Impact,sans-serif;font-size:calc(var(--u)*17);line-height:1;color:#ffe14d;-webkit-text-stroke:calc(var(--u)*1.1) #1a0f1f;paint-order:stroke fill;text-shadow:0 calc(var(--u)*1.1) 0 #e5533d;transform:skewX(-6deg);white-space:nowrap}
+#end{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:calc(var(--u)*2);background:rgba(36,26,46,.8);opacity:0;pointer-events:none;transition:opacity .5s;text-align:center;font-weight:700}
+#end.on{opacity:1}
+#end b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:calc(var(--u)*11);color:#ffe14d;line-height:1;-webkit-text-stroke:calc(var(--u)*.7) #1a0f1f;paint-order:stroke fill}
+#end span{font-size:calc(var(--u)*4);color:#fff}
+#end i{font-style:normal;font-size:calc(var(--u)*4);padding:calc(var(--u)*1) calc(var(--u)*4);background:#e5533d;border-radius:999px;border:calc(var(--u)*.4) solid #1a0f1f}
+#grade{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.2s;background:linear-gradient(180deg,rgba(255,120,60,.55),rgba(255,70,110,.35));mix-blend-mode:soft-light}
+#grade.on{opacity:1}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#wipe{position:absolute;inset:0;pointer-events:none;background:#ffe14d;transform:translateX(-101%)}
+</style></head><body>
+<div class="stage" id="stage">
+ <div class="vig"></div><div id="grade"></div><div id="flash"></div><div id="wipe"></div>
+ <div id="money"><div class="coin">R$</div><div class="col"><b id="mv">0<i>/ 500</i></b><div class="bar"><u id="mb"></u></div></div></div>
+ <div id="bico"><span id="bn">BICO 1/5</span><em id="bt">PADEIRO</em></div>
+ <div id="pop"></div><div id="chap"><div class="n" id="cn"></div><div class="t" id="ct"></div></div>
+ <div id="sfxT"></div><div id="spk"></div><div id="cap"></div>
+ <div id="end"><b>EP. 3 EM BREVE</b><span>Tião aprende a voar?</span><i>SE INSCREVE!</i></div>
+</div>
+<script src="three.min.js"></script>
+<script src="voice.js"></script>
+<script src="core.js"></script>
+<script src="rig.js"></script>
+<script src="acts.js"></script>
+<script src="props.js"></script>
+<script src="sets.js"></script>
+<script src="gags.js"></script>
+<script src="director.js"></script>
+<script src="cast.js"></script>
+<script src="episode.js"></script>
+</body></html>

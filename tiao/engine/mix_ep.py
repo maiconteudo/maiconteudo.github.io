@@ -1,0 +1,105 @@
+import json,wave,numpy as np,sys
+SR=44100
+d=json.load(open('sfx.json'));LOG=d['log'];TOTAL=d['total']+1.0
+MK=dict(d['marks']);N=int(SR*TOTAL);rng=np.random.default_rng(7)
+def lp(x,k):
+    k=int(max(1,k));return np.convolve(x,np.ones(k)/k,'same') if k>1 else x
+def tn(f0,f1,dur,typ='sine',vol=.3,fall=5,att=.004):
+    n=int(SR*dur);t=np.arange(n)/SR;f=f0*(f1/f0)**(t/dur);ph=2*np.pi*np.cumsum(f)/SR
+    w={'sine':np.sin(ph),'saw':2*((ph/(2*np.pi))%1)-1,'sq':np.sign(np.sin(ph)),'tri':2*np.abs(2*((ph/(2*np.pi))%1)-1)-1}[typ]
+    return w*np.exp(-fall*t/dur)*np.minimum(1,t/att)*vol
+def nz(dur,vol=.3,lo=1,fall=5,att=.003):
+    n=int(SR*dur);t=np.arange(n)/SR;x=lp(rng.standard_normal(n),lo);return x*np.exp(-fall*t/dur)*np.minimum(1,t/att)*vol
+def mixs(*xs):
+    n=max(len(x) for x in xs);o=np.zeros(n)
+    for x in xs:o[:len(x)]+=x
+    return o
+def whoosh(v):
+    n=int(SR*.55);t=np.arange(n)/SR;x=rng.standard_normal(n);y=lp(x,18)*.8+lp(x,5)*.2
+    env=np.sin(np.pi*np.clip(t/.55,0,1))**2;return y*env*.5*v
+def boing(v):return mixs(tn(160,620,.5,'sine',.4,4),tn(320,1240,.5,'tri',.12,5))*v
+def thud(v):return mixs(tn(140,38,.32,'sine',.8,5),nz(.18,.35,6,7))*v
+def pop(v):return tn(420,1100,.09,'sine',.45,5)*v
+def ding(v):return mixs(tn(1568,1568,.6,'sine',.28,5),tn(2093,2093,.7,'sine',.18,5),tn(3136,3136,.3,'sine',.06,8))*v
+def slip(v):return tn(1000,180,.5,'saw',.13,3)*v
+def gasp(v):
+    n=int(SR*.4);t=np.arange(n)/SR;x=lp(rng.standard_normal(n),3)*np.sin(np.pi*np.clip(t/.4,0,1))**.7*.25;return x*v
+def splat(v):return mixs(nz(.35,.5,10,6),tn(200,60,.3,'sine',.5,5))*v
+def honk(v):
+    a=tn(392,392,.16,'sq',.14,1.5);b=tn(523,523,.28,'sq',.14,2);o=np.zeros(int(SR*.5));o[:len(a)]+=a;o[int(SR*.2):int(SR*.2)+len(b)]+=b;return lp(o,3)*v
+def crash(v):return mixs(nz(.9,.55,4,3.5),tn(110,35,.5,'sine',.7,4),nz(.25,.4,2,8))*v
+def squeak(v):
+    o=np.zeros(int(SR*.4))
+    for t0,f in ((0,1900),(.17,2300)):
+        s=tn(f,f*1.35,.12,'sine',.22,3);i=int(SR*t0);o[i:i+len(s)]+=s
+    return o*v
+def bark(v):
+    s=tn(260,150,.17,'saw',.4,4);s=lp(s,12)+lp(nz(.12,.15,3,6),1)[:len(s)].copy() if False else lp(s,12);
+    o=np.zeros(int(SR*.5));o[:len(s)]+=s;o[int(SR*.22):int(SR*.22)+len(s)]+=s*.9;return o*v*1.6
+def sneeze(v):
+    n=int(SR*.6);t=np.arange(n)/SR;ramp=np.clip(t/.35,0,1)**2;x=lp(rng.standard_normal(n),4)*ramp*.2
+    burst=nz(.35,.7,3,6)
+    o=np.concatenate([x[:int(SR*.35)],burst]);return o*v
+def cash(v):
+    o=np.zeros(int(SR*1.4))
+    for i in range(14):
+        t0=rng.random()*.9;s=ding(.35)*(.4+rng.random()*.6)
+        s=np.roll(s,0);j=int(SR*t0);o[j:j+len(s)]+=s[:len(o)-j]*(1 if True else 0)
+    return o*v
+def bell(v):
+    o=np.zeros(int(SR*.7))
+    for t0 in (0,.14):
+        s=mixs(tn(2637,2637,.45,'sine',.3,5),tn(3951,3951,.35,'sine',.12,6),tn(5274,5274,.2,'sine',.05,8));i=int(SR*t0);o[i:i+len(s)]+=s[:len(o)-i]
+    return o*v
+def splash(v):return mixs(nz(.5,.55,6,4),tn(260,90,.35,'sine',.45,5),nz(.2,.3,2,9))*v
+def step(v):return mixs(tn(120,60,.07,'sine',.25,5),nz(.04,.08,5,8))*v
+def tick(v):return mixs(tn(900,900,.03,'sq',.15,1),nz(.04,.1,2,8))*v
+def vroom(v):
+    s=tn(70,210,1.0,'saw',.25,1.2,.05);return lp(s,5)*v*1.5
+def rewind(v):
+    o=np.zeros(int(SR*1.0))
+    for i in range(7):
+        s=tn(2400-i*180,500,.14,'saw',.1,2);j=int(SR*i*.13);o[j:j+len(s)]+=s[:len(o)-j]
+    return lp(o,2)*v
+SFX=dict(bell=bell,splash=splash,step=step,whoosh=whoosh,boing=boing,thud=thud,pop=pop,ding=ding,slip=slip,gasp=gasp,splat=splat,honk=honk,crash=crash,squeak=squeak,bark=bark,sneeze=sneeze,cash=cash,tick=tick,vroom=vroom,rewind=rewind)
+def add(buf,t,x,g=1.0):
+    i=int(t*SR)
+    if i<0 or i>=len(buf):return
+    k=min(len(x),len(buf)-i);buf[i:i+k]+=x[:k]*g
+sfxbuf=np.zeros(N);voice=np.zeros(N)
+for e in LOG:
+    nm,t,v=e[0],e[1],e[2]
+    if nm=='voice':
+        w=wave.open('trim/%s.wav'%v);x=np.frombuffer(w.readframes(w.getnframes()),dtype=np.int16).astype(np.float32)/32768;w.close()
+        x=x/ (np.sqrt(np.mean(x**2))+1e-6)*.11   # equaliza o volume (RMS)
+        x=np.clip(x,-.95,.95);add(voice,t,x)
+    elif nm in SFX:add(sfxbuf,t,SFX[nm](float(v)),.8)
+# --- música ---
+mus=np.zeros(N);bpm=108;beat=60/bpm
+CH=[(130.8,[261.6,329.6,392.0]),(110.0,[220.0,261.6,329.6]),(174.6,[261.6,349.2,440.0]),(98.0,[246.9,293.7,392.0])]
+nb=int(TOTAL/beat)+2
+for b in range(nb):
+    t=b*beat
+    bar=(b//4)%4;root,tri=CH[bar];sec=t
+    sad = (t<MK['intro']-.4) or (MK['finale']<=t<MK['finale']+7.4)
+    vol = .55 if sad else 1.0
+    if t>TOTAL-4.8: vol*=max(.0,(TOTAL-t)/4.8)
+    if b%4==0:add(mus,t,tn(root,root,beat*3.6,'tri',.16*vol,1.6,.02))
+    if sad:
+        if b%4==0:
+            for f in tri:add(mus,t,tn(f,f,beat*3.8,'sine',.05*vol,1.4,.05))
+        continue
+    if b%2==0:add(mus,t,tn(root,root,beat*.9,'tri',.14*vol,3,.005))
+    arp=[tri[0],tri[1],tri[2],tri[1]]
+    for q in range(2):
+        f=arp[(b*2+q)%4]*2;add(mus,t+q*beat/2,tn(f,f,beat*.45,'tri',.06*vol,4.5,.003))
+    add(mus,t+beat/2,nz(.05,.05*vol,2,9)) if b%1==0 else None
+    if b%2==1:add(mus,t,mixs(tn(180,60,.22,'sine',.18*vol,6),nz(.03,.05,3,9)) )
+# duck: envelope da voz
+vabs=np.abs(voice);k=int(SR*.12);env=np.convolve(vabs,np.ones(k)/k,'same');env=np.clip(env/.12,0,1)
+g=1-.65*env;g=np.convolve(g,np.ones(int(SR*.15))/int(SR*.15),'same')
+out=voice*1.0+sfxbuf*.9+mus*g*.8
+pk=np.max(np.abs(out));out=out/pk*.9
+st=np.stack([out,out],1);pcm=(st*32767).astype(np.int16)
+w=wave.open('ep2_mix_raw.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes(pcm.tobytes());w.close()
+print('ok',TOTAL)
