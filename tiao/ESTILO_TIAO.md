@@ -57,3 +57,20 @@ Ep.4 "Tião na Autoescola" · "Primeiro dia de emprego" · "Bolo de aniversário
 
 ## 7. Rascunho de skill (aguardando aprovação do Maicon)
 `tiao-serie`: "Use ao criar episódios 3D da série Tião: roteiro com gancho, 3 planos, virada emocional e teaser; vozes fixas; motor em `tiao/engine`; entrega MP4 1080p + thumb sem texto + título/descrição/tags".
+
+## 8. ATUALIZAÇÃO (Ep.4 "O Elevador") — personagem renomeado + novas regras
+- **Nome do personagem (provisório): Dudu (Eduardo)** — Maicon não gostou de "Tião Dá Um Jeito". Canal sugerido: "Vida de Dudu". Ainda NÃO confirmado pelo Maicon; no código `cast.js` o `tiao` continua existindo e `const dudu=tiao`.
+- **Visual**: cabelo CURTO (`hair:'short'` no `rig.js`) em vez do topete grande; **óculos chique estilo Juliet/Lupa** que ficam na testa (`sp.shades`, `shadesAnim(C,from,to,sec)`; 0=testa, 1=no rosto → "modo detetive").
+- **Animação**: marcha v2 (IK de pernas, pé plantado, braços em contrafase, torção do tronco, inclinação por aceleração) em `acts.js` (`GW` andar, `GR` correr). Movimentos realistas, sem exagero.
+- **Legenda**: branca, pequena, 1 linha, em blocos curtos, sem destaque amarelo nem etiqueta de falante (`director.js`).
+- **Roteiro (regras novas)**: gancho com a PRÓPRIA situação nos 2 primeiros segundos; história inteligente e plausível (nada absurdo); *fair play* (a pista aparece no 1º plano, antes de qualquer fala); regra de três; números quase-batendo (372/350 → 352 → 350,8 → tira 25 kg de ferramenta → 325,8); *callbacks* (ata, peruca ao contrário); CTA de comentário que ensina a rever o vídeo ("em que segundo você viu a caixa?"); teaser do próximo. Tempo ≤ 2:59.
+- **Formato viral usado**: "mistério de dedução + contagem regressiva" (HUD de relógio 9:52 → 10:03 e carga em kg) sobre o formato "quem é o culpado / encaixe tudo em espaço limitado".
+- **Câmera — armadilhas** (todas já mordidas no Ep.4):
+  - `at:` aceita **personagem (`.S`) ou array `[x,y,z]`**. Passar um `THREE.Group` (ex.: `ELV.tb`) cai em `[0,1,0]`. Para objetos, use array.
+  - Câmera dentro de uma cabeça = quadro preto. Nunca usar `az` pequeno com `d` curto quando há outro personagem entre câmera e alvo; confira com `probe_cam`/`dbgray.js` (raycast no centro da câmera).
+  - Movimento `go` (mola) atravessa personagens; para inserts use `cut`.
+  - Paredes de cenário são **planos de um lado só** (câmera pode ficar fora); caixas largas que cruzam a abertura da porta bloqueiam a vista — dividir em duas.
+  - Personagens que saem andando em direção à câmera tapam o quadro: use ângulos laterais (`az` ±45–70) para travessias.
+- **Pipeline**: `sfxdump.js` gera `sfx.json` (use a versão passo-a-passo `__vstep(1)`, pois passos em blocos de 150 adiantam/atrasam eventos até ~3 quadros). `mix_ep4.py`: vozes RMS-normalizadas + SFX sintetizados (buzz, doorclose, tick, ding…) + jazz de elevador (Dm7–G7–Cmaj7–Am7) com ducking → `loudnorm I=-14 TP=-1.5`.
+- **Entrega do Ep.4**: 1080p (~91 MB) + 720p (~23 MB), 2:48, −14,1 LUFS / pico −1,0 dBFS, thumb sem texto, `titulo_descricao.txt`. Vozes cortadas em `ep4/trim.tar.gz` (não regerar: custa créditos).
+- **Atenção Shorts**: o render é 16:9; para contar como Short precisa de versão vertical 9:16 (pendente — layout de câmera/HUD precisaria ser refeito).

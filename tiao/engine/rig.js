@@ -152,9 +152,20 @@ function buildHair(C,sp){const g=C.hairG,col=sp.color!==undefined?sp.color:0x1b1
   else if(st==='bun'){hairCap(C,mat,.85,1.25);const l=lump(C,g,[0,.33,-.08],70,4.6,1.2);const b=mesh(sph(.14,16,12),mat);b.position.y=.06;ink(b,.012);l.add(b);const t=mesh(new THREE.TorusGeometry(.12,.02,8,18),toon(sp.tie||0xff5d7a),false);t.rotation.x=Math.PI/2;t.position.y=-.02;l.add(t);}
   else if(st==='pigtails'){hairCap(C,mat,.85,1.1);for(const s of[-1,1]){lockChain(C,g,{pos:[s*.27,.1,-.02],rot:[0,0,s*-1.15],segs:4,len:.4,r0:.05,r1:.034,mat,ball:.052,k:42,c:2.8,gx:.16,gz:.16,fall:.55});const t=mesh(sph(.04,10,8),toon(sp.tie||0xff5d7a),false);t.position.set(s*.28,.1,-.02);g.add(t);}}
   else if(st==='ponytail'){hairCap(C,mat,.85,1.3);lockChain(C,g,{pos:[0,.17,-.26],rot:[-2.3,0,0],segs:4,len:.46,r0:.058,r1:.03,mat,ball:.04,k:40,c:2.6,gx:.2,gz:.2,fall:.6});}
+  else if(st==='short'){hairCap(C,mat,.80,1.12);
+    const q=mesh(sph(1,22,14),mat);q.scale.set(.15,.06,.11);q.position.set(.02,.262,.13);q.rotation.x=-.45;q.rotation.z=-.15;ink(q,.011);g.add(q);}
   else if(st==='flat'){hairCap(C,mat,.85,1.25);const b=mesh(new THREE.BoxGeometry(.4,.1,.38),mat);b.position.set(0,.285,-.01);ink(b,.012);g.add(b);}
   else if(st==='sides'){const bk=mesh(new THREE.SphereGeometry(1,36,16,Math.PI*.95,Math.PI*1.1,.5,.9),mat,false);bk.scale.set(.316,.298,.311);ink(bk,.012);g.add(bk);
     for(const s of[-1,1]){const m=mesh(sph(.06,10,8),mat);m.scale.set(1,1.4,1);m.position.set(s*.285,.02,-.02);ink(m,.01);g.add(m);}}
+  if(sp.shades){// óculos chique (Juliet) empurrado na testa, sobre o cabelo
+    const fr=toon(sp.shades.frame!==undefined?sp.shades.frame:0x9c6f1c),ln=toon(sp.shades.lens!==undefined?sp.shades.lens:0x241410);
+    const sg=new THREE.Group();sg.position.set(0,.205,.246);sg.rotation.x=-.58;g.add(sg);C.shadesG=sg;
+    for(const s of[-1,1]){
+      const lens=mesh(sph(1,22,12),ln,false);lens.scale.set(.112,.082,.016);lens.position.set(s*.125,0,0);ink(lens,.008);sg.add(lens);
+      const rim=mesh(new THREE.TorusGeometry(1,.13,8,28),fr,false);rim.scale.set(.112,.082,.05);rim.position.set(s*.125,0,.006);sg.add(rim);
+      const gl=mesh(sph(1,10,6),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.55}),false);gl.scale.set(.028,.011,.004);gl.position.set(s*.125-.035,.035,.02);gl.rotation.z=.5;sg.add(gl);
+      const tp=mesh(new THREE.CylinderGeometry(.007,.007,.14,6),fr,false);tp.rotation.x=Math.PI/2;tp.position.set(s*.24,0,-.07);sg.add(tp);}
+    const br=mesh(new THREE.CylinderGeometry(.009,.009,.05,6),fr,false);br.rotation.z=Math.PI/2;br.position.set(0,.012,0);sg.add(br);}
   if(sp.toupee){const tg=new THREE.Group();tg.position.set(0,.2,.03);C.hairG.add(tg);C.toupee=tg;const tm=toon(sp.toupee);
     const cap=mesh(new THREE.SphereGeometry(1,28,12,0,TAU,0,.7),tm,false);cap.scale.set(.31,.27,.3);cap.position.y=.0;ink(cap,.012);tg.add(cap);
     const cu=lump(C,tg,[0,.12,.1],80,5,1.1);const bb=mesh(sph(.1,12,8),tm);bb.scale.set(1.4,.7,1);bb.position.set(.04,.06,.02);ink(bb,.011);cu.add(bb);}
