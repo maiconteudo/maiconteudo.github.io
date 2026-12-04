@@ -4,10 +4,10 @@ const PV=(a,l,side)=>new THREE.Vector3(Math.sin(a*D)*(1-side)*l,-Math.cos(a*D)*l
 const PU=(a,l,side)=>new THREE.Vector3(Math.sin(a*D)*(1-side)*l,Math.cos(a*D)*l,Math.sin(a*D)*side*l);
 const UPV=new THREE.Vector3(0,1,0);
 function placeLimb(m,a,b){const v=new THREE.Vector3().subVectors(b,a),len=Math.max(.0001,v.length());m.position.copy(a).addScaledVector(v,.5);m.scale.set(1,len,1);m.quaternion.setFromUnitVectors(UPV,v.normalize());}
-const DEF={lean:0,hipx:0,lift:0,sx:1,sy:1,rot:0,side:0,uL:-26,fL:-10,uR:26,fR:10,tL:-12,sL:-5,tR:12,sR:5,htilt:0,lookX:0,lookY:0,eo:1,lid:.14,ba:4,by:-2,open:0,blush:.55,ps:1};
+const DEF={lean:0,hipx:0,lift:0,sx:1,sy:1,rot:0,side:0,uL:-26,fL:-10,uR:26,fR:10,tL:-12,sL:-5,tR:12,sR:5,twist:0,fpL:0,fpR:0,htilt:0,lookX:0,lookY:0,eo:1,lid:.14,ba:4,by:-2,open:0,blush:.55,ps:1};
 const KS={lean:[170,17],hipx:[220,22],lift:[300,24],sx:[320,21],sy:[320,21],rot:[140,15],side:[90,15],
   uL:[200,17],fL:[200,16],uR:[200,17],fR:[200,16],tL:[230,19],sL:[230,19],tR:[230,19],sR:[230,19],
-  htilt:[170,14],lookX:[120,16],lookY:[120,16],eo:[280,22],lid:[220,21],ba:[240,19],by:[240,19],open:[420,29],blush:[60,12],ps:[200,20]};
+  htilt:[170,14],twist:[200,18],fpL:[260,22],fpR:[260,22],lookX:[120,16],lookY:[120,16],eo:[280,22],lid:[220,21],ba:[240,19],by:[240,19],open:[420,29],blush:[60,12],ps:[200,20]};
 const UP_VEC=new THREE.Vector3(0,1,0);
 const _v1=new THREE.Vector3(),_q1=new THREE.Quaternion();
 function wrapA(a){while(a>Math.PI)a-=TAU;while(a<-Math.PI)a+=TAU;return a}

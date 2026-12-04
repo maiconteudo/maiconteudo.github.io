@@ -9,15 +9,39 @@ function idleF(t,C){const s=Math.sin(t*2.2+C.o.scale*3),m=C.S.mood,ph=C.o.scale*
   if(m==='happy')Object.assign(o,{mouth:'grin',by:-5,blush:.9,eyes:'happy'});
   if(m==='shock')Object.assign(o,{eo:1.4,lid:0,ba:-8,by:-8,ps:.55,mouth:'open',open:.8,sweat:true,uL:-60,fL:-50,uR:60,fR:50});
   return o;}
+
+/* ===== MARCHA v2: pernas por cinemática inversa (pé plantado), braços em contrafase, torção do tronco ===== */
+function ik2(fx,fd){const L1=.264,L2=.261;let Dm=Math.hypot(fx,fd);const mx=(L1+L2)*.997;if(Dm>mx){fx*=mx/Dm;fd*=mx/Dm;Dm=mx;}
+  const phi=Math.atan2(fx,fd),al=Math.acos(clamp((L1*L1+Dm*Dm-L2*L2)/(2*L1*Dm),-1,1)),th=phi+al;
+  const sh=Math.atan2(fx-L1*Math.sin(th),fd-L1*Math.cos(th));return[th/D,sh/D];}
+const ssm=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
+function footPath(u,G,h){let x,c,fp;
+  if(u<G.duty){const k=u/G.duty,to=Math.max(0,(k-.7)/.3);x=h-2*h*k;c=G.to*Math.pow(to,1.4);fp=-G.hs*Math.max(0,1-k/.2)+G.tp*to;}
+  else{const w=(u-G.duty)/(1-G.duty);x=-h+2*h*(.72*(.5-.5*Math.cos(Math.PI*w))+.28*w);
+    c=G.hl*Math.sin(Math.PI*Math.pow(w,G.sk))+G.to*Math.max(0,1-w*4);fp=G.tp*Math.max(0,1-w/.35)-G.hs*ssm((w-.55)/.45);}
+  return[x,c,fp];}
+function gait(C,G){const S=C.S,sc=C.o.scale||1,sp=G.spd*S.speed,fr=G.fr*S.speed,h=(sp/sc)*G.duty/fr/2;
+  const p=S.phase,P=((p/TAU)%1+1)%1,uL=P,uR=(P+.5)%1,cs=Math.cos;
+  const Hd=G.H0+G.b*cs(2*TAU*(P-G.duty/2));
+  const[xL,cL,pL]=footPath(uL,G,h),[xR,cR,pR]=footPath(uR,G,h);
+  const[tL,sL]=ik2(xL,Hd-cL),[tR,sR]=ik2(xR,Hd-cR);
+  const v=clamp(S.mspd/sp,0,1.3),ac=S.acc||0;
+  // braços: oposto à perna do mesmo lado; cotovelo dobra mais quando o braço vai à frente
+  const aL=Math.sin(p+Math.PI-.18),aR=Math.sin(p-.18);
+  const A=G.armA*Math.min(1,.35+v*.65),eb=G.elb,sw=.5+.5*Math.sin;
+  const uLv=-G.arm0+A*aL,uRv=G.arm0+A*aR;
+  return{side:1,tL,sL,tR,sR,fpL:pL-clamp(sL*.3,-28,28),fpR:pR-clamp(sR*.3,-28,28),
+    lift:Math.min(cL,cR)/K,
+    uL:uLv,fL:uLv+eb+G.elbA*(.5+.5*aL),uR:uRv,fR:uRv+eb+G.elbA*(.5+.5*aR),
+    hipx:G.sway*(-cs(TAU*(P-G.duty/2))),twist:-G.twist*Math.sin(p)*Math.min(1,v+.2),
+    lean:G.lean*v+clamp(ac*.9,-3,5),htilt:G.nod*Math.sin(2*p+.6),lookX:.4,mouth:G.mouth||'smile',by:G.by||-2,ba:G.ba||4,sy:1};}
+const GW={spd:1.3,fr:1.9,duty:.6,H0:.49,b:.014,hl:.075,sk:.85,to:.045,tp:28,hs:14,armA:26,arm0:5,elb:14,elbA:16,sway:1.6,twist:6.5,lean:4.5,nod:1.2};
+const GR={spd:3.3,fr:2.5,duty:.32,H0:.462,b:-.028,hl:.15,sk:.7,to:.06,tp:38,hs:6,armA:52,arm0:8,elb:78,elbA:22,sway:.8,twist:11,lean:13,nod:1.8,mouth:'big',by:-6,ba:-4};
 const ACTS={
  idle:{dur:Infinity,talkOK:1,f:idleF},
  wave:{dur:2.4,talkOK:1,f:(t,C)=>Object.assign(idleF(t,C),{uR:116+4*Math.sin(t*2),fR:152+24*Math.sin(t*9),lean:-3,htilt:6,mouth:'grin',by:-5,lid:.1})},
- walk:{dur:Infinity,walk:true,f:(t,C)=>{const p=C.S.phase,[tL,sL]=legsF(p,24,32),[tR,sR]=legsF(p+Math.PI,24,32);
-   return{side:1,tL,sL,tR,sR,lean:5,uL:-6+30*Math.sin(p+Math.PI),fL:-6+30*Math.sin(p+Math.PI)+16+18*Math.max(0,Math.cos(p+Math.PI)),
-    uR:6+30*Math.sin(p),fR:6+30*Math.sin(p)+16+18*Math.max(0,Math.cos(p)),htilt:2*Math.sin(p*2),lift:2.5*Math.abs(Math.sin(p)),lookX:.4,mouth:'smile'}}},
- run:{dur:Infinity,walk:true,f:(t,C)=>{const p=C.S.phase,[tL,sL]=legsF(p,46,70),[tR,sR]=legsF(p+Math.PI,46,70);
-   return{side:1,tL,sL,tR,sR,lean:15,lift:12*Math.abs(Math.sin(p)),sy:1.02,uL:-10+58*Math.sin(p+Math.PI),fL:-10+58*Math.sin(p+Math.PI)+62,uR:10+58*Math.sin(p),fR:10+58*Math.sin(p)+62,
-    htilt:-3,lookX:.6,mouth:'big',by:-6,ba:-4}}},
+ walk:{dur:Infinity,walk:true,G:GW,direct:1,f:(t,C)=>gait(C,GW)},
+ run:{dur:Infinity,walk:true,G:GR,direct:1,f:(t,C)=>gait(C,GR)},
  jump:{dur:1.35,f:(t,C)=>{const T0=.3,v0=1150,gr=3400,air=2*v0/gr;
    if(t<T0){const e=Math.pow(t/T0,1.6);return{sy:1-.17*e,sx:1+.1*e,tL:-36*e,sL:10*e,tR:36*e,sR:-10*e,uL:-26-30*e,fL:-14-30*e,uR:26+30*e,fR:14+30*e,lean:5*e,mouth:'grin',lid:.05,ba:8*e,by:-6}}
    if(t<T0+air){const u=t-T0,k=u/air;return{lift:v0*u-.5*gr*u*u,sy:1+.15*(1-Math.abs(2*k-1)*.6),sx:.94,uL:-150,fL:-168,uR:150,fR:168,tL:-26,sL:-30,tR:26,sR:30,mouth:'big',eyes:'happy',htilt:5*Math.sin(u*8),blush:.9}}
@@ -72,23 +96,30 @@ function setAct(C,name,opts){opts=opts||{};const S=C.S;S.act=name;S.tau=0;S.f1=S
   if(opts.face!==undefined)C.hd.t=opts.face;
   return new Promise(res=>{S.onDone=res;});}
 function actNow(C,name,opts){setAct(C,name,opts);}
-function place(C,x,z,face,y){C.S.x=x;C.S.z=z;if(y!==undefined)C.S.y=y;C.S.vx=C.S.vz=0;if(face!==undefined){C.hd.t=face;C.hd.v=face;C.hd.vel=0;}C.root.position.set(C.S.x,C.S.y,C.S.z);C.hvInit=false;}
+function place(C,x,z,face,y){C.S.x=x;C.S.z=z;if(y!==undefined)C.S.y=y;C.S.vx=C.S.vz=0;C.S.px=x;C.S.pz=z;C.S.mspd=0;if(face!==undefined){C.hd.t=face;C.hd.v=face;C.hd.vel=0;}C.root.position.set(C.S.x,C.S.y,C.S.z);C.hvInit=false;}
 function faceTo(C,x,z,w){C.hd.t=Math.atan2(x-C.S.x,z-C.S.z)*(w||1);}
 function lookAt(C,what){C.S.look=what;}
 function gaze(C,x,y){C.gz[0].t=x||0;C.gz[1].t=y||0;}
 function show(C,v){C.root.visible=v!==false;if(v!==false)C.hvInit=false;}
+const DIRK=new Set(['tL','sL','tR','sR','fpL','fpR','lift','uL','fL','uR','fR','hipx','twist','lean','htilt','sy']);
 function stepChar(C,dt){
   const S=C.S,P=C.P;S.tau+=dt;
   const A=ACTS[S.act];
   const SET=window.CURSET;
-  if(A.walk&&!S.frozen){
-    const run=S.act==='run',sp=(run?3.3:1.5)*S.speed,fr=(run?2.2:1.55)*S.speed;
-    if(S.walkTarget){const dx=S.walkTarget[0]-S.x,dz=S.walkTarget[1]-S.z,d=Math.hypot(dx,dz);
-      if(d<.07){const cb=S.onDone;S.walkTarget=null;S.onDone=null;S.act='idle';S.tau=0;S.vx=S.vz=0;cb&&cb();}
-      else{S.vx=dx/d*sp;S.vz=dz/d*sp;C.hd.t=Math.atan2(dx,dz);}}
-    if(S.act!=='idle'&&S.walkTarget){S.x+=S.vx*dt;S.z+=S.vz*dt;S.phase+=dt*TAU*fr;}
+  const dxm=S.x-(S.px===undefined?S.x:S.px),dzm=S.z-(S.pz===undefined?S.z:S.pz);
+  S.mspd=(S.mspd||0)*.55+Math.min(Math.hypot(dxm,dzm)/Math.max(dt,1e-4),9)*.45;
+  S.acc=(S.acc||0)+((S.mspd-(S.mpv||0))/Math.max(dt,1e-4)-(S.acc||0))*(1-Math.exp(-dt*7));S.mpv=S.mspd;
+  if(A.walk){
+    const G=A.G,run=S.act==='run',sp=G.spd*S.speed,fr=G.fr*S.speed;
+    if(!S.frozen){
+      if(S.walkTarget){const dx=S.walkTarget[0]-S.x,dz=S.walkTarget[1]-S.z,d=Math.hypot(dx,dz);
+        if(d<.07){const cb=S.onDone;S.walkTarget=null;S.onDone=null;S.act='idle';S.tau=0;S.vx=S.vz=0;S.spd=0;cb&&cb();}
+        else{const ts=sp*clamp(d/(run?.9:.55),.3,1);S.spd=(S.spd||0)+(ts-(S.spd||0))*(1-Math.exp(-dt*(run?5:7)));
+          S.vx=dx/d*S.spd;S.vz=dz/d*S.spd;C.hd.t=Math.atan2(dx,dz);S.x+=S.vx*dt;S.z+=S.vz*dt;}}
+    }
+    if(S.act!=='idle'&&(S.walkTarget||S.frozen||S.mspd>.08))S.phase+=dt*TAU*fr*clamp(S.mspd/sp,S.walkTarget?.5:0,1.5);
     if(run&&S.walkTarget){const s=Math.sin(S.phase);if(s*(S.lastS||0)<0&&Math.abs(Math.cos(S.phase))>.5)sfx('step',.5);S.lastS=s;}
-  }else if(!S.frozen){S.vx*=Math.pow(.001,dt);S.vz*=Math.pow(.001,dt);}
+  }else if(!S.frozen){S.vx*=Math.pow(.001,dt);S.vz*=Math.pow(.001,dt);S.spd=0;}
   if(SET&&SET.groundY&&!S.frozen)S.y=SET.groundY(S.x,S.z);
   const r=ACTS[S.act].f(S.tau,C);const tg=Object.assign({},DEF,r);
   S.mouth=r.mouth||'smile';S.sweat=!!r.sweat;S.stars=!!r.stars;S.eyeMode=r.eyes||'open';
@@ -114,12 +145,14 @@ function stepChar(C,dt){
   if(S.act==='jump'&&!S.f2&&S.tau>.3){S.f2=true;sfx('boing',.8);}
   if(S.act==='hop'&&!S.f2&&S.tau>.05){S.f2=true;sfx('boing',.6);}
   if(S.act==='sneeze'&&!S.f1&&S.tau>1.5){S.f1=true;sfx('sneeze');window.shake=2.6;if(window.onSneeze)window.onSneeze(C);}
-  for(const k in C.SPR){C.SPR[k].t=tg[k];P[k]=C.SPR[k].step(dt);}
+  S.wb=clamp((S.wb||0)+(A.direct&&S.act!=='idle'&&(S.walkTarget||S.frozen||S.mspd>.08)?dt/.14:-dt/.22),0,1);const wbe=ssm(S.wb);
+  for(const k in C.SPR){const sp_=C.SPR[k];sp_.t=tg[k];let v=sp_.step(dt);if(wbe>0&&DIRK.has(k)){v+=(tg[k]-v)*wbe;sp_.v=v;sp_.vel*=1-wbe;}P[k]=v;}
+  S.px=S.x;S.pz=S.z;
   C.hd.step(dt);
   if(A.dur<Infinity&&S.tau>=A.dur){const cb=S.onDone;S.onDone=null;S.act='idle';S.tau=0;cb&&cb();}
 }
 /* ---------- rig por quadro ---------- */
-const _cp=new THREE.Vector3();
+const _cp=new THREE.Vector3(),_qT=new THREE.Quaternion();
 function updateRig(C,t,dt){
   const S=C.S,P=C.P,side=clamp(P.side,0,1);
   const L1=.264,L2=.261;
@@ -130,15 +163,15 @@ function updateRig(C,t,dt){
   C.pel.position.set(P.hipx*K*3,H,0);C.pel.rotation.x=P.rot*D;
   C.yawG.rotation.y=C.hd.v;
   const Sd=PU(P.lean,1,side).normalize(),T=.495;
-  C.torso.quaternion.setFromUnitVectors(UPV,Sd);
+  C.torso.quaternion.setFromUnitVectors(UPV,Sd);if(P.twist)C.torso.quaternion.premultiply(_qT.setFromAxisAngle(UPV,P.twist*D));
   const neckP=Sd.clone().multiplyScalar(T);
   if(C.chainG){C.chainG.position.copy(neckP).addScaledVector(Sd,-.075);C.chainG.quaternion.copy(C.torso.quaternion);}
   placeLimb(C.neck,neckP.clone().multiplyScalar(.86),neckP.clone().addScaledVector(Sd,.1));
   const shoulderBase=Sd.clone().multiplyScalar(T*.63),shw=C.o.shoulder;
   [[-1,P.tL,P.sL],[1,P.tR,P.sR]].forEach((a,i)=>{const Lg=C.LEG[i],hp=new THREE.Vector3(a[0]*.06*C.o.build,0,0),kn=hp.clone().add(PV(a[1],L1,side)),an=kn.clone().add(PV(a[2],L2,side));
     placeLimb(Lg.thigh,hp,kn);placeLimb(Lg.shin,kn,an);Lg.knee.position.copy(kn);Lg.hip.position.copy(hp);
-    Lg.shoe.position.copy(an).add(new THREE.Vector3(0,-.04,0));Lg.shoe.rotation.set(clamp(a[2]*.3,-28,28)*D,0,0);Lg.shoe.rotation.y=(1-side)*a[0]*.2;});
-  [[-1,P.uL,P.fL],[1,P.uR,P.fR]].forEach((a,i)=>{const Ar=C.ARM[i],sp=shoulderBase.clone().add(new THREE.Vector3(a[0]*shw,0,0)),el=sp.clone().add(PV(a[1],.25,side)),wr=el.clone().add(PV(a[2],.244,side));
+    Lg.shoe.position.copy(an).add(new THREE.Vector3(0,-.04,0));Lg.shoe.rotation.set((clamp(a[2]*.3,-28,28)+(i?P.fpR:P.fpL))*D,0,0);Lg.shoe.rotation.y=(1-side)*a[0]*.2;});
+  [[-1,P.uL,P.fL],[1,P.uR,P.fR]].forEach((a,i)=>{const Ar=C.ARM[i],sp=shoulderBase.clone().add(new THREE.Vector3(a[0]*shw*Math.cos(P.twist*D),0,-a[0]*shw*Math.sin(P.twist*D))),el=sp.clone().add(PV(a[1],.25,side)),wr=el.clone().add(PV(a[2],.244,side));
     placeLimb(Ar.up,sp,el);placeLimb(Ar.fo,el,wr);Ar.elb.position.copy(el);Ar.sh.position.copy(sp);
     Ar.hand.position.copy(wr).addScaledVector(wr.clone().sub(el).normalize(),.03);Ar.hand.quaternion.setFromUnitVectors(UPV,wr.clone().sub(el).normalize());});
   // props presos às mãos
@@ -152,7 +185,7 @@ function updateRig(C,t,dt){
   else if(S.look&&S.look.root){const o2=S.look,ang=Math.atan2(o2.S.x-S.x,o2.S.z-S.z);want=wrapA(ang-C.hd.v);}
   else if(Array.isArray(S.look)){want=wrapA(Math.atan2(S.look[0]-S.x,S.look[1]-S.z)-C.hd.v);}
   S.headYaw=S.headYaw===undefined?0:S.headYaw;S.headYaw+=(clamp(want,-1.0,1.0)*.7-S.headYaw)*(1-Math.exp(-dt*9));
-  C.head.rotation.set(side*ha*D,S.headYaw+P.lookX*.1,-(1-side)*ha*D);C.head.rotation.y+=C.gz[0].v*.32;C.head.rotation.x+=-C.gz[1].v*.16;
+  C.head.rotation.set(side*ha*D,S.headYaw+P.lookX*.1,-(1-side)*ha*D);C.head.rotation.y+=C.gz[0].v*.32-P.twist*D*.8;C.head.rotation.x+=-C.gz[1].v*.16;
   // olhos
   const happy=S.eyeMode==='happy',dizzy=S.eyeMode==='dizzy',open=clamp(P.eo,.5,1.5);
   C.gz[0].step(dt);C.gz[1].step(dt);
