@@ -1,5 +1,7 @@
 /* ===== DIRETOR: câmera orbital, partículas contra-giro, HUD, legendas, loop ===== */
 const $=id=>document.getElementById(id);
+window.VERT=/[?&]v=1/.test(location.search);if(window.VERT)document.documentElement.classList.add('vert');
+const VK=1.9;
 /* ---------- câmera ---------- */
 const CAMS={f:[new Sp(0,12,8),new Sp(1,12,8),new Sp(0,12,8)],az:new Sp(0,7,5.5),el:new Sp(.1,7,5.5),d:new Sp(4,7,5.5),fov:new Sp(40,12,8),dutch:new Sp(0,9,6)};
 const CAMT={at:[0,1,0],h:1,sx:0,sy:0,rate:0,dRate:0,fRate:0,azT:0,dT:4,fovT:40};
@@ -21,7 +23,7 @@ const _fw=new THREE.Vector3(),_rt=new THREE.Vector3();
 function stepCam(dt,t){
   CAMT.azT+=CAMT.rate*D*dt;CAMT.dT+=CAMT.dRate*dt;CAMS.az.t=CAMT.azT;CAMS.d.t=CAMT.dT;
   const f=focusPos(CAMT.at,CAMT.h);CAMS.f[0].t=f[0];CAMS.f[1].t=f[1]+CAMT.sy;CAMS.f[2].t=f[2];
-  const fx=CAMS.f[0].step(dt),fy=CAMS.f[1].step(dt),fz=CAMS.f[2].step(dt),az=CAMS.az.step(dt),el=CAMS.el.step(dt),d=CAMS.d.step(dt),fv=CAMS.fov.step(dt),du=CAMS.dutch.step(dt);
+  const fx=CAMS.f[0].step(dt),fy=CAMS.f[1].step(dt),fz=CAMS.f[2].step(dt),az=CAMS.az.step(dt),el=CAMS.el.step(dt),d=CAMS.d.step(dt);let fv=CAMS.fov.step(dt),du=CAMS.dutch.step(dt);
   azRateS+=((az-azPrev)/Math.max(dt,1e-3)-azRateS)*(1-Math.exp(-dt*6));azPrev=az;
   window.shake*=Math.pow(.02,dt);
   const ce=Math.cos(el);
@@ -29,6 +31,7 @@ function stepCam(dt,t){
   let lx=fx,ly=fy,lz=fz;
   if(CAMT.sx){_rt.set(Math.cos(az),0,-Math.sin(az));lx+=_rt.x*CAMT.sx;lz+=_rt.z*CAMT.sx;camera.position.x+=_rt.x*CAMT.sx;camera.position.z+=_rt.z*CAMT.sx;}
   camera.up.set(Math.sin(du),Math.cos(du),0);camera.lookAt(lx,ly,lz);
+  if(window.VERT)fv=2*Math.atan(Math.tan(fv*D/2)*VK)/D;
   if(Math.abs(camera.fov-fv)>.01){camera.fov=fv;camera.updateProjectionMatrix();}
   const S=window.CURSET;if(S&&S.sunOff){dl.target.position.set(fx,0,fz);dl.position.set(fx+S.sunOff[0],S.sunOff[1],fz+S.sunOff[2]);}
 }

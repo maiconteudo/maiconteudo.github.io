@@ -90,3 +90,8 @@ Ep.4 "Tião na Autoescola" · "Primeiro dia de emprego" · "Bolo de aniversário
 **Determinismo:** `__vstep` agora libera a thread a cada quadro (setTimeout 0): o resultado independe de como o passo é fatiado.
 
 **HUD Ep.5:** pílula CLIMA (4 níveis), andar, relógio "SEG 8:57", cartão de capítulo; thumbnail sempre sem texto.
+
+## 10. Regras de formato (definidas pelo dono do canal)
+- Vídeo longo: mínimo 3:00 (meta futura: ~10 min). Short: vertical 9:16 (1080x1920) e menos de 2:59.
+- Versão vertical = mesmo roteiro/áudio/câmera, re-renderizado com `?v=1` (`VERT=1 Q='?v=1' node render_ep.js A B dir`, viewport 360x640 DSF3). O fov vertical é multiplicado por VK=1.9 para manter o enquadramento da cena; legenda, HUD e cartões usam as regras `.vert` do index.html (zonas seguras do Shorts: legenda a 17% da base, HUD no topo 6,5%).
+- Thumbnail sempre SEM texto (`thumb5.js` horizontal, `thumb5v.js` vertical).
