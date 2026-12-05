@@ -1,5 +1,7 @@
 # Estilo "Relógio + Número" com o Dudu (episódio 1: o elevador)
 
+**Canal: Dudu Prego.** O personagem pode ser chamado de Dudu ou Dudu Prego ("Prego" é o sobrenome, e vira piada no Ep. 4).
+
 Fonte: vídeo do elevador (2:48, 1280x720, 30 fps). Tudo aqui foi tirado dos frames e das legendas.
 Não consegui transcrever o áudio (não há ferramenta de fala neste ambiente), então as falas vêm das legendas.
 
