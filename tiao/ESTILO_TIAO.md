@@ -59,7 +59,7 @@ Ep.4 "Tião na Autoescola" · "Primeiro dia de emprego" · "Bolo de aniversário
 `tiao-serie`: "Use ao criar episódios 3D da série Tião: roteiro com gancho, 3 planos, virada emocional e teaser; vozes fixas; motor em `tiao/engine`; entrega MP4 1080p + thumb sem texto + título/descrição/tags".
 
 ## 8. ATUALIZAÇÃO (Ep.4 "O Elevador") — personagem renomeado + novas regras
-- **Nome do personagem (provisório): Dudu (Eduardo)** — Maicon não gostou de "Tião Dá Um Jeito". Canal sugerido: "Vida de Dudu". Ainda NÃO confirmado pelo Maicon; no código `cast.js` o `tiao` continua existindo e `const dudu=tiao`.
+- **Nome do personagem (provisório): Dudu (Eduardo)** — Maicon não gostou de "Tião Dá Um Jeito". Canal CONFIRMADO pelo Maicon: "Vida do Dudu" (usar sempre "do", hashtag #vidadodudu). Personagem Dudu ainda sem confirmação formal; no código `cast.js` o `tiao` continua existindo e `const dudu=tiao`.
 - **Visual**: cabelo CURTO (`hair:'short'` no `rig.js`) em vez do topete grande; **óculos chique estilo Juliet/Lupa** que ficam na testa (`sp.shades`, `shadesAnim(C,from,to,sec)`; 0=testa, 1=no rosto → "modo detetive").
 - **Animação**: marcha v2 (IK de pernas, pé plantado, braços em contrafase, torção do tronco, inclinação por aceleração) em `acts.js` (`GW` andar, `GR` correr). Movimentos realistas, sem exagero.
 - **Legenda**: branca, pequena, 1 linha, em blocos curtos, sem destaque amarelo nem etiqueta de falante (`director.js`).
@@ -95,3 +95,4 @@ Ep.4 "Tião na Autoescola" · "Primeiro dia de emprego" · "Bolo de aniversário
 - Vídeo longo: mínimo 3:00 (meta futura: ~10 min). Short: vertical 9:16 (1080x1920) e menos de 2:59.
 - Versão vertical = mesmo roteiro/áudio/câmera, re-renderizado com `?v=1` (`VERT=1 Q='?v=1' node render_ep.js A B dir`, viewport 360x640 DSF3). O fov vertical é multiplicado por VK=1.9 para manter o enquadramento da cena; legenda, HUD e cartões usam as regras `.vert` do index.html (zonas seguras do Shorts: legenda a 17% da base, HUD no topo 6,5%).
 - Thumbnail sempre SEM texto (`thumb5.js` horizontal, `thumb5v.js` vertical).
+- Ep.6 (aprovado o título): "Novato sempre leva a culpa?" — 1º dia no escritório, HUD "Culpômetro" (0→100%), virada: Dudu vira o que desconfia do novo novato. "A Fila Mais Rápida" (mercado) fica para o Ep.7.
