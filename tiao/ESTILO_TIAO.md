@@ -59,7 +59,7 @@ Ep.4 "Tião na Autoescola" · "Primeiro dia de emprego" · "Bolo de aniversário
 `tiao-serie`: "Use ao criar episódios 3D da série Tião: roteiro com gancho, 3 planos, virada emocional e teaser; vozes fixas; motor em `tiao/engine`; entrega MP4 1080p + thumb sem texto + título/descrição/tags".
 
 ## 8. ATUALIZAÇÃO (Ep.4 "O Elevador") — personagem renomeado + novas regras
-- **Nome do personagem (provisório): Dudu (Eduardo)** — Maicon não gostou de "Tião Dá Um Jeito". Canal CONFIRMADO pelo Maicon: "Vida do Dudu" (usar sempre "do", hashtag #vidadodudu). Personagem Dudu ainda sem confirmação formal; no código `cast.js` o `tiao` continua existindo e `const dudu=tiao`.
+- **Nome do personagem (provisório): Dudu (Eduardo)** — Maicon não gostou de "Tião Dá Um Jeito". Canal CONFIRMADO pelo Maicon: "Vida doDudu" (escrito junto: doDudu, como @omaiconteudo; hashtag #vidadodudu; arroba sugerido @vidadodudu). Personagem Dudu ainda sem confirmação formal; no código `cast.js` o `tiao` continua existindo e `const dudu=tiao`.
 - **Visual**: cabelo CURTO (`hair:'short'` no `rig.js`) em vez do topete grande; **óculos chique estilo Juliet/Lupa** que ficam na testa (`sp.shades`, `shadesAnim(C,from,to,sec)`; 0=testa, 1=no rosto → "modo detetive").
 - **Animação**: marcha v2 (IK de pernas, pé plantado, braços em contrafase, torção do tronco, inclinação por aceleração) em `acts.js` (`GW` andar, `GR` correr). Movimentos realistas, sem exagero.
 - **Legenda**: branca, pequena, 1 linha, em blocos curtos, sem destaque amarelo nem etiqueta de falante (`director.js`).
