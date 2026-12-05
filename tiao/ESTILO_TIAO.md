@@ -96,3 +96,11 @@ Ep.4 "Tião na Autoescola" · "Primeiro dia de emprego" · "Bolo de aniversário
 - Versão vertical = mesmo roteiro/áudio/câmera, re-renderizado com `?v=1` (`VERT=1 Q='?v=1' node render_ep.js A B dir`, viewport 360x640 DSF3). O fov vertical é multiplicado por VK=1.9 para manter o enquadramento da cena; legenda, HUD e cartões usam as regras `.vert` do index.html (zonas seguras do Shorts: legenda a 17% da base, HUD no topo 6,5%).
 - Thumbnail sempre SEM texto (`thumb5.js` horizontal, `thumb5v.js` vertical).
 - Ep.6 (aprovado o título): "Novato sempre leva a culpa?" — 1º dia no escritório, HUD "Culpômetro" (0→100%), virada: Dudu vira o que desconfia do novo novato. "A Fila Mais Rápida" (mercado) fica para o Ep.7.
+
+## 11. Ep.6 — "Novato sempre leva a culpa?" (feito)
+- Long 3:31 (16:9) + Short vertical (A+B+D+E+G, sem C e sem a "Prova C", `?short=1&v=1`, ~2:43).
+- Cenário `escritorio` (`sets_office.js`), HUD Culpômetro (#culpa), `closeOn()` agora escolhe o az automaticamente para não ter personagem na frente da câmera nem câmera fora da sala.
+- Câmeras largas: manter z da câmera < 6.2 (parede do elevador em z=6.5). `d` >= 6 é multiplicado por 1.12 → cuidado.
+- Atos que não existem como ACT: cheer/shock/proud/angry → usar `setAct(C,'hold',{hold:'...'})`.
+- Thumb sem texto: `thumb6b.js` (todos apontando para o Dudu suado), `VERT=1` para 9:16.
+- Nome do canal: AINDA NÃO CONFIRMADO ("Vida doDudu" foi recusado). Candidatos: Dudu Prego (recomendado, slogan "Hoje é dia do Dudu"), Hoje é dia do Dudu, Paradoxo do Dudu.
