@@ -131,7 +131,7 @@ Ele aperta o pingente. **A música para.**
 ### 2:40 · FECHAMENTO + GANCHO (10 s)
 **DUDU** (olhando para a câmera, óculos no rosto): "Você ouviu a música antes de mim? **Comenta em que segundo você ouviu!**"
 **Bônus na tela (letrinha):** "Achou a caixa dourada? Comenta CAIXA."
-**Cartela:** "PRÓXIMO EPISÓDIO: **O café sumiu**. 9 pessoas. 1 cafeteira. 14 xícaras. **SE INSCREVE!**"
+**Cartela:** "PRÓXIMO EPISÓDIO: **O café sumiu**. 10 xícaras. 3 suspeitos. 1 cafeteira vazia. **SE INSCREVE!**" (roteiro pronto em `ROTEIRO_EP3_CAFE.md`)
 
 ---
 
@@ -166,7 +166,7 @@ Todos seguem a regra: **números absurdos + problema nos 3 primeiros segundos**.
 
 | # | Cenário | Gancho de abertura (Dudu ou sistema) |
 |---|---|---|
-| 3 | Escritório | "Quatorze xícaras. Uma cafeteira. Nove suspeitos. E o café já esfriou." |
+| 3 | Copa do escritório | "Dez xícaras de café. Três suspeitos. Uma cafeteira vazia." (já escrito: `ROTEIRO_EP3_CAFE.md`) |
 | 4 | Aeroporto | "Vinte e três quilos de mala. Vinte permitidos. E a fila só anda pra frente." |
 | 5 | Cozinha | "Sessenta pedidos. Uma chapa. E o cozinheiro acabou de pedir demissão." |
 | 6 | Prova | "Quarenta questões. Quarenta minutos. E eu já gastei trinta e oito olhando o relógio." |
