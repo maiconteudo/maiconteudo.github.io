@@ -72,6 +72,11 @@ const ACTS={
    if(t<1.5){return{side:0,lean:-16,htilt:-16,uR:128,fR:158,eo:.7,lid:.8,mouth:'open',open:1,sy:1.06,uL:-26,fL:-12}}
    if(t<2.2){const k=(t-1.5)/.7;return{side:0,lean:26*(1-k*.4),htilt:14,sy:.9,sx:1.08,uL:-100,fL:-80,uR:100,fR:80,tL:-30,sL:-10,tR:30,sR:10,eo:.55,lid:.9,mouth:'open',open:1,hipx:6*Math.exp(-k*3)*Math.sin(t*45),sweat:true}}
    return{side:0,lean:4,uL:-60,fL:-30,uR:60,fR:30,mouth:'grin',eyes:'open',lid:.1,blush:.9,by:-4}}},
+ press:{dur:Infinity,f:(t,C)=>{const k=.5+.5*Math.sin(t*15);return Object.assign(idleF(t,C),{uR:62+34*k,fR:62+48*k,lean:3+4*k,mouth:'worried',lid:.2,by:-2,ba:6,lookX:.4})}},
+ fan:{dur:Infinity,f:(t,C)=>{const k=Math.sin(t*13);return Object.assign(idleF(t,C),{uR:70+8*k,fR:128+34*k,lean:-2,htilt:-4,mouth:'worried',lid:.3,ba:-8,by:-3,sweat:true,lookX:-.4,lookY:.2})}},
+ cough:{dur:1.4,f:(t,C)=>{const k=clamp(t/.15,0,1)*(t>1.1?Math.max(0,1-(t-1.1)/.3):1),s=Math.max(0,Math.sin(t*26))*(t<.9?1:0);return Object.assign(idleF(t,C),{uR:26+95*k,fR:8+148*k,lean:6*k+4*s,hipx:2*s,htilt:5*s,mouth:'worried',lid:.45,ba:-6,sweat:true})}},
+ hum:{dur:Infinity,f:(t,C)=>{const s=Math.sin(t*3.1);return Object.assign(idleF(t,C),{lean:3*s,htilt:8*s,hipx:1.6*s,uL:-18+10*s,fL:-14,uR:22-8*s,fR:12,mouth:'smile',eyes:'happy',blush:.7,by:-4})}},
+ tense:{dur:Infinity,f:(t,C)=>Object.assign(idleF(t,C),{uL:-12,fL:-4,uR:12,fR:4,lean:1,mouth:'worried',lid:.12,eo:1.1,sweat:true,lookX:-.3,hipx:.3*Math.sin(t*37)})},
  hold:{dur:Infinity,f:(t,C)=>{const h=HOLDS[C.S.hold||'cheer'];return typeof h==='function'?h(t,C):Object.assign(idleF(t,C),h)}}
 };
 const HOLDS={
@@ -129,12 +134,14 @@ function stepChar(C,dt){
   let e=0;
   if(S.env){const idx=Math.floor((simT-S.envT0)*30);e=idx>=0&&idx<S.env.length?Math.min(1,S.env[idx]/50):0;
     if(!A.walk||true){S.mouth=r.mouth&&r.mouth!=='smile'&&r.mouth!=='grin'&&r.mouth!=='big'?r.mouth:'talk';tg.open=clamp(Math.pow(e,.75)*1.1,0,1);if(S.mouth==='talk'&&e<.08)tg.open=0;}
+    if(S.vis){const k=clamp(idx,0,S.vis.length-1),v=S.vis[k];const q=idx>=S.vis.length?0:v[0]/100;const vv=C.vv;const up=q>vv.o;vv.o+=(q-vv.o)*(1-Math.exp(-dt*(up?70:48)));vv.w+=(v[1]/100-vv.w)*(1-Math.exp(-dt*45));vv.te+=((v[2]?1:0)-vv.te)*(1-Math.exp(-dt*60));}
     if(e-S.envPrev>.3&&A.talkOK&&S.envCool<=0){S.envCool=.18;const sg=Math.random()<.5?-1:1;
       if(!S.carry){C.SPR.uR.vel+=300+Math.random()*220;C.SPR.fR.vel+=420;C.SPR.uL.vel-=240*Math.random();C.SPR.fL.vel-=260*Math.random();}
       C.SPR.htilt.vel+=sg*70;C.SPR.by.vel-=90;C.SPR.lean.vel+=40;C.SPR.sy.vel+=-1.2;S.emph=1;}
     S.envPrev=e;}
   S.envCool=Math.max(0,(S.envCool||0)-dt);S.emph=Math.max(0,(S.emph||0)-dt*3);
   if(S.env&&S.emph>0){tg.by-=7*S.emph;tg.eo*=1+.1*S.emph;}
+  if(!S.env||!S.vis){const vv=C.vv;vv.o*=Math.exp(-dt*40);vv.w+=(.5-vv.w)*(1-Math.exp(-dt*20));vv.te*=Math.exp(-dt*40);}
   // piscar
   if(simT>S.nextBlink){S.blinkT=0;S.nextBlink=simT+1.8+Math.random()*2.6;}
   if(S.blinkT>=0){S.blinkT+=dt;const q=S.blinkT/.14;S.blink=q<.5?q*2:Math.max(0,2-q*2);if(q>=1){S.blinkT=-1;S.blink=0;}}
@@ -201,15 +208,15 @@ function updateRig(C,t,dt){
     e.brow.position.set(e.sx*.125,.168+(open-1)*.1+by*.0035+(happy?.035:0)-cover*.03,.2);
     e.brow.rotation.z=e.sx*P.ba*D*1.05;e.brow.rotation.y=-e.sx*.35;}
   C.cheeks.forEach(c=>c.material.opacity=P.blush*.5);
-  C.setMouth(S.mouth,P.open);
-  if(C.mustG){C.mustG.position.y=-.068+P.open*.01;C.mustG.scale.y=1+P.open*.2;}
+  C.setMouth(S.mouth,P.open,C.vv);
+  {const mo=S.mouth==='talk'?C.vv.o:P.open;if(C.mustG){C.mustG.position.y=-.068+mo*.01;C.mustG.scale.y=1+mo*.2;}}
   C.sweatS.visible=S.sweat;if(S.sweat)C.sweatS.position.set(.27,.14+Math.sin(t*9)*.012,.12);
   C.starS.forEach((s,i)=>{s.visible=S.stars;if(S.stars){const a=t*4+i*TAU/3;s.position.set(Math.cos(a)*.42,.4+Math.sin(a)*.08,Math.sin(a)*.3);s.material.rotation=t*3+i;}});
   const lh=Math.max(0,P.lift),bs=1/(1+lh/110);C.blob.position.set(0,.03-0*0,0);C.blob.scale.set(bs*(Math.abs(P.rot)>40?1.9:1)*(C.o.scale),bs*(Math.abs(P.rot)>40?.8:1)*(C.o.scale),1);C.blob.material.opacity=.9*bs;
   stepHair(C,dt);
 }
 /* ---------- fala ---------- */
-function say(C,id,opts){opts=opts||{};const dur=VOICE.durs[id];C.S.env=VOICE.env[id];C.S.envT0=simT;C.S.envPrev=0;C.S.talk=true;
+function say(C,id,opts){opts=opts||{};const dur=VOICE.durs[id];C.S.env=VOICE.env[id];C.S.vis=(typeof VOICE!=='undefined'&&VOICE.vis&&VOICE.vis[id])||null;C.S.envT0=simT;C.S.envPrev=0;C.S.talk=true;
   window.__sfxlog.push(['voice',+simT.toFixed(3),id]);
   showCap(SCRIPT[id],dur,C.o.label||'');
   return sleep(dur+(opts.pad===undefined?.1:opts.pad)).then(()=>{C.S.env=null;C.S.talk=false;});}

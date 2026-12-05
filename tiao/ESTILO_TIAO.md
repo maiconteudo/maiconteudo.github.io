@@ -74,3 +74,19 @@ Ep.4 "Tião na Autoescola" · "Primeiro dia de emprego" · "Bolo de aniversário
 - **Pipeline**: `sfxdump.js` gera `sfx.json` (use a versão passo-a-passo `__vstep(1)`, pois passos em blocos de 150 adiantam/atrasam eventos até ~3 quadros). `mix_ep4.py`: vozes RMS-normalizadas + SFX sintetizados (buzz, doorclose, tick, ding…) + jazz de elevador (Dm7–G7–Cmaj7–Am7) com ducking → `loudnorm I=-14 TP=-1.5`.
 - **Entrega do Ep.4**: 1080p (~91 MB) + 720p (~23 MB), 2:48, −14,1 LUFS / pico −1,0 dBFS, thumb sem texto, `titulo_descricao.txt`. Vozes cortadas em `ep4/trim.tar.gz` (não regerar: custa créditos).
 - **Atenção Shorts**: o render é 16:9; para contar como Short precisa de versão vertical 9:16 (pendente — layout de câmera/HUD precisaria ser refeito).
+
+## 9. ATUALIZAÇÃO (Ep.5 "Quem Foi?") — regras novas
+
+**Roteiro (obrigatório a partir do Ep.5):** o vídeo precisa ter *sentido* e ser um "dia comum de uma pessoa comum" com situação reconhecível (identificação). Estrutura: gancho no momento do problema (flash-forward) → "voltar 3 minutos" → contexto (entrada do prédio, portaria, chamar o elevador, vizinhos) → o problema → clima estranho → reviravolta/confissão → pergunta para comentários + teaser do próximo. Pensamentos do personagem = voz sem mexer a boca, com reverb e legenda em itálico.
+
+**Anti-bug de personagens (nunca mais um dentro do outro):**
+- `separate(dt)` em `director.js`: empurra pares a < 0.5 m (desligar por personagem com `S.noSep`).
+- Rotas por pontos (`route(C,pts)`), entradas escalonadas (≥ 0.9 s entre personagens pela porta), espaçamento mínimo de 0.7 m entre cabeças em planos de perfil.
+- Scanner `qa.js` (`window.__qaOn=true`): roda a linha do tempo inteira e lista "personagens" (< 0.42 m) e "cam-dentro" (câmera a < 0.55 m de um corpo). **Entregar só com 0 eventos.** Foco de câmera num personagem que está andando = câmera pode cair na rota de outro: use ponto fixo.
+- Revisar stills (`probe.js`) de cada plano: perspectiva pode "fundir" personagens alinhados com a câmera — mude o ângulo.
+
+**Sincronia labial por visemas:** `buildvoice5.py` extrai por quadro (30 fps) abertura (RMS), formantes LPC F1/F2 (abertura/largura/arredondar), energia de alta frequência (dentes em fricativas) e vales de energia (lábios fecham). `C.setMouth('talk',…,vv)` desenha elipse + dentes + língua; boca antecipa o áudio em 1 quadro.
+
+**Determinismo:** `__vstep` agora libera a thread a cada quadro (setTimeout 0): o resultado independe de como o passo é fatiado.
+
+**HUD Ep.5:** pílula CLIMA (4 níveis), andar, relógio "SEG 8:57", cartão de capítulo; thumbnail sempre sem texto.

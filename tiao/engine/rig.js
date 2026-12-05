@@ -74,9 +74,16 @@ function makeChar(o0){
   function lineTube(f){const pts=[];for(let i=0;i<=16;i++){const x=-.085+.17*i/16;pts.push(new THREE.Vector3(x,f(x),-x*x*3));}return mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),24,.012,6),matLine,false);}
   const mSmile=lineTube(x=>.05*Math.pow(x/.085,2)-.02),mSmirk=lineTube(x=>-.012+.055*(x+.085)/.17-.012*Math.pow(x/.085,2)),mWorry=lineTube(x=>-.05*Math.pow(x/.085,2)+.02);
   mouthG.add(mSmile,mSmirk,mWorry);
-  C.setMouth=function(type,open){
+  C.vv={o:0,w:.5,te:0};
+  C.setMouth=function(type,open,vv){
     mFull.visible=mHalf.visible=mTongue.visible=mTeeth.visible=false;mSmile.visible=mSmirk.visible=mWorry.visible=false;
-    if(type==='talk'||type==='open'){const q=type==='open'?Math.max(open,.85):open;mFull.visible=true;mFull.scale.set(.036+.026*q,.012+.07*q,.03);mFull.position.y=-.01*q;
+    if(type==='talk'&&vv){const q=vv.o,w=vv.w;
+      const hw=.024+.050*w+.014*q;                      // meia-largura: redondo(u/o) estreito, i/e largo
+      const hh=.006+.100*q*(1-.30*(w-.5));             // altura: a bem aberto, i/e mais achatado
+      mFull.visible=true;mFull.scale.set(hw,hh,.03);mFull.position.y=-.004-.012*q;
+      if(vv.te>.3&&q>.05){mTeeth.visible=true;mTeeth.scale.set(hw*.82,.011+.006*q,.03);mTeeth.position.set(0,-.004-.012*q+hh*.72,.004);}
+      if(q>.5){mTongue.visible=true;mTongue.scale.set(hw*.6,.014,.02);mTongue.position.set(0,-.012*q-hh*.55,.012);}}
+    else if(type==='open'){const q=Math.max(open,.85);mFull.visible=true;mFull.scale.set(.036+.026*q,.012+.07*q,.03);mFull.position.y=-.01*q;
       if(q>.4){mTongue.visible=true;mTongue.scale.set(.026,.016,.02);mTongue.position.set(0,-.045*q-.005,.012);}}
     else if(type==='grin'||type==='big'){const b=type==='big';mHalf.visible=true;mHalf.scale.set(b?.1:.088,b?.1:.07,.038);mHalf.position.y=.03;mTeeth.visible=true;mTeeth.scale.set(b?.092:.08,.021,.03);mTeeth.position.set(0,.026,.004);mTongue.visible=true;mTongue.scale.set(.032,.018,.02);mTongue.position.set(0,-(b?.058:.04),.01);}
     else if(type==='grit'){mTeeth.visible=true;mTeeth.scale.set(.088,.034,.032);mTeeth.position.set(0,0,.004);mHalf.visible=true;mHalf.scale.set(.09,.014,.03);mHalf.position.y=-.026;}

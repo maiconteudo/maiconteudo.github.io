@@ -62,7 +62,7 @@ function chapter(n,label,sec){$('cn').textContent=n;$('ct').textContent=label;$(
 function onomato(text){const e=$('sfxT');e.textContent=text;e.classList.remove('go');void e.offsetWidth;e.classList.add('go');}
 function flash(a){const f=$('flash');f.style.transition='none';f.style.opacity=a||.9;void f.offsetWidth;f.style.transition='opacity .25s';f.style.opacity=0;}
 let CAP=null;
-function showCap(text,dur,label){const words=text.split(' '),wt=words.map(w=>w.length+2),sum=wt.reduce((a,b)=>a+b,0);let acc=0;const starts=wt.map(x=>{const s=acc/sum*(dur*.94);acc+=x;return s});
+function showCap(text,dur,label,th){$('cap').classList.toggle('th',!!th);const words=text.split(' '),wt=words.map(w=>w.length+2),sum=wt.reduce((a,b)=>a+b,0);let acc=0;const starts=wt.map(x=>{const s=acc/sum*(dur*.94);acc+=x;return s});
   // legenda em blocos curtos (até ~34 caracteres, quebra em pontuação): 1 linha por vez
   const chunk=[];let c=0,len=0;words.forEach((w,i)=>{if(i>0&&(len+w.length+1>34||(/[.!?,;:…]$/.test(words[i-1])&&len>12))){c++;len=0;}chunk.push(c);len+=w.length+1;});
   $('cap').innerHTML=words.map(w=>`<span>${w}</span>`).join(' ');CAP={t0:simT,dur,starts,chunk,spans:[...$('cap').children],idx:-2};}
@@ -75,6 +75,28 @@ const TICKERS=[];
 function anim(dur,fn,ease){const t0=simT;return new Promise(res=>{TICKERS.push({t0,dur,fn,res,ease:ease||(x=>x)});});}
 function stepTickers(dt){for(let i=TICKERS.length-1;i>=0;i--){const k=TICKERS[i],u=clamp((simT-k.t0)/k.dur,0,1);k.fn(k.ease(u),u,dt);if(u>=1){TICKERS.splice(i,1);k.res();}}}
 const everyFrame=[];
+
+/* ---------- anti-colisão: personagens nunca atravessam um ao outro ---------- */
+window.SEP={on:true,R:.5};
+function separate(dt){
+  if(!SEP.on)return;
+  const L=CHARS.filter(c=>c.root.visible&&!c.S.noSep&&!c.S.frozen);
+  for(let it=0;it<3;it++)for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){
+    const a=L[i].S,b=L[j].S;if(Math.abs((a.y||0)-(b.y||0))>.8)continue;
+    let dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz);
+    if(d<SEP.R){if(d<1e-3){dx=1;dz=0;d=1;}const k=(SEP.R-d)*.5*.6/d;
+      a.x-=dx*k;a.z-=dz*k;b.x+=dx*k;b.z+=dz*k;if(a.px!==undefined){a.px-=dx*k;a.pz-=dz*k;}if(b.px!==undefined){b.px+=dx*k;b.pz+=dz*k;}
+      L[i].root.position.x=a.x;L[i].root.position.z=a.z;L[j].root.position.x=b.x;L[j].root.position.z=b.z;}}
+}
+window.__qalog=window.__qalog||[];
+function qaCheck(t){
+  const L=CHARS.filter(c=>c.root.visible);const cp=camera.position;
+  for(let i=0;i<L.length;i++){const a=L[i].S;
+    const dc=Math.hypot(a.x-cp.x,a.z-cp.z);
+    if(dc<.55&&cp.y>.1&&cp.y<2.2)window.__qalog.push([+t.toFixed(2),'cam-dentro',(L[i].o&&(L[i].o.name||L[i].o.label))||i,+dc.toFixed(2),[+cp.x.toFixed(2),+cp.z.toFixed(2)],[+a.x.toFixed(2),+a.z.toFixed(2)]]);
+    for(let j=i+1;j<L.length;j++){const b=L[j].S;if(Math.abs((a.y||0)-(b.y||0))>.8)continue;const d=Math.hypot(a.x-b.x,a.z-b.z);
+      if(d<.42)window.__qalog.push([+t.toFixed(2),'personagens',((L[i].o&&(L[i].o.name||L[i].o.label))||i)+'+'+((L[j].o&&(L[j].o.name||L[j].o.label))||j),+d.toFixed(2)]);}}
+}
 /* ---------- loop ---------- */
 const CHARS=[];function regChar(C){CHARS.push(C);return C;}
 function frame(dt){
@@ -82,7 +104,9 @@ function frame(dt){
   const t=simT;
   for(const C of CHARS)if(C.root.visible)stepChar(C,dt);
   stepTickers(dt);for(const f of everyFrame)f(dt,t);
+  separate(dt);
   stepCam(dt,t);
+  if(window.__qaOn)qaCheck(t);
   const f0=[CAMS.f[0].v,CAMS.f[1].v,CAMS.f[2].v];
   for(const C of CHARS)if(C.root.visible)updateRig(C,t,dt);
   if(window.CURSET&&window.CURSET.tick)window.CURSET.tick(t,dt);
@@ -94,7 +118,7 @@ function frame(dt){
 let lastN=performance.now();window.__freeze=false;
 function tick(n){const dt=Math.min(.05,(n-lastN)/1000);lastN=n;if(!window.__freeze)frame(dt);requestAnimationFrame(tick);}
 window.__vstep=async function(n,render){window.__freeze=true;const AM=window.__am=window.__am||new Map();
-  for(let i=0;i<n;i++){window.__nr=!(render&&i===n-1);frame(1/30);await Promise.resolve();await Promise.resolve();await Promise.resolve();
+  for(let i=0;i<n;i++){window.__nr=!(render&&i===n-1);frame(1/30);await new Promise(r=>setTimeout(r,0));
     for(const a of document.getAnimations()){if(!AM.has(a))AM.set(a,simT);a.pause();a.currentTime=(simT-AM.get(a))*1000;}}
   window.__nr=false;};
 function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();stage.style.setProperty('--u',(w/100)+'px');}
