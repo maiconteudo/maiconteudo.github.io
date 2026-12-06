@@ -20,7 +20,7 @@ Canal: nome ainda NÃO definido ("Vida doDudu" recusado; recomendado **Dudu Preg
 7. HUD de relógio nunca pode ser confundido com a hora real (cartão "SÁBADO 10h02"; cronômetros em "23 min 08 s").
 **Formato**
 8. Vídeo longo **≥ 3:00** (meta futura ~10 min). **Short vertical 9:16 (1080×1920) ≤ 2:58** e **com o mesmo conteúdo/animações do longo** (só encurtando pausas — flag `TRIM`), com a **thumb embutida nos primeiros 0,8 s**.
-9. **Thumb SEM texto** (rosto grande, expressão exagerada, 2–3 cores fortes, cenário desfocado). Texto é aplicado depois.
+9. **Thumb SEM texto** (rosto grande, expressão exagerada, 2–3 cores fortes, cenário desfocado). Texto é aplicado depois — pelo Maicon, em outro app (Ep.9: "QUAL DOS PORTÃO AZUL?" com setas vermelhas, "?" e contorno azul; guardada em `dudu/ep9/thumb_ep9_v_publicada.png`). Quando o Maicon mandar a thumb final, **ela substitui a nossa e é a ÚNICA imagem nos 0,8 s iniciais do Short**.
 10. Título simples ≤ 100 caracteres com o gancho nos 40 primeiros + descrição limpa + hashtags (arquivo `titulo_descricao_EpN.txt`).
 11. Áudio: loudnorm **−14 LUFS, TP −1,5**; 1080p 30 fps; legenda branca pequena, 1 linha, blocos curtos, sem destaque amarelo.
 **Visual**
