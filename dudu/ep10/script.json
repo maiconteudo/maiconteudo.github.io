@@ -1,7 +1,477 @@
-[["R01","R","Sua mãe te manda ao mercado. *Só o pão.* Só o pão."],
-["N01","N","Filho, vai no mercado e traz *só o pão*, tá?"],
-["D01","D","Só o pão? Fácil."],
-["R02","R","Fácil. Você entra com *cinco reais.* Só o pão."],
-["R03","R","Vinte minutos depois. Você sai com *quatrocentos reais* de compras."],
-["D02","D","Cadê o pão?"],
-["R04","R","E sem o *pão.*"]]
+[
+[
+"R01",
+"R",
+"Isto é o recibo de uma compra de *só o pão.*"
+],
+[
+"R02",
+"R",
+"Procure o pão. Eu espero."
+],
+[
+"D01",
+"D",
+"Cadê o pão?"
+],
+[
+"R03",
+"R",
+"Essa história começa com uma frase da sua mãe."
+],
+[
+"R04",
+"R",
+"Sua mãe te manda ao mercado. *Só o pão.*"
+],
+[
+"N01",
+"N",
+"Filho, vai no mercado e traz *só o pão*, tá?"
+],
+[
+"D02",
+"D",
+"Só o pão? Fácil."
+],
+[
+"N02",
+"N",
+"Leva o cartão. O pão é uns *cinco reais.*"
+],
+[
+"R05",
+"R",
+"Cinco reais. Só o pão. O que poderia dar errado?"
+],
+[
+"N03",
+"N",
+"E volta rápido que o meu café tá quente!"
+],
+[
+"R06",
+"R",
+"O café está a *oitenta graus.* Anota isso."
+],
+[
+"d01",
+"d",
+"Entro, pego o pão, saio. Fácil."
+],
+[
+"R07",
+"R",
+"O mercado conhece esse plano. E tem *sete truques* para ele."
+],
+[
+"R08",
+"R",
+"Spoiler: você cai em todos."
+],
+[
+"R09",
+"R",
+"Primeiro, você pega um carrinho. Para *um* pão."
+],
+[
+"R10",
+"R",
+"Truque *um:* o pão fica no fundo."
+],
+[
+"R11",
+"R",
+"Pão, leite, ovo… o básico costuma ficar longe da porta."
+],
+[
+"R12",
+"R",
+"Assim você atravessa a loja inteira para chegar nele."
+],
+[
+"d02",
+"d",
+"É só passar reto."
+],
+[
+"R13",
+"R",
+"Ele passou reto pela fruta. Pelo chocolate. Pelo chocolate *de novo.*"
+],
+[
+"D03",
+"D",
+"Esse corredor eu já vi."
+],
+[
+"R14",
+"R",
+"Truque *dois:* a música."
+],
+[
+"R15",
+"R",
+"Um estudo de 1982 achou que música lenta faz o povo andar mais devagar. E comprar mais."
+],
+[
+"D04",
+"D",
+"Nossa… que música boa."
+],
+[
+"R16",
+"R",
+"Ele levou *onze minutos* para atravessar a seção de arroz."
+],
+[
+"M01",
+"M",
+"Dá licença?"
+],
+[
+"n01",
+"n",
+"Filho, já pegou o pão?"
+],
+[
+"D05",
+"D",
+"Tô chegando, mãe!"
+],
+[
+"R17",
+"R",
+"Ele estava no arroz. O pão estava a *vinte metros.*"
+],
+[
+"R18",
+"R",
+"Truque *três:* a provinha grátis."
+],
+[
+"V01",
+"V",
+"Experimenta! É de graça!"
+],
+[
+"R19",
+"R",
+"Ganhar uma coisa dá vontade de retribuir. Isso tem nome: reciprocidade."
+],
+[
+"D06",
+"D",
+"Hmm. Delicioso."
+],
+[
+"V02",
+"V",
+"Leva o pacote?"
+],
+[
+"D07",
+"D",
+"Levo."
+],
+[
+"R20",
+"R",
+"Ele pegou *sete* provinhas. Sentiu que devia sete pacotes."
+],
+[
+"V03",
+"V",
+"Você de novo?"
+],
+[
+"R21",
+"R",
+"A provinha era de graça. O pacote, não."
+],
+[
+"R22",
+"R",
+"Truque *quatro:* o preço que mente com educação."
+],
+[
+"R23",
+"R",
+"R$ 9,99 parece mais perto de nove do que de dez. O cérebro lê o primeiro número primeiro."
+],
+[
+"D08",
+"D",
+"Nove reais! Tá de graça!"
+],
+[
+"R24",
+"R",
+"São dez. Mas ele sentiu *nove.*"
+],
+[
+"R25",
+"R",
+"Tinha uma plaquinha amarela: *OFERTA.* Até sem desconto, ela costuma ajudar a vender."
+],
+[
+"D09",
+"D",
+"Oferta! Eu nem gosto de ervilha."
+],
+[
+"R26",
+"R",
+"Agora gosta. Seis latas."
+],
+[
+"n02",
+"n",
+"E aí, o pão?"
+],
+[
+"D10",
+"D",
+"Tô com ele na mão!"
+],
+[
+"R27",
+"R",
+"Na mão dele: seis latas de ervilha."
+],
+[
+"R28",
+"R",
+"Truque *cinco:* a altura dos olhos."
+],
+[
+"R29",
+"R",
+"O que fica na altura dos olhos costuma vender mais. E muitas vezes é onde ficam os mais caros."
+],
+[
+"D11",
+"D",
+"Esse aqui, que tá na minha cara."
+],
+[
+"R30",
+"R",
+"O mais barato? Lá embaixo. De joelhos."
+],
+[
+"R31",
+"R",
+"Ele não olhou para baixo. Ninguém olha para baixo."
+],
+[
+"R32",
+"R",
+"Truque *seis:* o limite."
+],
+[
+"R33",
+"R",
+"Máximo três por cliente. Parece que vai acabar."
+],
+[
+"D12",
+"D",
+"Só três?! Corre!"
+],
+[
+"R34",
+"R",
+"Ele nem queria *um.* Levou três."
+],
+[
+"R35",
+"R",
+"O limite era por visita. Ele fez *duas.*"
+],
+[
+"M02",
+"M",
+"Ei! Você já levou três."
+],
+[
+"D13",
+"D",
+"Era outro eu."
+],
+[
+"R36",
+"R",
+"Não era."
+],
+[
+"n03",
+"n",
+"Filho, o café tá esfriando!"
+],
+[
+"D14",
+"D",
+"Já vou, mãe!"
+],
+[
+"R37",
+"R",
+"O café está a *quarenta graus.* A paciência dela, também."
+],
+[
+"R38",
+"R",
+"Truque *sete:* o caixa."
+],
+[
+"R39",
+"R",
+"Na fila você fica parado, com a cesta cheia, olhando para… bala."
+],
+[
+"R40",
+"R",
+"Olha a fila. Ninguém veio para mais de uma coisa."
+],
+[
+"R41",
+"R",
+"Chiclete. Pilha. Um chaveiro de abacaxi."
+],
+[
+"M03",
+"M",
+"Dá quatrocentos e doze e noventa."
+],
+[
+"D15",
+"D",
+"Mas eu só queria o pão…"
+],
+[
+"R42",
+"R",
+"O cartão da sua mãe aprovou. Cartão de mãe sempre aprova."
+],
+[
+"R43",
+"R",
+"No outro lado da cidade, o celular da sua mãe vibra."
+],
+[
+"E01",
+"E",
+"Compra aprovada: quatrocentos e doze reais e noventa centavos."
+],
+[
+"N04",
+"N",
+"QUATROCENTOS E DOZE?!"
+],
+[
+"R44",
+"R",
+"Café: *vinte e três* graus. Paciência: zero."
+],
+[
+"D16",
+"D",
+"Mãe, cheguei!"
+],
+[
+"N05",
+"N",
+"Cadê o pão?!"
+],
+[
+"D17",
+"D",
+"O pão… tá… aqui… em algum lugar…"
+],
+[
+"R45",
+"R",
+"Tem de tudo. Menos o pão."
+],
+[
+"Z01",
+"Z",
+"Ô, moço! O pão!"
+],
+[
+"R46",
+"R",
+"O pão cumpriu o papel dele: esperou."
+],
+[
+"N06",
+"N",
+"Deixa que eu vou. É *só o pão.*"
+],
+[
+"R47",
+"R",
+"Essa frase de novo."
+],
+[
+"D18",
+"D",
+"Mãe, cadê o pão?"
+],
+[
+"N07",
+"N",
+"…Tava em oferta."
+],
+[
+"R48",
+"R",
+"É de família."
+],
+[
+"Z02",
+"Z",
+"Esqueceram o pão! Deu cinco reais."
+],
+[
+"R49",
+"R",
+"O pão custou *cinco reais.* Como ela disse."
+],
+[
+"R50",
+"R",
+"Tradutor de mercado."
+],
+[
+"R51",
+"R",
+"Só o pão: quatrocentos e doze reais."
+],
+[
+"R52",
+"R",
+"Oferta: uma plaquinha."
+],
+[
+"R53",
+"R",
+"Limite de três: leve três."
+],
+[
+"R54",
+"R",
+"Nove e noventa e nove: dez."
+],
+[
+"R55",
+"R",
+"Volto já: vinte e três minutos."
+],
+[
+"R56",
+"R",
+"Qual foi a maior compra que você já fez só para pegar o pão? Comenta o valor!"
+]
+]

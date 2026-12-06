@@ -2,7 +2,7 @@
    Referência: vídeos de "narrador sarcástico" que o Maicon mandou (legenda karaokê, balão preso na cabeça,
    manchete serifada + etiqueta, carimbo, placa, tags). Tudo em unidades --u (1% da largura do palco). */
 .nr-on #cap{display:none}
-#nr{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#nr{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:3}
 #ghost{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0}
 #ghost.go{animation:ghostx var(--gd,.6s) ease-out forwards}
 @keyframes ghostx{0%{opacity:1}100%{opacity:0}}
@@ -97,3 +97,53 @@
 #nspot.out{animation:spout .25s ease-in forwards}
 @keyframes spin_{0%{opacity:0}100%{opacity:1}}
 @keyframes spout{0%{opacity:1}100%{opacity:0}}
+
+/* ---- etiqueta de preço ---- */
+#nprice{position:absolute;left:var(--px,50%);top:var(--py,30%);opacity:0;display:flex;align-items:flex-start;gap:calc(var(--u)*.6);padding:calc(var(--u)*1.4) calc(var(--u)*3.2);background:#ffe14d;border:calc(var(--u)*.6) solid #d6402c;border-radius:calc(var(--u)*1.8);
+  box-shadow:0 calc(var(--u)*.8) 0 rgba(26,15,31,.35),inset 0 0 0 calc(var(--u)*.3) #fff6b8;transform:translate(-50%,0) rotate(-4deg);font-family:Anton,Impact,sans-serif;color:#d6402c;line-height:.9}
+#nprice u{text-decoration:none;font-family:Fredoka,system-ui,sans-serif;font-weight:700;font-size:calc(var(--u)*4.4);margin-top:calc(var(--u)*1.2)}
+#nprice b{font-weight:400;font-size:calc(var(--u)*14);transform-origin:50% 70%;transition:transform .32s cubic-bezier(.2,1.8,.4,1)}
+#nprice s{text-decoration:none;font-size:calc(var(--u)*6.4);margin-top:calc(var(--u)*1.2);transition:transform .3s,opacity .3s;transform-origin:0 0}
+#nprice.em b{transform:scale(1.3)}
+#nprice.em s{transform:scale(.62);opacity:.5}
+.horiz #nprice{padding:calc(var(--u)*.9) calc(var(--u)*2.2)}
+.horiz #nprice u{font-size:calc(var(--u)*2.6)}
+.horiz #nprice b{font-size:calc(var(--u)*8.2)}
+.horiz #nprice s{font-size:calc(var(--u)*3.8)}
+#nprice.on{animation:prin .42s cubic-bezier(.2,1.7,.35,1) both}
+#nprice.out{animation:prout .22s ease-in forwards}
+@keyframes prin{0%{opacity:0;transform:translate(-50%,10%) rotate(-16deg) scale(.4)}100%{opacity:1;transform:translate(-50%,0) rotate(-4deg) scale(1)}}
+@keyframes prout{0%{opacity:1;transform:translate(-50%,0) rotate(-4deg) scale(1)}100%{opacity:0;transform:translate(-50%,-20%) rotate(-8deg) scale(.7)}}
+
+/* ---- notificação de celular ---- */
+#nnotif{position:absolute;left:50%;top:var(--ny,3%);width:calc(var(--u)*80);opacity:0;display:flex;gap:calc(var(--u)*2.2);align-items:center;background:rgba(250,250,253,.97);border-radius:calc(var(--u)*3.2);
+  padding:calc(var(--u)*1.8) calc(var(--u)*2.6);box-shadow:0 calc(var(--u)*1.1) calc(var(--u)*3.2) rgba(0,0,0,.38);font-family:Fredoka,system-ui,sans-serif;color:#14101a;transform:translate(-50%,-160%)}
+.horiz #nnotif{width:calc(var(--u)*46);gap:calc(var(--u)*1.4);padding:calc(var(--u)*1.1) calc(var(--u)*1.6);border-radius:calc(var(--u)*2)}
+#nnotif i{flex:none;width:calc(var(--u)*10);height:calc(var(--u)*10);border-radius:calc(var(--u)*2.4);background:linear-gradient(135deg,#7a2cf0,#c24bff);position:relative;box-shadow:inset 0 calc(var(--u)*.3) 0 rgba(255,255,255,.35)}
+#nnotif i:after{content:"";position:absolute;left:18%;right:18%;top:30%;height:40%;background:#fff;border-radius:calc(var(--u)*.9);box-shadow:inset 0 calc(var(--u)*-.9) 0 #ffd6ff}
+.horiz #nnotif i{width:calc(var(--u)*5.8);height:calc(var(--u)*5.8);border-radius:calc(var(--u)*1.4)}
+#nnotif u{display:block;text-decoration:none;font-weight:500;font-size:calc(var(--u)*2.5);letter-spacing:.06em;color:#6b6676;text-transform:uppercase}
+#nnotif b{display:block;font-weight:700;font-size:calc(var(--u)*4);line-height:1.1;margin-top:calc(var(--u)*.3)}
+.horiz #nnotif u{font-size:calc(var(--u)*1.5)}
+.horiz #nnotif b{font-size:calc(var(--u)*2.4)}
+#nnotif.on{animation:ntin .5s cubic-bezier(.2,1.5,.4,1) both,ntvib .5s .5s linear 2}
+#nnotif.out{animation:ntout .28s ease-in forwards}
+@keyframes ntin{0%{opacity:0;transform:translate(-50%,-160%)}100%{opacity:1;transform:translate(-50%,0)}}
+@keyframes ntout{0%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-160%)}}
+@keyframes ntvib{0%,100%{margin-left:0}20%{margin-left:calc(var(--u)*-.8)}40%{margin-left:calc(var(--u)*.8)}60%{margin-left:calc(var(--u)*-.6)}80%{margin-left:calc(var(--u)*.6)}}
+
+/* ---- recibo rolante (lista de compras que sobe) ---- */
+#nlist{position:absolute;left:var(--lx,50%);top:var(--ly,10%);width:calc(var(--u)*34);height:calc(var(--u)*var(--lh,44));opacity:0;overflow:hidden;background:#fffdf2;border:calc(var(--u)*.45) solid #1a0f1f;border-radius:calc(var(--u)*1.2);
+  box-shadow:0 calc(var(--u)*.8) 0 rgba(26,15,31,.38);transform:translate(-50%,0) rotate(-2deg);font-family:Fredoka,system-ui,sans-serif;color:#2a2230}
+.horiz #nlist{width:calc(var(--u)*26)}
+#nlist .in{padding:calc(var(--u)*1.2) calc(var(--u)*2) 0;will-change:transform}
+#nlist .in div{display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*1.2);height:calc(var(--u)*3.4);font-weight:600;font-size:calc(var(--u)*2.6);letter-spacing:.02em;text-transform:uppercase;border-bottom:calc(var(--u)*.25) dashed rgba(26,15,31,.32);white-space:nowrap}
+.horiz #nlist .in div{height:calc(var(--u)*2.6);font-size:calc(var(--u)*1.75);gap:calc(var(--u)*.8)}
+#nlist .in div i{font-style:normal;font-variant-numeric:tabular-nums;font-weight:700}
+#nlist .in div.hot{background:#ffe14d;margin:0 calc(var(--u)*-2);padding:0 calc(var(--u)*2)}
+#nlist.on{animation:lsin .38s cubic-bezier(.2,1.6,.4,1) both}
+#nlist.on .in{animation:lsc var(--ld,2.4s) cubic-bezier(.3,.05,.35,1) both}
+#nlist.out{animation:lsout .24s ease-in forwards}
+@keyframes lsin{0%{opacity:0;transform:translate(-50%,8%) rotate(-9deg) scale(.7)}100%{opacity:1;transform:translate(-50%,0) rotate(-2deg) scale(1)}}
+@keyframes lsout{0%{opacity:1;transform:translate(-50%,0) rotate(-2deg)}100%{opacity:0;transform:translate(-50%,-12%) rotate(-6deg) scale(.85)}}
+@keyframes lsc{0%{transform:translateY(0)}100%{transform:translateY(calc(var(--u)*var(--lt,-20)))}}

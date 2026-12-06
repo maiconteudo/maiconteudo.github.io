@@ -230,6 +230,8 @@ body{font-family:"Fredoka",system-ui,sans-serif;display:flex;justify-content:cen
 .vert #fato{zoom:1.2;top:30%;left:2.4%;width:calc(var(--u)*34)}
 #cap.nar:before{content:"NARRADOR";display:block;font-size:.55em;letter-spacing:.24em;font-weight:700;color:#9ae7ff;margin-bottom:.1em;text-shadow:0 0 calc(var(--u)*.4) rgba(0,0,0,.9)}
 #night{display:none}
+#end>span,#end>i{opacity:0;transition:opacity .5s}
+#end.cta>span,#end.cta>i{opacity:1}
 </style></head><body>
 <div class="stage" id="stage">
  <div class="vig"></div><div id="grade"></div><div id="flash"></div><div id="wipe"></div>
@@ -242,7 +244,7 @@ body{font-family:"Fredoka",system-ui,sans-serif;display:flex;justify-content:cen
  <div id="pop"></div><div id="chap"><div class="n" id="cn"></div><div class="t" id="ct"></div></div>
  <div id="rew"></div><div id="stamp">APROVADO</div>
  <div id="sfxT"></div><div id="spk"></div><div id="cap"></div>
- <div id="end"><b>TRADUTOR DE MERCADO</b><ul class="tr"><li>“Promoção” <i>= sei lá</i></li><li>“Leve 3” <i>= leve 3</i></li><li>“Últimas unidades” <i>= tem mais</i></li><li>“Só hoje” <i>= todo dia</i></li></ul><span>Qual truque do mercado já te pegou? Comenta!</span><i>SE INSCREVE!</i></div>
+ <div id="end"><b>TRADUTOR DE MERCADO</b><ul class="tr"><li>“SÓ O PÃO” <i>= R$ 412,90</i></li><li>“OFERTA!” <i>= só uma plaquinha</i></li><li>“LIMITE DE 3” <i>= leve 3</i></li><li>“R$ 9,99” <i>= R$ 10</i></li><li>“VOLTO JÁ” <i>= 23 minutos</i></li></ul><span>Qual foi a maior compra que você já fez só para pegar o pão? Comenta o valor!</span><i>SE INSCREVE!</i></div>
 </div>
 <script src="three.min.js"></script>
 <script src="voice.js"></script>
@@ -252,7 +254,6 @@ body{font-family:"Fredoka",system-ui,sans-serif;display:flex;justify-content:cen
 <script src="props.js"></script>
 <script src="sets.js"></script>
 <script src="sets_mercado.js"></script>
-<script src="sets_mercado10.js"></script>
 <script src="gags.js"></script>
 <script src="director.js"></script>
 <script src="narr.js"></script>
