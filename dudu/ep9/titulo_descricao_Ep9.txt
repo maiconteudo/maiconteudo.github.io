@@ -16,8 +16,8 @@ Neste episódio o Dudu, entregador de moto, pega 3 pedidos na mesma bag (pizza, 
 0:16 Novo pedido: 3 entregas, 1 bag
 0:48 Entregas do Marcão e do Tales
 1:15 O portão azul da Vânia
-2:09 O rodízio
-2:50 TRADUTOR DE CLIENTE
+2:10 O rodízio
+2:51 TRADUTOR DE CLIENTE
 
 👀 Detalhe: o papelzinho tem uma segunda linha ainda menor. Você leu? E repara na nuvem escura lá na frente: é sempre o destino do Dudu.
 💬 Qual foi a pior instrução de endereço que você já recebeu? Comenta aqui que eu coloco no próximo Tradutor de Cliente!
@@ -46,7 +46,7 @@ Qual foi a pior instrução de endereço que você já recebeu? Comenta!
 Tradutor de Cliente 👇 "É pertinho" = 7 km · "Portão azul" = todos · "Tô descendo" = 15 min · "Deixa na portaria" = não tem portaria. Qual foi a pior instrução de endereço que você já recebeu?
 
 ---------- NOTAS DE PRODUÇÃO (não publicar) ----------
-- Capítulos do longo (marcas determinísticas do motor): sA 0:00 · sB 0:16 · sC 0:48 · sD 1:15 · sE 2:09 · sF 2:50 · total 3:02,9.
-- Short: mesmo conteúdo do longo com pausas encurtadas (flag TRIM) = 2:49,8 + 0,8 s de thumb = 2:50,6 (limite 2:58). Áudio −14 LUFS / TP ≤ −1,5.
+- Capítulos do longo (marcas do motor deslocadas −0,43 s pelo corte do céu em branco inicial; arredondados para cima p/ não cair na cena anterior): 0:00 · 0:16 · 0:48 · 1:15 · 2:10 · 2:51 · total 3:02,4 (182,43 s).
+- Short: mesmo conteúdo do longo com pausas encurtadas (flag TRIM) = 2:49,3 + 0,8 s de thumb = 2:50,1 (limite 2:58). Áudio −14 LUFS / TP ≤ −1,5.
 - Thumbs sem texto: thumb_ep9_h.jpg (1920×1080) e thumb_ep9_v.jpg (1080×1920). Texto da thumb, se quiser, é aplicado depois.
 - Moto = "Fan 160-inspired" SEM logotipo (monetização segura). Não citar marca na descrição.
