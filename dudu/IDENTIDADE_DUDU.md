@@ -1,8 +1,8 @@
 # IDENTIDADE DO DUDU — documento mestre (LEIA ANTES DE QUALQUER EPISÓDIO)
 
 > Este é o estilo/identidade do canal do Maicon. **Não pode ser perdido nem "melhorado" sem pedido.**
-> Qualquer chat/sessão do Claude que for mexer em vídeos do Dudu deve ler este arquivo e `tiao/ESTILO_TIAO.md` (histórico técnico completo) primeiro.
-> Repositório: github.com/maiconteudo/maiconteudo.github.io → pasta `tiao/`.
+> Qualquer chat/sessão do Claude que for mexer em vídeos do Dudu deve ler este arquivo e `dudu/ESTILO_DUDU.md` (histórico técnico completo) primeiro.
+> Repositório: github.com/maiconteudo/maiconteudo.github.io → pasta `dudu/`.
 
 ## 1. O que é a série
 Comédia **3D animada em pt-BR**, feita 100% em código (Three.js r128 toon + Playwright + ffmpeg). Personagem fixo **Dudu** (Eduardo): boneco de contorno preto grosso, cabeça grande, rosto simples e fofo, cabelo curto, óculos estilo Juliet/lupa na testa, corrente de prata. Desastrado, falador, sonhador.
@@ -34,11 +34,11 @@ Dudu `71UaF1rBHO8vXlliAqQg` · Dona Neide/mãe `pTvaBhRPJxXaOQkalYkj` · Seu Zé
 Códigos de fala no `script.json`: D Dudu · d pensamento (reverb) · N Neide · V Vânia/Vera · M Marcão · T Tales · E aviso/app.
 Custo de voz é irrisório (~US$0,00005/fala): ver `credits_balance_get`; **não** chamar vidIQ pago (créditos só renovam em 2026-12-20, salvo se o Maicon disser que comprou).
 
-## 4. Motor e pipeline (tudo em `tiao/engine` + `tiao/epN`)
+## 4. Motor e pipeline (tudo em `dudu/engine` + `dudu/epN`)
 - Rig/atos (`rig.js`, `acts.js`): idle wave walk run jump hop scare dance fall laugh cry shrug facepalm think point knead ride drag tumble victory sit statue sneeze press fan cough hum tense zen hold(+angry/cheer/point/shock/dizzy/proud). `setAct()` cancela rota em andamento. `route(C,pts,speed)`.
 - Câmera: `shot({at,h,az,el,d,fov,rate,cut,set})`, `closeOn(C,{az,d,h,fov})`, `DM` afasta a câmera; `at:` aceita personagem ou `[x,y,z]`.
 - Helpers: `say`, `think`, `pa`, `anim`, `sfx`, `W`, `chapter`, `rewind`, `endCard`, `mkSet/useSet`, `holdIn/holdOut`, `separate()`.
-- Fluxo de um episódio: roteiro (`ROTEIRO.md`) → aprovação do Maicon → `script.json` → Speko (1 chamada/fala) → `collect.py` → `buildvoice5.py` (trim + visemas → `voice.js`) → `epN_head.js`+`scenesN.js`+`tlN.js` (`build.sh`) → stills `probe.js` (**mostrar frames-chave antes de renderizar**) → `qa.js` (0 eventos, longo e `?short=1`) → `render_all.sh TAG FRAMES QUERY VERT` (4 workers; ~18 min longo) → `mixN.py` + loudnorm → ffmpeg (libx264 crf 21, aac 192k) → thumbs (`thumbN.js`, `VERT=1`) → Short = thumb 0,8 s + vertical (concat) → textos → copiar fontes p/ `tiao/epN` → commit/push (sem PR a menos que peçam) → entregar arquivos.
+- Fluxo de um episódio: roteiro (`ROTEIRO.md`) → aprovação do Maicon → `script.json` → Speko (1 chamada/fala) → `collect.py` → `buildvoice5.py` (trim + visemas → `voice.js`) → `epN_head.js`+`scenesN.js`+`tlN.js` (`build.sh`) → stills `probe.js` (**mostrar frames-chave antes de renderizar**) → `qa.js` (0 eventos, longo e `?short=1`) → `render_all.sh TAG FRAMES QUERY VERT` (4 workers; ~18 min longo) → `mixN.py` + loudnorm → ffmpeg (libx264 crf 21, aac 192k) → thumbs (`thumbN.js`, `VERT=1`) → Short = thumb 0,8 s + vertical (concat) → textos → copiar fontes p/ `dudu/epN` → commit/push (sem PR a menos que peçam) → entregar arquivos.
 - Ambiente: Chromium/Playwright já instalados (`NODE_PATH=/opt/node-tools/node_modules`), ffmpeg, python3 com numpy. Vertical = `?v=1` (viewport 360×640, DSF 3, VK=1.9); Short = `?short=1&v=1`.
 - Mix: `python3 mixN.py qa_X.json OUT.wav` (precisa da marca 'sF' para a música brilhante) → `loudnorm=I=-14:TP=-1.5:LRA=11`.
 
@@ -51,9 +51,9 @@ Custo de voz é irrisório (~US$0,00005/fala): ver `credits_balance_get`; **não
 | 4 | O Elevador | feito (3D, Dudu) |
 | 5 | Quem Foi? | feito (+vertical) |
 | 6 | Novato sempre leva a culpa? | feito |
-| 7 | Gênio da Letra Miúda | PARADO (`tiao/ep7`, roteiro a reescrever) |
+| 7 | Gênio da Letra Miúda | PARADO (`dudu/ep7`, roteiro a reescrever) |
 | 8 | A Fila do Mercado | **feito, aprovado** (long 3:09 + Short 2:54) — o estilo de referência |
-| 9 | O Portão Azul (Dudu entregador de moto) | roteiro em `tiao/ep9/ROTEIRO.md`, aguardando aprovação |
+| 9 | O Portão Azul (Dudu entregador de moto) | roteiro em `dudu/ep9/ROTEIRO.md`, aguardando aprovação |
 
 **Referência de estilo preferida pelo Maicon: o longo do Ep.8 (3:09)** — "o estilo tá muito engraçado". Reproduzir sua dinâmica: cold open caótico → rebobinar → escalada com HUD → loop → tradutor.
 
@@ -68,6 +68,6 @@ Dudu entregador de moto (**Honda Fan 160 2025/26 remasterizada**, sem logotipos:
 - Ideia dele para ganhar tempo: ele ativa "Sonnet extra"/modo de pensamento máximo para vídeos novos.
 
 ## 8. Onde está cada coisa
-- Este arquivo: `tiao/IDENTIDADE_DUDU.md` · histórico técnico: `tiao/ESTILO_TIAO.md` · thumbs: `tiao/GUIA_THUMBS.md` · skill: `.claude/skills/dudu-serie/` · roteiro atual: `tiao/ep9/ROTEIRO.md`.
-- Fontes de cada episódio: `tiao/epN/` (inclui `trim.tar.gz` = vozes aparadas → não regerar). Motor: `tiao/engine/`. Utilitários: `tiao/tools/`.
+- Este arquivo: `dudu/IDENTIDADE_DUDU.md` · histórico técnico: `dudu/ESTILO_DUDU.md` · thumbs: `dudu/GUIA_THUMBS.md` · skill: `.claude/skills/dudu-serie/` · roteiro atual: `dudu/ep9/ROTEIRO.md`.
+- Fontes de cada episódio: `dudu/epN/` (inclui `trim.tar.gz` = vozes aparadas → não regerar). Motor: `dudu/engine/`. Utilitários: `dudu/tools/`.
 - Os MP4 finais NÃO ficam no git (pesados): foram entregues no chat; se precisar de novo, re-renderizar com `render_all.sh` a partir das fontes.

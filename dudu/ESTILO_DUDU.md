@@ -23,7 +23,7 @@ Um personagem fixo, **Tião**, vive "bicos" e confusões. Episódios de ~3 min, 
 Ritmo: nova câmera a cada 1,5–3 s; gag visual a cada ~10 s; falas ≤ 9 s; ~3:30 total.
 Câmera: para ver o rosto, `az` ≈ ângulo do rosto (±15–30); personagens frente a frente: virar cada um ~±0,9 rad para a câmera (evita ver nuca / ombro cobrindo o outro).
 
-## 3. Pipeline (pasta `tiao/engine` + `tiao/epN`)
+## 3. Pipeline (pasta `dudu/engine` + `dudu/epN`)
 1. `script.json` → `[["L01","T","fala"],…]` (T=Tião, N=Neide, Z=Zé, M=Marcão).
 2. Sintetizar cada linha (Speko). O resultado grande é salvo em `tool-results/…`; `collect.py <ts0> L01 L02…` copia os WAV na ordem.
 3. `buildvoice.py` → apara silêncio (`trim/`), mede `durs` e o envelope de boca a 30 Hz → `voice.js` (VOICE + SCRIPT). Conferir a razão duração/caracteres (0,06–0,16 s/char) para detectar fala trocada.
@@ -56,7 +56,7 @@ Câmera: para ver o rosto, `az` ≈ ângulo do rosto (±15–30); personagens fr
 Ep.4 "Tião na Autoescola" · "Primeiro dia de emprego" · "Bolo de aniversário" · "Tião e a Greve dos Pombos" · "Tião Delivery do Espaço" · "Tião na Cozinha da Dona Neide" · "Tião Detetive" · "Tião no Banco (a fila infinita)".
 
 ## 7. Rascunho de skill (aguardando aprovação do Maicon)
-`tiao-serie`: "Use ao criar episódios 3D da série Tião: roteiro com gancho, 3 planos, virada emocional e teaser; vozes fixas; motor em `tiao/engine`; entrega MP4 1080p + thumb sem texto + título/descrição/tags".
+`tiao-serie`: "Use ao criar episódios 3D da série Tião: roteiro com gancho, 3 planos, virada emocional e teaser; vozes fixas; motor em `dudu/engine`; entrega MP4 1080p + thumb sem texto + título/descrição/tags".
 
 ## 8. ATUALIZAÇÃO (Ep.4 "O Elevador") — personagem renomeado + novas regras
 - **Nome do personagem (provisório): Dudu (Eduardo)** — Maicon não gostou de "Tião Dá Um Jeito". Canal CONFIRMADO pelo Maicon: "Vida doDudu" (escrito junto: doDudu, como @omaiconteudo; hashtag #vidadodudu; arroba sugerido @vidadodudu). Personagem Dudu ainda sem confirmação formal; no código `cast.js` o `tiao` continua existindo e `const dudu=tiao`.
@@ -113,6 +113,6 @@ Ep.4 "Tião na Autoescola" · "Primeiro dia de emprego" · "Bolo de aniversário
 - Lições de câmera/estágio: em fila de perfil os personagens mostram a nuca → usar posturas 3/4 (`QF=-1.05`, `faceTo(...,w<1)`), cortar com `closeOn`; planos de "serve" tight (el 4, d≈4.6–5.2). `setAct()` cancela uma rota em andamento (não chamar enquanto o personagem caminha). Cutaway entre cenários: esconder personagens/carrinhos do cenário anterior (`toCor()/toMk()`).
 - Thumb: `thumb8.js` (sem texto; Dudu chocado com a fila furiosa atrás). Textos: `titulo_descricao_Ep8.txt`.
 - Mix: `mix8.py` (novos sfx: bip, chime, buzz, sting, wind, cheer; voz do aviso com filtro estreito).
-- Ep.7 (Gênio da Letra Miúda) ficou parado em `tiao/ep7` (cenário garagem, roteiro e vozes prontos; faltam rever o roteiro, render e mix).
+- Ep.7 (Gênio da Letra Miúda) ficou parado em `dudu/ep7` (cenário garagem, roteiro e vozes prontos; faltam rever o roteiro, render e mix).
 
 - Ajustes pós-feedback: Filômetro agora lê "23 min 08 s" (não parece relógio; o cartão é "SÁBADO 10h02"); cenário colorido (piso pêssego/creme, parede verde-água e amarela, cartazes, bandeirolas, plantas; corredor com piso azul); exposição da luz reduzida (hemi .74); carrinhos azul-acinzentados.
