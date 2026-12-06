@@ -1,4 +1,4 @@
-const SHORT=new URLSearchParams(location.search).get('short')==='1';
+const SHORT=new URLSearchParams(location.search).get('short')==='1';const TRIM=SHORT;
 /* ===== EPISÓDIO 8 — "A Fila do Mercado" (mãe: "volto em dois minutinhos") ===== */
 const W=s=>sleep(s);
 const DM=o=>{if(o.d)o=Object.assign({},o,{d:o.d*(o.d<6?1.32:1.12)});return o;};
@@ -44,7 +44,7 @@ const AS=[-1.5,1.5];                        // "de lado": onde o Dudu cede a vez
 function qp(C,slot,face,z){place(C,QX[slot],z===undefined?QZ3:z,face===undefined?QF:face);}
 /* ===== carrinhos ===== */
 const CARTS=[];
-function mkCart(o){o=Object.assign({w:.52,l:.86,items:8,col:0xc9ced6,sc:1,seed:3,crates:0,meat:0},o);
+function mkCart(o){o=Object.assign({w:.52,l:.86,items:8,col:0x7c93b4,sc:1,seed:3,crates:0,meat:0},o);
   const g=new THREE.Group(),m=toon(o.col),dk=toon(0x2a2f3a),bw=o.w,bl=o.l,bh=.34,y0=.46;
   const mk=(w,h,d,x,y,z,mat)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat||m);b.position.set(x,y,z);b.castShadow=true;g.add(b);return b;};
   mk(bw,.03,bl,0,y0,0);mk(.03,bh,bl,-bw/2,y0+bh/2,0);mk(.03,bh,bl,bw/2,y0+bh/2,0);mk(bw,bh,.03,0,y0+bh/2,bl/2);
@@ -82,12 +82,12 @@ const JAR=mkJar(),LEMON=mkLemon(),TOMATO=mkTomato(),COUP=mkCoupons(),GUM=(()=>{c
 function staff(on_){if(on_)DU.setLook({apron:0xd6402c});else{DU.setLook({apron:null});if(DU.apronM)DU.apronM.visible=false;}}
 /* ===== HUD: Filômetro (tempo na fila + quantos passaram na frente) ===== */
 let FIL={t:0,n:0};
-const mmss=s=>{s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');};
-function fil(t,n,bump){FIL.t=t;if(n!==undefined)FIL.n=n;const e=$('fil');e.classList.add('on');$('fmm').textContent=mmss(FIL.t);$('fnf').textContent=FIL.n;
+const mmss=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+'<small>min</small> '+String(s%60).padStart(2,'0')+'<small>s</small>';};
+function fil(t,n,bump){FIL.t=t;if(n!==undefined)FIL.n=n;const e=$('fil');e.classList.add('on');$('fmm').innerHTML=mmss(FIL.t);$('fnf').textContent=FIL.n;
   e.classList.remove('lo','mid','hi');e.classList.add(FIL.t<240?'lo':FIL.t<900?'mid':'hi');
   if(bump){e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump');}}
 function filOff(){$('fil').classList.remove('on');}
-async function filTo(t2,sec,n){const t1=FIL.t;await anim(sec,e=>{FIL.t=t1+(t2-t1)*e;$('fmm').textContent=mmss(FIL.t);const k=FIL.t;const el=$('fil');el.classList.remove('lo','mid','hi');el.classList.add(k<240?'lo':k<900?'mid':'hi');},EZ);if(n!==undefined)fil(t2,n,true);}
+async function filTo(t2,sec,n){const t1=FIL.t;await anim(sec,e=>{FIL.t=t1+(t2-t1)*e;$('fmm').innerHTML=mmss(FIL.t);const k=FIL.t;const el=$('fil');el.classList.remove('lo','mid','hi');el.classList.add(k<240?'lo':k<900?'mid':'hi');},EZ);if(n!==undefined)fil(t2,n,true);}
 function filN(n){FIL.n=n;$('fnf').textContent=n;const e=$('fil');e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump');sfx('pop',1);}
 function paIcon(v){$('pa').classList.toggle('on',v);}
 /* tempo ambiente do relógio da loja (apenas texto da tela) */
@@ -128,7 +128,7 @@ function stageBase(o){o=o||{};
 }
 /* ===== relógio do Filômetro (corre sozinho, em segundos de história) ===== */
 let FILRATE=0;
-on((dt)=>{if(FILRATE){FIL.t+=dt*FILRATE;const k=FIL.t,el=$('fil');$('fmm').textContent=mmss(k);el.classList.remove('lo','mid','hi');el.classList.add(k<240?'lo':k<900?'mid':'hi');}});
+on((dt)=>{if(FILRATE){FIL.t+=dt*FILRATE;const k=FIL.t,el=$('fil');$('fmm').innerHTML=mmss(k);el.classList.remove('lo','mid','hi');el.classList.add(k<240?'lo':k<900?'mid':'hi');}});
 const filRun=r=>{FILRATE=r;};
 /* rebobinar (VHS) + cartão de capítulo */
 async function rewind(n,label,sec){const r=$('rew');r.classList.add('on');sfx('rewind',1);chapter(n,label,sec);await W(sec);r.classList.remove('on');}

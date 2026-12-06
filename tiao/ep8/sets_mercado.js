@@ -6,7 +6,7 @@ const P1=(w,h,mat,x,y,z,rx,ry,rz)=>{const m=new THREE.Mesh(new THREE.PlaneGeomet
 const TXT=(w,h,fn)=>new THREE.MeshLambertMaterial({map:ctex(w,h,fn)});
 const BAS=(w,h,fn)=>new THREE.MeshBasicMaterial({map:ctex(w,h,fn)});
 function rrect(c,x,y,w,h,r){c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,r);else c.rect(x,y,w,h);}
-const tileTex=()=>ctex(256,256,(c,W,H)=>{for(let i=0;i<4;i++)for(let j=0;j<4;j++){c.fillStyle=(i+j)%2?'#d9d6cc':'#ece9e0';c.fillRect(i*64,j*64,64,64);}
+const tileTex=(a,b)=>ctex(256,256,(c,W,H)=>{for(let i=0;i<4;i++)for(let j=0;j<4;j++){c.fillStyle=(i+j)%2?(a||'#d9d6cc'):(b||'#ece9e0');c.fillRect(i*64,j*64,64,64);}
   c.strokeStyle='rgba(0,0,0,.13)';c.lineWidth=2;for(let k=0;k<=4;k++){c.beginPath();c.moveTo(k*64,0);c.lineTo(k*64,H);c.moveTo(0,k*64);c.lineTo(W,k*64);c.stroke();}
   const r=rnd(3);for(let i=0;i<60;i++){c.fillStyle='rgba(255,255,255,.18)';c.fillRect(r()*W,r()*H,10+r()*26,3);}},[8,8]);
 /* prateleira cheia de produtos coloridos */
@@ -44,14 +44,14 @@ function mkLane(g,Z,num,open){
     for(const x of[-.4,.7])cym(.03,.03,.9,0xd6402c,x,.45,Z+.9,8);
     const ch=new THREE.Mesh(new THREE.BoxGeometry(1.1,.02,.02),toon(0xdddddd));ch.position.set(.15,.82,Z+.9);L.add(ch);}
   G=prev;return L;}
-mkSet('mercado',{sky:false,bg:0xdfe6ee,fog:[0xe9eef3,34,90],hemi:[0xffffff,0xbfc3cb,.98],sunC:0xfff4e0,sunI:.5,rim:[0xd8e6ff,.16],fill:[0xfff2e0,.3],sunOff:[3,9,6],part:{c:0xffffff,s:.035,kind:'dust'},
+mkSet('mercado',{sky:false,bg:0xdfe6ee,fog:[0xe9eef3,34,90],hemi:[0xffffff,0xbfc3cb,.74],sunC:0xfff4e0,sunI:.5,rim:[0xd8e6ff,.16],fill:[0xfff2e0,.3],sunOff:[3,9,6],part:{c:0xffffff,s:.035,kind:'dust'},
  groundY:()=>0,
  build(g){
   const XL=-7.5,XR=7.5,ZB=-6.4,ZF=7.2,H=3.9;
-  P1(15,13.6,new THREE.MeshLambertMaterial({map:tileTex()}),0,0,(ZB+ZF)/2,-Math.PI/2,0);
-  P1(15,13.6,new THREE.MeshLambertMaterial({color:0xf4f4f0}),0,H,(ZB+ZF)/2,Math.PI/2,0);
+  P1(15,13.6,new THREE.MeshLambertMaterial({map:tileTex('#f2c79a','#fde9c4')}),0,0,(ZB+ZF)/2,-Math.PI/2,0);
+  P1(15,13.6,new THREE.MeshLambertMaterial({color:0xcfe3f5}),0,H,(ZB+ZF)/2,Math.PI/2,0);
   lightBars(H,[-4.5,-1.5,1.5,4.5],[-5,-1.7,1.7,5]);
-  const wall=new THREE.MeshLambertMaterial({color:0xf2e7c9});const wallB=new THREE.MeshLambertMaterial({color:0xe9eef3});
+  const wall=new THREE.MeshLambertMaterial({color:0x8fd8cc});const wallB=new THREE.MeshLambertMaterial({color:0xffd978});
   P1(15,H,wall,0,H/2,ZB,0,0);P1(15,H,wall,0,H/2,ZF,0,Math.PI);P1(13.6,H,wallB,XL,H/2,(ZB+ZF)/2,0,Math.PI/2);P1(13.6,H,wallB,XR,H/2,(ZB+ZF)/2,0,-Math.PI/2);
   // faixa vermelha + letreiro
   P1(15,.5,new THREE.MeshLambertMaterial({color:0xd6402c}),0,3.35,ZB+.02,0,0);
@@ -66,6 +66,20 @@ mkSet('mercado',{sky:false,bg:0xdfe6ee,fog:[0xe9eef3,34,90],hemi:[0xffffff,0xbfc
   for(let i=0;i<4;i++)bxm(.5,.12,.4,0x2f8f5b,XR-1.1,.1+i*.1,3.5);
   // faixa de piso e setas
   P1(.18,12,new THREE.MeshBasicMaterial({color:0xffc928}),-6.4,.012,0,-Math.PI/2,0);
+  // ----- cor e detalhes: cartazes, bandeirolas, plantas, cestas -----
+  const posterTex=(seed)=>ctex(160,220,(c,W,H)=>{const r=rnd(seed),pal=['#e5533d','#ffcf2e','#3d7fd6','#2fa86a','#ff8a3d','#9a5ad6','#ff6f91'];
+    c.fillStyle=pal[Math.floor(r()*pal.length)];rrect(c,0,0,W,H,14);c.fill();c.fillStyle='#fff7e0';rrect(c,10,10,W-20,H-20,10);c.fill();
+    c.fillStyle=pal[Math.floor(r()*pal.length)];c.beginPath();c.arc(W/2,H*.4,46+r()*12,0,6.3);c.fill();c.fillStyle=pal[Math.floor(r()*pal.length)];c.beginPath();c.arc(W/2+18,H*.4-12,16,0,6.3);c.fill();
+    c.fillStyle='#14101a';c.fillRect(24,H*.72,W-48,10);c.fillRect(24,H*.82,(W-48)*.6,10);c.strokeStyle='#14101a';c.lineWidth=5;rrect(c,3,3,W-6,H-6,14);c.stroke();});
+  const poster=(x,y,z,ry,w,h,seed)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:posterTex(seed)}));m.position.set(x,y,z);m.rotation.y=ry;g.add(m);};
+  [-6.3,-4.1,4.1,6.3].forEach((x,i)=>poster(x,2.9,ZB+.04,0,.9,1.2,40+i));
+  [-5,-2.6,0,2.6,5].forEach((z,i)=>{poster(XL+.04,2.55,z,Math.PI/2,.8,1.05,50+i);poster(XR-.04,2.55,z,-Math.PI/2,.8,1.05,60+i);});
+  const pcols=[0xe5533d,0xffcf2e,0x3d7fd6,0x2fa86a,0xff8a3d,0x9a5ad6,0xff6f91];
+  for(let i=0;i<26;i++){const x=-6.6+i*.52,tri=new THREE.Mesh(new THREE.CircleGeometry(.17,3),new THREE.MeshBasicMaterial({color:pcols[i%7],side:THREE.DoubleSide}));tri.position.set(x,3.52-.06*Math.sin(i*.5),-1.95);tri.rotation.z=Math.PI/2*3;g.add(tri);}
+  bxm(13.4,.012,.012,0x444444,0,3.7,-1.95);
+  const plant=(x,z,sc)=>{const p=cym(.2*sc,.15*sc,.34*sc,0xd6402c,x,.17*sc,z,14);const f1=new THREE.Mesh(new THREE.SphereGeometry(.34*sc,14,10),toon(0x2fa86a));f1.position.set(x,.62*sc,z);ink(f1,.012);g.add(f1);const f2=new THREE.Mesh(new THREE.SphereGeometry(.24*sc,12,9),toon(0x56c97a));f2.position.set(x+.14*sc,.92*sc,z-.05);g.add(f2);};
+  plant(XR-.7,-4.6,1.2);plant(XL+.7,5.6,1.2);plant(XR-.7,6.3,1);plant(XL+.7,-5.7,1);
+  bxm(.5,.05,.5,0xffcf2e,XR-1.1,.03,3.5);
   // filas
   mkLane(g,LZ[4],4,true);mkLane(g,LZ[3],3,true);mkLane(g,LZ[2],2,false);
   // caixa de som (aviso)
@@ -79,14 +93,14 @@ mkSet('mercado',{sky:false,bg:0xdfe6ee,fog:[0xe9eef3,34,90],hemi:[0xffffff,0xbfc
   if(MK.paGlow){const k=Math.max(0,1-(t-MK.paT)/1.4);MK.paGlow.visible=k>0&&MK.paT>0;MK.paGlow.material.opacity=k*(.6+.4*Math.sin(t*16));}}
 });
 /* ---------- CORREDOR 4 · LATICÍNIOS ---------- */
-mkSet('corredor',{sky:false,bg:0xdfe6ee,fog:[0xe9eef3,30,80],hemi:[0xffffff,0xbfc3cb,.98],sunC:0xfff4e0,sunI:.5,rim:[0xd8e6ff,.16],fill:[0xfff2e0,.3],sunOff:[3,9,6],part:{c:0xffffff,s:.035,kind:'dust'},
+mkSet('corredor',{sky:false,bg:0xdfe6ee,fog:[0xe9eef3,30,80],hemi:[0xffffff,0xbfc3cb,.74],sunC:0xfff4e0,sunI:.5,rim:[0xd8e6ff,.16],fill:[0xfff2e0,.3],sunOff:[3,9,6],part:{c:0xffffff,s:.035,kind:'dust'},
  groundY:()=>0,
  build(g){
   const XL=-9,XR=9,ZB=-5.2,ZF=7.2,H=3.9;
-  P1(18,12.4,new THREE.MeshLambertMaterial({map:tileTex()}),0,0,(ZB+ZF)/2,-Math.PI/2,0);
-  P1(18,12.4,new THREE.MeshLambertMaterial({color:0xf4f4f0}),0,H,(ZB+ZF)/2,Math.PI/2,0);
+  P1(18,12.4,new THREE.MeshLambertMaterial({map:tileTex('#6fb5e0','#bfe1f5')}),0,0,(ZB+ZF)/2,-Math.PI/2,0);
+  P1(18,12.4,new THREE.MeshLambertMaterial({color:0xd9ddf7}),0,H,(ZB+ZF)/2,Math.PI/2,0);
   lightBars(H,[-3,0,3],[-6,-2,2,6]);
-  const wall=new THREE.MeshLambertMaterial({color:0xe9eef3});
+  const wall=new THREE.MeshLambertMaterial({color:0xb9b5f2});
   P1(18,H,wall,0,H/2,ZB,0,0);P1(18,H,wall,0,H/2,ZF,0,Math.PI);P1(12.4,H,wall,XL,H/2,(ZB+ZF)/2,0,Math.PI/2);P1(12.4,H,wall,XR,H/2,(ZB+ZF)/2,0,-Math.PI/2);
   // parede de geladeiras (laticínios) no fundo, com prateleiras de potes
   bxm(17,2.5,.9,0xcfe6f2,0,1.25,ZB+.5);

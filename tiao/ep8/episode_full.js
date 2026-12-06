@@ -1,4 +1,4 @@
-const SHORT=new URLSearchParams(location.search).get('short')==='1';
+const SHORT=new URLSearchParams(location.search).get('short')==='1';const TRIM=SHORT;
 /* ===== EPISÓDIO 8 — "A Fila do Mercado" (mãe: "volto em dois minutinhos") ===== */
 const W=s=>sleep(s);
 const DM=o=>{if(o.d)o=Object.assign({},o,{d:o.d*(o.d<6?1.32:1.12)});return o;};
@@ -44,7 +44,7 @@ const AS=[-1.5,1.5];                        // "de lado": onde o Dudu cede a vez
 function qp(C,slot,face,z){place(C,QX[slot],z===undefined?QZ3:z,face===undefined?QF:face);}
 /* ===== carrinhos ===== */
 const CARTS=[];
-function mkCart(o){o=Object.assign({w:.52,l:.86,items:8,col:0xc9ced6,sc:1,seed:3,crates:0,meat:0},o);
+function mkCart(o){o=Object.assign({w:.52,l:.86,items:8,col:0x7c93b4,sc:1,seed:3,crates:0,meat:0},o);
   const g=new THREE.Group(),m=toon(o.col),dk=toon(0x2a2f3a),bw=o.w,bl=o.l,bh=.34,y0=.46;
   const mk=(w,h,d,x,y,z,mat)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat||m);b.position.set(x,y,z);b.castShadow=true;g.add(b);return b;};
   mk(bw,.03,bl,0,y0,0);mk(.03,bh,bl,-bw/2,y0+bh/2,0);mk(.03,bh,bl,bw/2,y0+bh/2,0);mk(bw,bh,.03,0,y0+bh/2,bl/2);
@@ -82,12 +82,12 @@ const JAR=mkJar(),LEMON=mkLemon(),TOMATO=mkTomato(),COUP=mkCoupons(),GUM=(()=>{c
 function staff(on_){if(on_)DU.setLook({apron:0xd6402c});else{DU.setLook({apron:null});if(DU.apronM)DU.apronM.visible=false;}}
 /* ===== HUD: Filômetro (tempo na fila + quantos passaram na frente) ===== */
 let FIL={t:0,n:0};
-const mmss=s=>{s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');};
-function fil(t,n,bump){FIL.t=t;if(n!==undefined)FIL.n=n;const e=$('fil');e.classList.add('on');$('fmm').textContent=mmss(FIL.t);$('fnf').textContent=FIL.n;
+const mmss=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+'<small>min</small> '+String(s%60).padStart(2,'0')+'<small>s</small>';};
+function fil(t,n,bump){FIL.t=t;if(n!==undefined)FIL.n=n;const e=$('fil');e.classList.add('on');$('fmm').innerHTML=mmss(FIL.t);$('fnf').textContent=FIL.n;
   e.classList.remove('lo','mid','hi');e.classList.add(FIL.t<240?'lo':FIL.t<900?'mid':'hi');
   if(bump){e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump');}}
 function filOff(){$('fil').classList.remove('on');}
-async function filTo(t2,sec,n){const t1=FIL.t;await anim(sec,e=>{FIL.t=t1+(t2-t1)*e;$('fmm').textContent=mmss(FIL.t);const k=FIL.t;const el=$('fil');el.classList.remove('lo','mid','hi');el.classList.add(k<240?'lo':k<900?'mid':'hi');},EZ);if(n!==undefined)fil(t2,n,true);}
+async function filTo(t2,sec,n){const t1=FIL.t;await anim(sec,e=>{FIL.t=t1+(t2-t1)*e;$('fmm').innerHTML=mmss(FIL.t);const k=FIL.t;const el=$('fil');el.classList.remove('lo','mid','hi');el.classList.add(k<240?'lo':k<900?'mid':'hi');},EZ);if(n!==undefined)fil(t2,n,true);}
 function filN(n){FIL.n=n;$('fnf').textContent=n;const e=$('fil');e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump');sfx('pop',1);}
 function paIcon(v){$('pa').classList.toggle('on',v);}
 /* tempo ambiente do relógio da loja (apenas texto da tela) */
@@ -128,7 +128,7 @@ function stageBase(o){o=o||{};
 }
 /* ===== relógio do Filômetro (corre sozinho, em segundos de história) ===== */
 let FILRATE=0;
-on((dt)=>{if(FILRATE){FIL.t+=dt*FILRATE;const k=FIL.t,el=$('fil');$('fmm').textContent=mmss(k);el.classList.remove('lo','mid','hi');el.classList.add(k<240?'lo':k<900?'mid':'hi');}});
+on((dt)=>{if(FILRATE){FIL.t+=dt*FILRATE;const k=FIL.t,el=$('fil');$('fmm').innerHTML=mmss(k);el.classList.remove('lo','mid','hi');el.classList.add(k<240?'lo':k<900?'mid':'hi');}});
 const filRun=r=>{FILRATE=r;};
 /* rebobinar (VHS) + cartão de capítulo */
 async function rewind(n,label,sec){const r=$('rew');r.classList.add('on');sfx('rewind',1);chapter(n,label,sec);await W(sec);r.classList.remove('on');}
@@ -147,16 +147,16 @@ async function leave4(C,cart,speed){await route(C,[[-3.0,-2.2],[-6.2,-2.2],[-6.2
 const mv3=(C,s)=>setAct(C,'walk',{to:[QX[s],QZ3],speed:1.3}).then(()=>{C.hd.t=QF;});
 /* o Dudu abre caminho e o "próximo" passa (o Dudu está na casa 0) */
 async function serve(P,cart,o){o=o||{};
-  const back=route(DU,[AS],1.35);LQ.shift();
-  await W(.25);const goP=setAct(P,'walk',{to:[QX[0],QZ3],speed:1.35});qshift();
+  const back=route(DU,[AS],TRIM?1.8:1.35);LQ.shift();
+  await W(TRIM?.1:.25);const goP=setAct(P,'walk',{to:[QX[0],QZ3],speed:TRIM?1.8:1.35});qshift();
   faceTo(DU,QX[0],QZ3);DU.S.look=P;
   await goP;faceLeft(P);setAct(P,'idle');
   if(o.onAtCaixa)o.onAtCaixa();
-  belt3(true);setAct(RO,'press');const nb=o.bips||4;await bips(nb,.2);belt3(false);setAct(RO,'idle');
+  belt3(true);setAct(RO,'press');const nb=o.bips||4;await bips(nb,TRIM?.13:.2);belt3(false);setAct(RO,'idle');
   if(o.hold)await o.hold();
-  const out=leave(P,cart,1.25);await W(.75);
+  const out=leave(P,cart,TRIM?1.7:1.25);await W(TRIM?.45:.75);
   if(o.extra)(async()=>{await out;o.extra.forEach(c=>{cartFree(c);c.visible=false;});if(o.baby){BABY=null;BB.root.visible=false;}})();
-  route(DU,[[QX[0],QZ3]],1.2).then(()=>{faceLeft(DU);DU.S.look=null;});
+  route(DU,[[QX[0],QZ3]],TRIM?1.6:1.2).then(()=>{faceLeft(DU);DU.S.look=null;});
   await out;}
 const jarIn=C=>holdIn(JAR,C,1,{oy:.04});
 /* ============ ATO A — flash-forward: o fim da espera ============ */
@@ -169,15 +169,15 @@ function stageEnd(){
 async function sA(){
   stageEnd();
   cut({at:[.6,1.3,-.2],d:7.4,az:3,el:6,fov:44});
-  await W(.9);
+  await W(TRIM?.5:.9);
   closeOn(RO,{az:38,d:2.9,h:1.45});const p1=say(RO,'A01');await p1;
   closeOn(DU,{az:-12,d:2.5,h:1.45});DU.S.look='cam';setAct(DU,'tense');const p2=say(DU,'A02');await p2;
   closeOn(RO,{az:38,d:2.9,h:1.45});setAct(RO,'hold',{hold:'point'});const p3=say(RO,'A03');await p3;
   cut({at:[1.8,1.3,-.2],d:6.8,az:-4,el:5,fov:44});window.shake=.8;sfx('sting',1);
-  await W(.55);
+  await W(TRIM?.3:.55);
   closeOn(DU,{az:-12,d:2.5,h:1.45});DU.S.look='cam';setAct(DU,'shrug');const p4=say(DU,'A04');await p4;
-  await W(.35);
-  filOff();await rewind('SÁBADO','10:02',SHORT?2.0:2.4);
+  await W(TRIM?.15:.35);
+  filOff();await rewind('SÁBADO','10h02',TRIM?1.6:2.4);
 }
 /* ============ ATO B — a fila, a troca de caixa, "volto em dois minutinhos" ============ */
 function stageB(){
@@ -186,7 +186,6 @@ function stageB(){
   show(ex2);place(ex2,QX[0],QZ3,QF);cartWith(ex2,CX4);
 }
 async function sB(){
-  if(SHORT){stageB2();return sBend();}
   stageB();
   show(MR);place(MR,QX[1],QZ3,QF);cartWith(MR,CX5);show(ex1);place(ex1,QX[2],QZ3,QF);cartWith(ex1,CX6);
   show(DU);show(NE);
@@ -272,9 +271,9 @@ async function sC(){
   // a espera começa tranquila
   filRun(0);fil(124,0,true);
   closeOn(DU,{az:-14,d:2.5,h:1.45});DU.S.look='cam';
-  if(!SHORT){await think('C01');DU.S.look=null;}
+  await think('C01');DU.S.look=null;
   // corredor: mamãe + Cida
-  if(!SHORT){
+  {
     toCor();place(NE,-1.6,1.6,.9);place(CI,1.1,1.6,-.9);show(NE);show(CI);setAct(NE,'wave');setAct(CI,'wave');
     cut({at:[0,1.3,1.6],d:4.4,az:0,el:4,fov:42,set:'corredor'});
     const p2=say(NE,'C02');await W(.9);setAct(NE,'idle');setAct(CI,'idle');mute(CI,4.6);
@@ -353,11 +352,11 @@ async function sC(){
   setAct(DU,'hold',{hold:'shock'});
   await p14;setAct(RO,'idle');
   // Tales e o chiclete
-  if(!SHORT){
+  {
     closeOn(TA,{az:-14,d:2.6,h:1.4});const p15=say(TA,'C15');setAct(TA,'idle');await p15;
     cut({at:[-1.2,1.3,.3],d:4.2,az:-8,el:5,fov:38});setAct(DU,'shrug');
     filTo(1320,1.5);const sv4=serve(TA,null,{bips:1});await sv4;filN(4);
-  }else{filTo(1320,1.5);await serve(TA,null,{bips:1});filN(4);}
+  }
   // montagem: pode passar ×3
   closeOn(DU,{az:-12,d:2.5,h:1.45});DU.S.look='cam';setAct(DU,'idle');
   const p16=say(DU,'C16');
@@ -392,14 +391,6 @@ async function sD(){
   const p4=say(NE,'D04');await p4;setMood(NE,null);
   // vão pro caixa: a fila de trás ruge
   filRun(0);filOff();LQ.forEach(e=>setAct(e.C,'hold',{hold:'angry'}));
-  if(SHORT){
-    await W(.2);
-    toCaixa();
-    cut({at:[-3.2,1.3,-.1],d:4.2,az:8,el:5,fov:38});
-    const p12=say(RO,'D12');setAct(RO,'hold',{hold:'shock'});await p12;
-    const p13=say(NE,'D13');setAct(NE,'idle');closeOn(NE,{az:-4,d:2.6,h:1.4});await p13;
-    return;
-  }
   toCaixa();
   cut({at:[-3.0,1.3,.1],d:4.6,az:6,el:5,fov:40});
   const p5=say(RO,'D05');await p5;
@@ -444,15 +435,15 @@ async function sE(){
   const p3=think('E03');
   await W(.4);go({at:[DU.S.x,1.4,DU.S.z],d:1.9,az:10,el:3,fov:30});
   await p3;
-  await W(SHORT?.8:1.4);
+  await W(TRIM?.6:1.4);
 }
 /* ============ ATO F — Tradutor de Mãe ============ */
 async function sF(){
   cut({at:[DU.S.x,1.3,DU.S.z],d:3.0,az:12,el:3,fov:34});
   setAct(DU,'idle');DU.S.look='cam';
-  await W(.8);endCard(true);
-  const n=4;for(let i=1;i<=n;i++){trad(i);sfx('ding',.7);await W(SHORT?.55:.95);}
-  await W(SHORT?1.4:2.6);
+  await W(TRIM?.4:.8);endCard(true);
+  const n=4;for(let i=1;i<=n;i++){trad(i);sfx('ding',.7);await W(TRIM?.5:.95);}
+  await W(TRIM?1.2:2.6);
 }
 const trad=n=>{[...document.querySelectorAll('#end .tr li')].forEach((l,i)=>l.classList.toggle('show',i<n));};
 (async()=>{

@@ -108,9 +108,11 @@ Ep.4 "Tião na Autoescola" · "Primeiro dia de emprego" · "Bolo de aniversário
 ## 12. Ep.8 — "A Fila do Mercado" (mãe: "volto em dois minutinhos") (feito)
 - Premissa: Dudu e a mãe no caixa; ela "volta em dois minutinhos" e some 23 min. Todo mundo passa na frente (tiozinho do limão, Vânia + 3 carrinhos + bebê, Marcão + churrasco, Tales + chiclete, montagem de 3 extras). Mãe volta: "Achei o que eu estava procurando! Agora vamos passar a compra!"; o requeijão está sem preço (callback do aviso do tomate); no fim ela "esqueceu o café" → loop.
 - Estrutura: cold open flash-forward (fila furiosa, Filômetro 23:08, "NA FRENTE: 7") → rebobinar "SÁBADO 10:02" → setup (trocar de caixa) → espera → volta → loop → cartão "TRADUTOR DE MÃE" (CTA de comentário).
-- Long 3:09 (0 eventos de QA). Short vertical (`?short=1&v=1`) 2:05: A + B10–B13 + C (sem C01/C02/C15) + D01–D04, D12–D13 + E + F.
+- Long 3:09 (0 eventos de QA). Short vertical (`?short=1&v=1`) = MESMO conteúdo do longo, só com pausas encurtadas (flag `TRIM`), 2:53 + 0,8 s de thumb no início = 2:54 (limite 2:59).
 - Cenários: `sets_mercado.js` (mercado com caixas 4/3/2 + `corredor` de laticínios). HUD: `#fil` Filômetro (tempo na fila + passaram na frente), `#pa` aviso do alto-falante (voz com filtro "E" no `mix8.py`), `#tem` "quem tem o quê", `#end .tr` Tradutor de Mãe.
 - Lições de câmera/estágio: em fila de perfil os personagens mostram a nuca → usar posturas 3/4 (`QF=-1.05`, `faceTo(...,w<1)`), cortar com `closeOn`; planos de "serve" tight (el 4, d≈4.6–5.2). `setAct()` cancela uma rota em andamento (não chamar enquanto o personagem caminha). Cutaway entre cenários: esconder personagens/carrinhos do cenário anterior (`toCor()/toMk()`).
 - Thumb: `thumb8.js` (sem texto; Dudu chocado com a fila furiosa atrás). Textos: `titulo_descricao_Ep8.txt`.
 - Mix: `mix8.py` (novos sfx: bip, chime, buzz, sting, wind, cheer; voz do aviso com filtro estreito).
 - Ep.7 (Gênio da Letra Miúda) ficou parado em `tiao/ep7` (cenário garagem, roteiro e vozes prontos; faltam rever o roteiro, render e mix).
+
+- Ajustes pós-feedback: Filômetro agora lê "23 min 08 s" (não parece relógio; o cartão é "SÁBADO 10h02"); cenário colorido (piso pêssego/creme, parede verde-água e amarela, cartazes, bandeirolas, plantas; corredor com piso azul); exposição da luz reduzida (hemi .74); carrinhos azul-acinzentados.
