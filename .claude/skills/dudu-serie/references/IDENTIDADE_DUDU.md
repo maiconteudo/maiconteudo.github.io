@@ -27,6 +27,8 @@ Canal: nome ainda NÃO definido ("Vida doDudu" recusado; recomendado **Dudu Preg
 12. **Cenário colorido e cheio de detalhe** (nunca branco/chapado): decoração, sombras, objetos estáticos (lixeiras, árvores, carros estacionados) com profundidade correta, luz baixa (hemi ≈ .74).
 13. Movimento do corpo realista (marcha com IK, sem exagero); carrinhos/veículos com forma de verdade. Sincronia labial por visemas (imperfeição leve é aceita).
 14. **Zero personagens um dentro do outro**: `qa.js` precisa reportar **0 eventos** ('personagens' <0,42 m, 'cam-dentro' <0,55 m) antes de renderizar. Nunca nuca/costas no plano principal (usar posturas 3/4).
+15. **Nada de anormal (Ep.9)**: veículos andam certinho — **mão direita**, param no sinal vermelho/pare, reduzem na lombada; **moto nunca na calçada**, nunca dentro de carro/poste/prédio; piloto **montado de verdade** (pernas abertas em volta do tanque: parâmetro `legW`). `qa.js` também precisa dar **0 eventos** de `moto-calcada`, `moto-carro`, `moto-estacionado`, `pessoa-carro`, `pessoa-estacionado`, `cam-carro`, `cam-estacionado`, `cam-predio`.
+16. **Céu e destino (dispositivo de série, a partir do Ep.9)**: nuvens brancas no céu; quando o episódio tem um destino, uma **nuvem escura de chuva** aparece ~3 quarteirões à frente marcando para onde o entregador tem que ir (`CITY.storm`); ao entregar, ela "pula" para o próximo destino. Futuros episódios podem variar o clima/nuvens, mas manter a ideia: o cenário é organizado e o espectador sempre sabe para onde o personagem vai.
 
 ## 3. Elenco e vozes (NÃO trocar; gerar uma vez e guardar)
 Speko → ElevenLabs `eleven_v3_conversational`, pt-BR (`constraints.allowedProviders.tts=['elevenlabs:eleven_v3_conversational']`).
@@ -40,7 +42,10 @@ Custo de voz é irrisório (~US$0,00005/fala): ver `credits_balance_get`; **não
 - Helpers: `say`, `think`, `pa`, `anim`, `sfx`, `W`, `chapter`, `rewind`, `endCard`, `mkSet/useSet`, `holdIn/holdOut`, `separate()`.
 - Fluxo de um episódio: roteiro (`ROTEIRO.md`) → aprovação do Maicon → `script.json` → Speko (1 chamada/fala) → `collect.py` → `buildvoice5.py` (trim + visemas → `voice.js`) → `epN_head.js`+`scenesN.js`+`tlN.js` (`build.sh`) → stills `probe.js` (**mostrar frames-chave antes de renderizar**) → `qa.js` (0 eventos, longo e `?short=1`) → `render_all.sh TAG FRAMES QUERY VERT` (4 workers; ~18 min longo) → `mixN.py` + loudnorm → ffmpeg (libx264 crf 21, aac 192k) → thumbs (`thumbN.js`, `VERT=1`) → Short = thumb 0,8 s + vertical (concat) → textos → copiar fontes p/ `dudu/epN` → commit/push (sem PR a menos que peçam) → entregar arquivos.
 - Ambiente: Chromium/Playwright já instalados (`NODE_PATH=/opt/node-tools/node_modules`), ffmpeg, python3 com numpy. Vertical = `?v=1` (viewport 360×640, DSF 3, VK=1.9); Short = `?short=1&v=1`.
-- Mix: `python3 mixN.py qa_X.json OUT.wav` (precisa da marca 'sF' para a música brilhante) → `loudnorm=I=-14:TP=-1.5:LRA=11`.
+- Mix: `python3 mixN.py qa_X.json OUT.wav` (precisa da marca 'sF' para a música brilhante) → `loudnorm=I=-14:TP=-1.5:LRA=11`. Desde o Ep.9: `python3 mix9.py sfx_long.json raw.wav` + `python3 finish_audio.py raw.wav out.wav` (limitador + loudnorm em 2 passadas → −14 LUFS, TP ≤ −1,5).
+- **Determinismo (obrigatório desde o Ep.9)**: todo script Playwright (`probe.js`, `qa.js`, `render_ep.js`, `render_sel.js`, `thumb*.js`) trava `window.__freeze` com `Object.defineProperty(window,'__freeze',{get:()=>true,set:()=>{},configurable:true})` em `addInitScript`; sem isso o `director.js` solta o congelamento e a linha do tempo anda em tempo real antes do primeiro `__vstep`. As fontes (Fredoka/Anton) são locais em `dudu/engine/fonts/` (nunca depender do Google Fonts no render). Os logs `sfx_long.json`/`sfx_short.json` (via `qa.js` com `QO=arquivo`) alimentam o mix e as marcas de capítulo.
+- **Short = thumb + vertical**: renderizar `?short=1&v=1` (`VERT=1`), codificar com o áudio do Short e concatenar `thumb_V` (0,8 s, 1080×1920) antes; o áudio ganha `adelay=800|800`. Conferir duração (<2:58) e LUFS dos MP4 finais.
+- Para renderizar só um trecho (conferir um plano/correção): `node render_sel.js A B STEP DIR` (env `VERT`, `DSF`, `PAGE`, `Q`).
 
 ## 5. Episódios
 | Ep | Título | Status |
@@ -53,12 +58,15 @@ Custo de voz é irrisório (~US$0,00005/fala): ver `credits_balance_get`; **não
 | 6 | Novato sempre leva a culpa? | feito |
 | 7 | Gênio da Letra Miúda | PARADO (`dudu/ep7`, roteiro a reescrever) |
 | 8 | A Fila do Mercado | **feito, aprovado** (long 3:09 + Short 2:54) — o estilo de referência |
-| 9 | O Portão Azul (Dudu entregador de moto) | roteiro em `dudu/ep9/ROTEIRO.md`, aguardando aprovação |
+| 9 | O Portão Azul (Dudu entregador de moto) | **feito** (long 3:02 + Short 2:50, 0 eventos de QA) — fontes em `dudu/ep9` |
 
 **Referência de estilo preferida pelo Maicon: o longo do Ep.8 (3:09)** — "o estilo tá muito engraçado". Reproduzir sua dinâmica: cold open caótico → rebobinar → escalada com HUD → loop → tradutor.
 
-## 6. Ep.9 em andamento (para retomar em qualquer chat)
-Dudu entregador de moto (**Honda Fan 160 2025/26 remasterizada**, sem logotipos: farol LED fino com "sobrancelha", tanque "gordinho", painel digital, ponteira preta curta, placa Mercosul genérica, baú + bag, som de motor/marchas). Cidade organizada (grade de ruas e avenidas, semáforos, faixas, carros estacionados com sombra, postes, árvores, lixeiras, ponto de ônibus; luz de fim de tarde → postes acendem). Ideia escolhida: **3 pedidos na mesma bag que se misturam; clientes recebem trocados e se trocam entre si**; gancho = **portão azul** (todos azuis) → papelzinho "portão branco, com a parede cinza:" → outros portões brancos/cinzas → rodapé minúsculo "tem uma árvore na porta" → achou (o dono pintou de branco por cima do azul). Próximo passo: Maicon aprova o roteiro → stills da moto/cidade para aprovação → vozes → produção.
+## 6. Ep.9 "O Portão Azul" — feito (para retomar/continuar em qualquer chat)
+Dudu entregador de moto (**Fan 160-inspired**, vermelha, SEM logotipos: farol LED fino com "sobrancelha", tanque "gordinho", painel digital, ponteira preta curta, placa Mercosul genérica, baú + bag; som de motor/marchas que acompanha a velocidade). Cidade organizada em grade (Av. Central z=0; ruas R1 z=−40 e R2 z=−80; mão direita, semáforos, faixas, lombadas, carros estacionados, postes que acendem no fim de tarde, árvores, lixeiras, ponto de ônibus, portões azuis na R1).
+História: gancho = "todos os portões são azuis" → rebobinar "SEXTA 19h02" → 3 pedidos na MESMA bag (etiquetas viram "uni, duni, tê") → entregas 1 e 2 (Marcão salada, Tales sorvete) → portão azul da Vânia: papelzinho minúsculo "portão branco, com a parede cinza:" + rodapé mínimo "tem uma árvore na porta" (fair play: está escrito desde o início) → o dono pintou o portão por cima → os 3 clientes trocados correm atrás do Dudu → "faz o rodízio" (cada um troca com o outro) → nota 5 estrelas ("chegou quentinho") → novo pedido, mesmo portão azul (loop) → cartão **TRADUTOR DE CLIENTE** + CTA ("pior instrução de endereço?"). HUD: BAG °C (esfriando), ENTREGAS ✔ n/3, GPS, avaliação ★.
+Números finais: **longo 3:02,9** (182,87 s) e **Short 2:50,6** (thumb 0,8 s + 169,77 s, conteúdo igual ao longo com `TRIM`), QA **0 eventos** nos dois, áudio −14 LUFS / TP ≤ −1,5. Thumbs sem texto H (1920×1080) e V (1080×1920): `thumb_ep9_h.jpg`, `thumb_ep9_v.jpg`. Textos: `titulo_descricao_Ep9.txt`. Roteiro/diálogo: `ROTEIRO.md` + `script.json`.
+Lições novas (detalhes em `ESTILO_DUDU.md` §13): (a) **determinismo** — `__freeze` precisa ser travado com `Object.defineProperty` em TODO script Playwright, senão o relógio em tempo real adianta a linha do tempo e cada render sai diferente; (b) **z-fighting** do gramado gigante contra o asfalto no rasterizador por software (retrato/fov largo): gramado em y=−0,05 e tesselado 70×70 (nunca `depthWrite=false`); (c) câmera `closeOn` com `d` < 2,2 perto de carro estacionado dá `cam-carro` no Short; (d) fim-de-cartão: texto grande demais corta nas bordas — sempre conferir H e V; (e) fontes do Google carregam por rede no 1º uso → usar as fontes locais (`dudu/engine/fonts`).
 
 ## 7. Como o Maicon trabalha
 - Fala em português informal; pede "roteiro inteligente" e quer ver o roteiro **antes** de produzir. Aprova stills antes do render.
@@ -68,6 +76,6 @@ Dudu entregador de moto (**Honda Fan 160 2025/26 remasterizada**, sem logotipos:
 - Ideia dele para ganhar tempo: ele ativa "Sonnet extra"/modo de pensamento máximo para vídeos novos.
 
 ## 8. Onde está cada coisa
-- Este arquivo: `dudu/IDENTIDADE_DUDU.md` · histórico técnico: `dudu/ESTILO_DUDU.md` · thumbs: `dudu/GUIA_THUMBS.md` · skill: `.claude/skills/dudu-serie/` · roteiro atual: `dudu/ep9/ROTEIRO.md`.
+- Este arquivo: `dudu/IDENTIDADE_DUDU.md` · histórico técnico: `dudu/ESTILO_DUDU.md` · thumbs: `dudu/GUIA_THUMBS.md` · skill: `.claude/skills/dudu-serie/` · episódio mais recente: `dudu/ep9/` (roteiro `ROTEIRO.md`, textos `titulo_descricao_Ep9.txt`).
 - Fontes de cada episódio: `dudu/epN/` (inclui `trim.tar.gz` = vozes aparadas → não regerar). Motor: `dudu/engine/`. Utilitários: `dudu/tools/`.
 - Os MP4 finais NÃO ficam no git (pesados): foram entregues no chat; se precisar de novo, re-renderizar com `render_all.sh` a partir das fontes.

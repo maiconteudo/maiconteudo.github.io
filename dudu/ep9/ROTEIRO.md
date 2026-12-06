@@ -1,4 +1,5 @@
 # EP.9 — "O Portão Azul" (Dudu entregador, Fan 160)
+> **Status: PRODUZIDO** (longo 3:02 + Short 2:50). Texto final das falas = `script.json`; publicação = `titulo_descricao_Ep9.txt`; detalhes técnicos = `dudu/ESTILO_DUDU.md` §13.
 Título provisório: Cliente: "é o portão azul" (TODOS são azuis) 😭
 HUD: BAG 70°C (esfriando) · ENTREGAS ✔ n/3 · CERTAS ✖ · VOLTAS no quarteirão
 Vozes: D Dudu · d Dudu interno (eco) · E app/GPS (voz de aviso) · P pizzaiola (Vera/Rose) · M Marcão · T Tales · W Vânia (voz nova)

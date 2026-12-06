@@ -180,7 +180,7 @@ function updateRig(C,t,dt){
   if(C.chainG){C.chainG.position.copy(neckP).addScaledVector(Sd,-.075);C.chainG.quaternion.copy(C.torso.quaternion);}
   placeLimb(C.neck,neckP.clone().multiplyScalar(.86),neckP.clone().addScaledVector(Sd,.1));
   const shoulderBase=Sd.clone().multiplyScalar(T*.63),shw=C.o.shoulder;
-  [[-1,P.tL,P.sL],[1,P.tR,P.sR]].forEach((a,i)=>{const Lg=C.LEG[i],hp=new THREE.Vector3(a[0]*.06*C.o.build,0,0),kn=hp.clone().add(PV(a[1],L1,side)),an=kn.clone().add(PV(a[2],L2,side));
+  [[-1,P.tL,P.sL],[1,P.tR,P.sR]].forEach((a,i)=>{const Lg=C.LEG[i],hp=new THREE.Vector3(a[0]*(.06*C.o.build+(P.legW||0)),0,0),kn=hp.clone().add(PV(a[1],L1,side)),an=kn.clone().add(PV(a[2],L2,side));
     placeLimb(Lg.thigh,hp,kn);placeLimb(Lg.shin,kn,an);Lg.knee.position.copy(kn);Lg.hip.position.copy(hp);
     Lg.shoe.position.copy(an).add(new THREE.Vector3(0,-.04,0));Lg.shoe.rotation.set((clamp(a[2]*.3,-28,28)+(i?P.fpR:P.fpL))*D,0,0);Lg.shoe.rotation.y=(1-side)*a[0]*.2;});
   [[-1,P.uL,P.fL],[1,P.uR,P.fR]].forEach((a,i)=>{const Ar=C.ARM[i],sp=shoulderBase.clone().add(new THREE.Vector3(a[0]*shw*Math.cos(P.twist*D),0,-a[0]*shw*Math.sin(P.twist*D))),el=sp.clone().add(PV(a[1],.25,side)),wr=el.clone().add(PV(a[2],.244,side));
