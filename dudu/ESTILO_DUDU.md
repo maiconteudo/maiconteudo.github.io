@@ -1,4 +1,5 @@
-# Série "Tião" — Bíblia de estilo (memória do projeto)
+# Série "Dudu" — Bíblia de estilo (memória do projeto)
+> Nota: o personagem se chamava **Tião** nos Ep.1–3 e foi renomeado para **Dudu** no Ep.4. A pasta (antes `tiao/`) agora é `dudu/`; no código (`cast.js`, variável `tiao`) o nome antigo permanece só por histórico. Onde o texto abaixo diz "Tião", leia "Dudu".
 
 Série de comédia 3D (YouTube @omaiconteudo / Maiconteudo), 100% feita em código (Three.js + Playwright + ffmpeg).
 Um personagem fixo, **Tião**, vive "bicos" e confusões. Episódios de ~3 min, 1080p30, −14 LUFS.
