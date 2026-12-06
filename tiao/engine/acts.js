@@ -77,6 +77,11 @@ const ACTS={
  cough:{dur:1.4,f:(t,C)=>{const k=clamp(t/.15,0,1)*(t>1.1?Math.max(0,1-(t-1.1)/.3):1),s=Math.max(0,Math.sin(t*26))*(t<.9?1:0);return Object.assign(idleF(t,C),{uR:26+95*k,fR:8+148*k,lean:6*k+4*s,hipx:2*s,htilt:5*s,mouth:'worried',lid:.45,ba:-6,sweat:true})}},
  hum:{dur:Infinity,f:(t,C)=>{const s=Math.sin(t*3.1);return Object.assign(idleF(t,C),{lean:3*s,htilt:8*s,hipx:1.6*s,uL:-18+10*s,fL:-14,uR:22-8*s,fR:12,mouth:'smile',eyes:'happy',blush:.7,by:-4})}},
  tense:{dur:Infinity,f:(t,C)=>Object.assign(idleF(t,C),{uL:-12,fL:-4,uR:12,fR:4,lean:1,mouth:'worried',lid:.12,eo:1.1,sweat:true,lookX:-.3,hipx:.3*Math.sin(t*37)})},
+ zen:{dur:Infinity,talkOK:1,f:(t,C)=>({side:.85,lift:78+9*Math.sin(t*1.7),lean:-2,htilt:2*Math.sin(t*.8),uL:30,fL:128,uR:30,fR:128,mouth:'smirk',eyes:'happy',lid:.1,blush:.4,by:-3,ba:3,hipx:.6*Math.sin(t*1.1)})},
+ gtalk:{dur:Infinity,talkOK:1,f:(t,C)=>({side:.3,lift:78+9*Math.sin(t*1.7),lean:1,htilt:3*Math.sin(t*1.2),uL:-38+8*Math.sin(t*2.1),fL:-52+10*Math.sin(t*2.6),uR:38-8*Math.sin(t*2.3),fR:52-10*Math.sin(t*2.9),mouth:'smile',eyes:'happy',lid:.12,eo:1.05,by:-3,ba:4,lookX:.5*Math.sin(t*.6)})},
+ gopen:{dur:Infinity,talkOK:1,f:(t,C)=>({side:.3,lift:78+9*Math.sin(t*1.7),lean:-3,htilt:3*Math.sin(t*1.2),uL:-60,fL:-70,uR:60,fR:70,mouth:'open',open:.5,eo:1.5,lid:0,ba:-10,by:-10,ps:.7,blush:.2})},
+ gsnap:{dur:1.1,f:(t,C)=>{const k=Math.min(1,t/.25),sn=t>.45?Math.min(1,(t-.45)/.08):0;return{side:.3,lift:78+9*Math.sin(t*1.7)+ (sn>0?10:0),uL:-38,fL:-52,uR:26+88*k,fR:8+112*k+(sn>0?-22:0),lean:-3*k,mouth:'smirk',eyes:'happy',lid:.1,blush:.4,by:-4,ba:4}}},
+ gpoint:{dur:Infinity,talkOK:1,f:(t,C)=>({side:.3,lift:78+9*Math.sin(t*1.7),uL:-38,fL:-52,uR:26+88,fR:8+104,lean:3,mouth:'smile',eyes:'happy',lid:.1,eo:1.05,ba:6,by:-2})},
  hold:{dur:Infinity,f:(t,C)=>{const h=HOLDS[C.S.hold||'cheer'];return typeof h==='function'?h(t,C):Object.assign(idleF(t,C),h)}}
 };
 const HOLDS={

@@ -193,6 +193,9 @@ function buildHat(C,sp){const g=C.hatG,col=sp.color!==undefined?sp.color:0xfffff
     const tp=mesh(new THREE.SphereGeometry(1,22,8,0,TAU,0,Math.PI*.5),mat);tp.scale.set(.2,.07,.2);tp.position.y=.37;ink(tp,.01);g.add(tp);
     const dn=mesh(sph(.08,10,8),mat);dn.scale.set(1.5,.5,.7);dn.position.set(0,.37,0);g.add(dn);
     const bd=mesh(new THREE.CylinderGeometry(.272,.282,.07,24),toon(0xd6334a),false);bd.position.y=.16;g.add(bd);}
+  else if(t==='fez'){const b=mesh(new THREE.CylinderGeometry(.17,.23,.26,22),mat);b.position.y=.4;ink(b,.014);g.add(b);const tp=mesh(new THREE.CylinderGeometry(.17,.17,.02,22),toon(0xf2c14e));tp.position.y=.535;g.add(tp);
+    const bd=mesh(new THREE.CylinderGeometry(.231,.236,.05,22),toon(0xf2c14e),false);bd.position.y=.3;g.add(bd);
+    const ts=mesh(sph(.035,8,6),toon(0xf2c14e));ts.position.set(.13,.52,0);ink(ts,.008);g.add(ts);const tc=mesh(new THREE.CylinderGeometry(.006,.006,.2,6),toon(0xf2c14e),false);tc.position.set(.13,.42,0);g.add(tc);}
   else if(t==='top'){const b=mesh(new THREE.CylinderGeometry(.19,.2,.3,22),mat);b.position.y=.43;ink(b,.014);g.add(b);const r=mesh(new THREE.CylinderGeometry(.36,.36,.03,26),mat);r.position.y=.28;ink(r,.014);g.add(r);
     const bd=mesh(new THREE.CylinderGeometry(.205,.205,.06,22),toon(0xd6334a),false);bd.position.y=.33;g.add(bd);}
 }

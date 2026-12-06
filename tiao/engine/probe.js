@@ -3,7 +3,7 @@ const {chromium}=require('playwright');const fs=require('fs');
 (async()=>{
  const times=process.argv[2].split(',').map(Number),DIR=process.argv[3],DSF=+(process.argv[4]||1);fs.mkdirSync(DIR,{recursive:true});
  const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
- const p=await b.newPage({viewport:{width:700,height:420},deviceScaleFactor:DSF});
+ const p=await b.newPage({viewport:process.env.VERT?{width:400,height:700}:{width:700,height:420},deviceScaleFactor:DSF});
  const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push('console:'+m.text())});
  await p.route('**/three.min.js',r=>r.fulfill({path:__dirname+'/three.min.js',contentType:'application/javascript'}));
  await p.addInitScript(()=>{window.__freeze=true;window.__maxPR=3;let a=1234567;Math.random=function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};});
@@ -13,6 +13,7 @@ const {chromium}=require('playwright');const fs=require('fs');
   let n=Math.round((T-cur)*30)-1;if(n<0)n=0;
   while(n>0){const k=Math.min(n,150);await p.evaluate(k=>window.__vstep(k,false),k);n-=k;}
   await p.evaluate(()=>window.__vstep(1,true));cur=T;
+  if(process.env.DBG)console.log('T',T,JSON.stringify(await p.evaluate(()=>({cam:[camera.position.x,camera.position.y,camera.position.z].map(v=>+v.toFixed(2)),ch:CHARS.filter(c=>c.root.visible).map(c=>[c.name||c.label,+c.S.x.toFixed(2),+c.S.z.toFixed(2)])}))));
   await el.screenshot({path:DIR+'/t'+String(T).padStart(6,'0')+'.jpg',type:'jpeg',quality:88});
   const e=await p.evaluate(()=>window.__err||null);if(e){console.log('EPERR',e);break;}
   if(errs.length){console.log('ERR@'+T,errs.join(' | '));errs.length=0;}

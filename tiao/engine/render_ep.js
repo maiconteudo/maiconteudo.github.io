@@ -3,7 +3,7 @@ const {chromium}=require('playwright');const fs=require('fs');
 (async()=>{
  const A=+process.argv[2],B=+process.argv[3],DIR=process.argv[4];fs.mkdirSync(DIR,{recursive:true});
  const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
- const p=await b.newPage({viewport:{width:640,height:360},deviceScaleFactor:3});
+ const p=await b.newPage({viewport:process.env.VERT?{width:360,height:640}:{width:640,height:360},deviceScaleFactor:3});
  const errs=[];p.on('pageerror',e=>errs.push(e.message));
  await p.route('**/three.min.js',r=>r.fulfill({path:__dirname+'/three.min.js',contentType:'application/javascript'}));
  await p.addInitScript(()=>{window.__freeze=true;window.__maxPR=3;let a=1234567;Math.random=function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};});

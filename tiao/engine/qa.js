@@ -7,7 +7,7 @@ await p.addInitScript(()=>{window.__freeze=true;window.__maxPR=1;window.__qaOn=t
 await p.goto('file://'+__dirname+'/index.html'+(process.env.Q||''));await p.waitForFunction(()=>window.__ready);
 for(let i=0;i<400;i++){await p.evaluate(()=>window.__nr=true);await p.evaluate(()=>window.__vstep(150,false));if(await p.evaluate(()=>window.__done||window.__err))break;}
 const r=await p.evaluate(()=>({total:window.__total,marks:window.__marks,err:window.__err,qa:window.__qalog,log:window.__sfxlog}));
-fs.writeFileSync('qa.json',JSON.stringify(r));
+fs.writeFileSync(process.env.QO||'qa.json',JSON.stringify(r));
 console.log('total',r.total,'marks',JSON.stringify(r.marks),'err',r.err);
 const agg={};r.qa.forEach(q=>{const k=q[1]+':'+q[2];(agg[k]=agg[k]||[]).push(q);});
 for(const k in agg){const a=agg[k];console.log(k,'n='+a.length,'t=['+a[0][0]+'..'+a[a.length-1][0]+'] min d='+Math.min(...a.map(x=>x[3])));}

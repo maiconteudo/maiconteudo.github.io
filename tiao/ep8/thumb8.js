@@ -1,0 +1,25 @@
+const {chromium}=require('playwright');
+(async()=>{const V=process.env.VERT?1:0;const CFG=JSON.parse(process.env.CFG||'{}');
+ const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+ const p=await b.newPage({viewport:V?{width:360,height:640}:{width:640,height:360},deviceScaleFactor:3});
+ p.on('pageerror',e=>console.log('PE',e.message));
+ await p.route('**/three.min.js',r=>r.fulfill({path:__dirname+'/three.min.js',contentType:'application/javascript'}));
+ await p.addInitScript(()=>{window.__freeze=true;window.__maxPR=3;let a=1234567;Math.random=function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};});
+ await p.goto('file://'+__dirname+'/index.html?only=sZ'+(V?'&v=1':''));await p.waitForFunction(()=>window.__ready);await p.waitForTimeout(1200);
+ await p.addStyleTag({content:'#fil,#pa,#tem,#cap,#sfxT,#chap,#end,#rew,#clock,#culpa,#money,#bico,#des{display:none!important}'});
+ await p.evaluate(()=>window.__vstep(20,false));
+ await p.evaluate(([V,C])=>{
+  stageEnd();filOff();cartFree(CD);CD.visible=false;
+  window.__thumbOverride=true;
+  DU.S.look='cam';setAct(DU,'hold',{hold:C.hold||'shock'});
+  [['fan'],['hold','angry'],['tense'],['hold','angry'],['fan'],['hold','angry']].forEach((a,i)=>setAct(LQ[i].C,a[0],a[1]?{hold:a[1]}:undefined));
+  const cx=C.cam?C.cam:(V?[-5.4,1.5,2.4]:[-5.6,1.5,2.0]);
+  faceTo(DU,cx[0],cx[2],1);faceTo(RO,-2.5,.05);RO.S.look=DU;
+  LQ.forEach(e=>{e.C.S.look='cam';});
+  cut({at:C.at||(V?[-2.9,1.2,.05]:[-1.8,1.25,.05]),d:C.d||(V?2.4:3.0),az:C.az||(V?-62:-50),el:C.el===undefined?3:C.el,fov:C.fov||(V?36:36),rate:0});
+  window.__vstep(1,true);
+ },[V,CFG]);
+ await p.evaluate(()=>window.__vstep(14,false));
+ await p.evaluate(()=>window.__vstep(1,true));
+ const el=await p.$('#stage');await el.screenshot({path:process.argv[2],type:'jpeg',quality:94});
+ await b.close();})();
