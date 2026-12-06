@@ -23,12 +23,12 @@ const _fw=new THREE.Vector3(),_rt=new THREE.Vector3();
 function stepCam(dt,t){
   CAMT.azT+=CAMT.rate*D*dt;CAMT.dT+=CAMT.dRate*dt;CAMS.az.t=CAMT.azT;CAMS.d.t=CAMT.dT;
   const f=focusPos(CAMT.at,CAMT.h);CAMS.f[0].t=f[0];CAMS.f[1].t=f[1]+CAMT.sy;CAMS.f[2].t=f[2];
-  const fx=CAMS.f[0].step(dt),fy=CAMS.f[1].step(dt),fz=CAMS.f[2].step(dt),az=CAMS.az.step(dt),el=CAMS.el.step(dt),d=CAMS.d.step(dt);let fv=CAMS.fov.step(dt),du=CAMS.dutch.step(dt);
+  const fx=CAMS.f[0].step(dt),fy=CAMS.f[1].step(dt),fz=CAMS.f[2].step(dt),az=CAMS.az.step(dt),el=CAMS.el.step(dt),d=CAMS.d.step(dt);let fv=CAMS.fov.step(dt),du=CAMS.dutch.step(dt);const XX=window.CAMX;if(XX){fv*=XX.fov;du+=XX.roll;}const dX=XX?d*XX.dist:d;
   azRateS+=((az-azPrev)/Math.max(dt,1e-3)-azRateS)*(1-Math.exp(-dt*6));azPrev=az;
   window.shake*=Math.pow(.02,dt);
   const ce=Math.cos(el);
-  camera.position.set(fx+Math.sin(az)*ce*d+.05*Math.sin(t*.5)+window.shake*.07*Math.sin(t*70),fy+Math.sin(el)*d+.03*Math.sin(t*.7)+window.shake*.07*Math.cos(t*83),fz+Math.cos(az)*ce*d);
-  let lx=fx,ly=fy,lz=fz;
+  camera.position.set(fx+Math.sin(az)*ce*dX+.05*Math.sin(t*.5)+window.shake*.07*Math.sin(t*70),fy+Math.sin(el)*dX+.03*Math.sin(t*.7)+window.shake*.07*Math.cos(t*83),fz+Math.cos(az)*ce*dX);
+  let lx=fx,ly=fy,lz=fz;if(XX){lx+=XX.dx;ly+=XX.dy;camera.position.x+=XX.dx;camera.position.y+=XX.dy;}
   if(CAMT.sx){_rt.set(Math.cos(az),0,-Math.sin(az));lx+=_rt.x*CAMT.sx;lz+=_rt.z*CAMT.sx;camera.position.x+=_rt.x*CAMT.sx;camera.position.z+=_rt.z*CAMT.sx;}
   camera.up.set(Math.sin(du),Math.cos(du),0);camera.lookAt(lx,ly,lz);
   if(window.VERT)fv=2*Math.atan(Math.tan(fv*D/2)*VK)/D;
@@ -115,13 +115,13 @@ function frame(dt){
   if(window.CURSET&&window.CURSET.tick)window.CURSET.tick(t,dt);
   if(window.gagTick)window.gagTick(t,dt);
   clouds.forEach((c,i)=>{c.position.x+=dt*(1.2+(i%3)*.5);if(c.position.x>150)c.position.x=-150;});
-  PART.update(dt,t,f0);stepCap();stepMoney(dt);
+  PART.update(dt,t,f0);stepCap();stepMoney(dt);if(window.NARR_TICK)NARR_TICK(dt,t);
   if(!window.__nr)renderer.render(scene,camera);
 }
 let lastN=performance.now();window.__freeze=false;
 function tick(n){const dt=Math.min(.05,(n-lastN)/1000);lastN=n;if(!window.__freeze)frame(dt);requestAnimationFrame(tick);}
 window.__vstep=async function(n,render){window.__freeze=true;const AM=window.__am=window.__am||new Map();
-  for(let i=0;i<n;i++){window.__nr=!(render&&i===n-1);frame(1/30);await new Promise(r=>setTimeout(r,0));
+  for(let i=0;i<n;i++){window.__nr=!(render&&i===n-1);frame(window.__dt||1/30);await new Promise(r=>setTimeout(r,0));
     for(const a of document.getAnimations()){if(!AM.has(a))AM.set(a,simT);a.pause();a.currentTime=(simT-AM.get(a))*1000;}}
   window.__nr=false;};
 function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();stage.style.setProperty('--u',(w/100)+'px');}

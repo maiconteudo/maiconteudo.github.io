@@ -104,6 +104,7 @@ function fallF(t,C){const eb=easeOutBack;
 const SPEAKS=[];
 function setAct(C,name,opts){opts=opts||{};const S=C.S;S.act=name;S.tau=0;S.f1=S.f2=S.f3=false;S.onDone=null;S.walkTarget=opts.to||null;S.speed=opts.speed||1;if(opts.hold)S.hold=opts.hold;if(opts.carry!==undefined)S.carry=opts.carry;
   if(opts.face!==undefined)C.hd.t=opts.face;
+  if(window.LIFE&&LIFE.on&&LIFE.onAct)LIFE.onAct(C,name,opts);
   return new Promise(res=>{S.onDone=res;});}
 function actNow(C,name,opts){setAct(C,name,opts);}
 function place(C,x,z,face,y){C.S.x=x;C.S.z=z;if(y!==undefined)C.S.y=y;C.S.vx=C.S.vz=0;C.S.px=x;C.S.pz=z;C.S.mspd=0;if(face!==undefined){C.hd.t=face;C.hd.v=face;C.hd.vel=0;}C.root.position.set(C.S.x,C.S.y,C.S.z);C.hvInit=false;}
@@ -135,13 +136,14 @@ function stepChar(C,dt){
   S.mouth=r.mouth||'smile';S.sweat=!!r.sweat;S.stars=!!r.stars;S.eyeMode=r.eyes||'open';
   if(S.carry&&!r.nocarry){const bob=Math.sin(S.phase*2)*(S.act==='walk'||S.act==='run'?4:0.8);const c=S.carry==='box'?[84,104]:S.carry==='sofa'?[34,62]:S.carry==='leash'?[96,100]:[56,92];tg.uL=c[0]+bob;tg.uR=c[0]+bob;tg.fL=c[1]+bob;tg.fR=c[1]+bob;if(S.act==='idle')tg.side=.85;}
   if(S.trem)tg.hipx+=S.trem*.9*Math.sin(simT*70);
+  if(window.LIFE&&LIFE.on)LIFE.pose(C,tg,dt,A,r);
   // fala (envelope do áudio real)
   let e=0;
   if(S.env){const idx=Math.floor((simT-S.envT0)*30);e=idx>=0&&idx<S.env.length?Math.min(1,S.env[idx]/50):0;
     if(!A.walk||true){S.mouth=r.mouth&&r.mouth!=='smile'&&r.mouth!=='grin'&&r.mouth!=='big'?r.mouth:'talk';tg.open=clamp(Math.pow(e,.75)*1.1,0,1);if(S.mouth==='talk'&&e<.08)tg.open=0;}
     if(S.vis){const k=clamp(idx,0,S.vis.length-1),v=S.vis[k];const q=idx>=S.vis.length?0:v[0]/100;const vv=C.vv;const up=q>vv.o;vv.o+=(q-vv.o)*(1-Math.exp(-dt*(up?70:48)));vv.w+=(v[1]/100-vv.w)*(1-Math.exp(-dt*45));vv.te+=((v[2]?1:0)-vv.te)*(1-Math.exp(-dt*60));}
     if(e-S.envPrev>.3&&A.talkOK&&S.envCool<=0){S.envCool=.18;const sg=Math.random()<.5?-1:1;
-      if(!S.carry){C.SPR.uR.vel+=300+Math.random()*220;C.SPR.fR.vel+=420;C.SPR.uL.vel-=240*Math.random();C.SPR.fL.vel-=260*Math.random();}
+      if(!S.carry&&!(window.LIFE&&LIFE.on)){C.SPR.uR.vel+=300+Math.random()*220;C.SPR.fR.vel+=420;C.SPR.uL.vel-=240*Math.random();C.SPR.fL.vel-=260*Math.random();}
       C.SPR.htilt.vel+=sg*70;C.SPR.by.vel-=90;C.SPR.lean.vel+=40;C.SPR.sy.vel+=-1.2;S.emph=1;}
     S.envPrev=e;}
   S.envCool=Math.max(0,(S.envCool||0)-dt);S.emph=Math.max(0,(S.emph||0)-dt*3);
