@@ -53,3 +53,8 @@ Etapas A/B: como a linha do tempo é determinística, o prefixo pode ser renderi
 - `sleep` longo em primeiro plano é bloqueado: rode em segundo plano (`nohup … &`) e consulte o progresso (`ls r_TAG/wA*/ | wc -l`).
 - Render e QA disputam CPU: não rode QA/encode pesado junto do render sem necessidade (o total é o mesmo, só atrasa o que for urgente).
 - Nunca commitar `audio/`, `audio_old/`, `trim/`, `out/`, `r_*/` (já no `.gitignore`); as takes finais de voz ficam em `dudu/epN/trim.tar.gz`.
+
+## Conferência e correção de entrega (Ep.10)
+- `verify_long.sh [mp4]` — formato, duração, erros de decodificação, loudness (ebur128) e folha de quadros por capítulo (`WS=` workspace, `CAPS=` instantes a amostrar).
+- `finish_long.sh` — refaz só o final do longo (cauda re-renderizada + cabeça existente com SPS idêntico, concat `-c copy`, áudio com ganho `AGAIN`); variáveis no cabeçalho do script.
+- Retomada em chat novo ou outra conta: `dudu/PROMPT_CHAT_NOVO.md`.

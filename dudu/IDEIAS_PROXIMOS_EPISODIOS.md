@@ -1,6 +1,7 @@
 # Ideias para os próximos episódios (propostas em 2026-12-07)
 
 **Status:** aguardando o Maicon escolher. Nada foi produzido. Fluxo obrigatório: roteiro completo (falas e marcas) → stills → só então vozes/render.
+**Atualização 2026-12-07:** o Maicon escolheu outro tema para o Ep.11 — **Natal/nostalgia** (`ep11/BRIEFING_MAICON.md`). As ideias abaixo ficam para depois; o Pisca-Pisca pode virar uma cena do episódio de Natal (montar a árvore).
 Todos seguem o formato do Ep.10: gancho com a **mãe** nos 2 s, causa e efeito, HUD, narrador Rafael com fatos cautelosos ("costuma", "estudos"), humor que funciona no mudo, loop final, cartão "Tradutor de ___", sem marcas reais, vozes fixas, 60 fps, Short próprio ≤ 2:58.
 
 ## Ordem recomendada

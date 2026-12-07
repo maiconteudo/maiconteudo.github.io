@@ -6,4 +6,5 @@ Site do Maicon + **série 3D "Dudu"** (pasta `dudu/`). Se a tarefa envolve víde
 3. Não altere o estilo aprovado (Ep.8 é a referência; o formato mais novo é o Ep.10). Mostrar roteiro e stills antes de renderizar.
 4. Vídeos em **60 fps** (padrão), longo ~7–8 min + Short ≤ 2:58 com a thumb do Maicon nos 0,8 s iniciais. Comandos: `dudu/tools/README.md`; thumbs: `dudu/GUIA_THUMBS.md`.
 5. Nunca commitar `audio/`, `audio_old/`, `trim/`, `out/`, `r_*/` (as vozes aparadas ficam em `dudu/epN/trim.tar.gz`).
+6. Retomando em chat novo ou outra conta: leia `dudu/PROMPT_CHAT_NOVO.md`. A pasta `dudu/` está na branch `ccr-e132b764-jcl4tf` (a `main` não tem). Ep.11 (Natal): `dudu/ep11/BRIEFING_MAICON.md` tem as palavras do Maicon e elas mandam; faça antes o `dudu/ep11/FORMULARIO_2_TESTE.md` e não produza nada sem mostrar roteiro e stills.
 Convenções de commit: terminar com `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`; não abrir PR sem pedido.
