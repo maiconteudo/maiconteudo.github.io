@@ -31,7 +31,7 @@ Marcas do longo a 60 fps (antes do corte de 0,4167 s) e capítulos prontos: `ep1
 - Ep.7 "Gênio da Letra Miúda": parado (roteiro a reescrever).
 - Nome do canal: ainda sem definição (recomendado **Dudu Prego**, slogan "Hoje é dia do Dudu").
 - Thumbs: opção de automatizar com a API de imagens da OpenAI (cobrança à parte; chave pelo formulário seguro `request_credential`, nunca no chat; liberar `api.openai.com` no ambiente) — só se o Maicon pedir.
-- Próximo episódio: usar o mesmo formato do Ep.10 (narrador + NARR/LIFE + 60 fps), novo tema de dia comum com a mãe no gancho; propor 3 roteiros antes de produzir.
+- Próximo episódio (Ep.11): usar o mesmo formato do Ep.10 (narrador + NARR/LIFE + 60 fps), novo tema de dia comum com a mãe no gancho. **Roteiros propostos e fatos conferidos em `IDEIAS_PROXIMOS_EPISODIOS.md`** (recomendado: Pisca-Pisca de Natal → Conta de Luz em janeiro → Visita da tia → Operação Biscoito no Dia das Mães). Aguardando a escolha do Maicon; depois: roteiro completo → stills → render. Cenário novo necessário: **casa** (sala, cozinha, corredor, banheiro, quadro de luz) — ainda não existe.
 
 ## Regras de repositório (não esquecer)
 - **Nunca** commitar `audio/`, `audio_old/`, `trim/`, `out/`, `r_*/` (já no `.gitignore`); as vozes ficam em `dudu/epN/trim.tar.gz`. MP4 finais não vão para o git.
