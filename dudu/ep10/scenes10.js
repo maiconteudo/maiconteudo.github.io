@@ -566,7 +566,7 @@ async function S11(){
   const B=M10.BK,bl=M10.pt.balanca;
   cut({at:[bl[0]-.1,1.25,B.z-.4],d:3.2,az:6,el:5,fov:38,dv:4.6});
   $('end').classList.remove('cta');
-  const r50=nar(SH?'R50':'R50L');await W(.35);endCard(true);
+  const r50=nar(SH?'R50':'R50L');await W(.35);endCard(true);if(!VV)HUD.off();   /* 16:9: o HUD (conta/café/pão/dica) saía desbotado por trás do cartão e encostava no título */
   const li=[...document.querySelectorAll('#end .tr li')];li.forEach(l=>l.classList.remove('show'));
   await r50;
   if(SH){for(let i=0;i<li.length;i++){li[i].classList.add('show');sfx('ding',.7);await W(.52);}await W(.4);}

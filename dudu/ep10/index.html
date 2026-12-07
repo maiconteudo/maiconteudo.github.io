@@ -232,6 +232,13 @@ body{font-family:"Fredoka",system-ui,sans-serif;display:flex;justify-content:cen
 #night{display:none}
 #end>span,#end>i{opacity:0;transition:opacity .5s}
 #end.cta>span,#end.cta>i{opacity:1}
+/* cartão final no 16:9: título + 5 linhas + CTA + botão precisam caber em 56u de altura (antes cortava o título em cima e o botão embaixo) — só horizontal; o vertical (.vert) fica como estava */
+html:not(.vert) #end{gap:calc(var(--u)*1);padding:calc(var(--u)*1.2) 0 calc(var(--u)*1)}
+html:not(.vert) #end>b{font-size:calc(var(--u)*7.2)}
+html:not(.vert) #end .tr{gap:calc(var(--u)*.6)}
+html:not(.vert) #end .tr li{font-size:calc(var(--u)*2.9);padding:calc(var(--u)*.4) calc(var(--u)*2);border-radius:calc(var(--u)*1)}
+html:not(.vert) #end>span{font-size:calc(var(--u)*3);max-width:86%;line-height:1.2}
+html:not(.vert) #end>i{font-size:calc(var(--u)*3.1);padding:calc(var(--u)*.6) calc(var(--u)*3)}
 </style></head><body>
 <div class="stage" id="stage">
  <div class="vig"></div><div id="grade"></div><div id="flash"></div><div id="wipe"></div>
