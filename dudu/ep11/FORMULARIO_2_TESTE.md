@@ -1,5 +1,7 @@
 # Formulário 2 — teste de entendimento (Ep.11 Natal)
 
+> **STATUS: RESPONDIDO em 2026-12-07** — respostas ao pé da letra em `BRIEFING_MAICON.md` §11. **Não refazer**; guardado só como registro.
+
 O Maicon pediu: *"tente fazer outro formulário desse pra gente testar se você entendeu, e lembre dessas mensagens caso altere algo"*.
 **Faça este formulário logo no começo do chat novo** (ferramenta `AskUserQuestion`, 4 perguntas) — **antes** de escrever o roteiro. Leia antes `BRIEFING_MAICON.md` (seções 1–4). Se o Maicon escolher "Other", o texto dele é correção prioritária: atualize a seção 4 do briefing.
 O que se espera (se você entendeu o briefing): P1 = "Essa mesma"; P2 = decisão aberta (o roteiro v1 usa "Os dois juntos"); P3 = provavelmente "Engraçado hoje, caloroso antes"; P4 = decisão aberta (o roteiro v1 usa os 4 ganchos; o Maicon pode podar).

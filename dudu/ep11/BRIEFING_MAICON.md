@@ -1,7 +1,7 @@
 # Ep.11 — NATAL · briefing do Maicon (salvo em 2026-12-07)
 
 > **As palavras do Maicon (seções 1–3) mandam sobre qualquer interpretação minha.** Se o roteiro mudar, confira este arquivo antes ("lembre dessas mensagens caso altere algo" — Maicon).
-> **Status: nada produzido.** Roteiro **v1** escrito em `ROTEIRO.md` (2026-12-07, não aprovado). Falta: Formulário 2 (`FORMULARIO_2_TESTE.md`) + críticas do Maicon → roteiro v2 → aprovação → stills → vozes → render.
+> **Status: nada produzido.** Formulário 2 **respondido** em 2026-12-07 (§11; não refazer). Roteiro **v2** em `ROTEIRO.md` aguardando aprovação do Maicon. Falta: críticas/OK do Maicon → stills → vozes → render.
 > O Maicon vai continuar em **chat novo e/ou outra conta** (créditos do Claude Code acabando). Comece por `dudu/PROMPT_CHAT_NOVO.md`.
 
 ## 1) Pedido (ao pé da letra)
@@ -25,7 +25,7 @@
 ## 3) Pedido seguinte (mesma conversa)
 > "Quero que salve tudo isso de informações no github pois meus créditos com o code está acabando e eu quero fazer por chat novo, e também pela outra conta"
 
-## 4) Como entendi (A VALIDAR no Formulário 2)
+## 4) Como entendi (confirmado no Formulário 2 em 2026-12-07; ver §11)
 1. **Tese**: o tempo não passa mais rápido; é a gente que se acostuma e, sem querer, deixa a essência acabar. Moral: **por achar que está correndo, não deixe de aproveitar os momentos**. (NÃO é "o tempo acelera de verdade", NÃO é "Natal era melhor antes".)
 2. **Foco**: "como o Dudu vai passar o Natal **dele**" — o presente (véspera/Natal) é a história; as lembranças são flashbacks do Dudu adulto.
 3. **Flashbacks nostálgicos** (Dudu criança + Neide levemente mais nova, mesmo estilo; "tipo uma lembrança"): (a) escrever a **cartinha** ao Papai Noel; (b) brincar com o **carrinho de controle remoto** que ganhou do Papai Noel; (c) a **fantasia de Papai Noel** na festa de fim de ano da escola.
@@ -33,7 +33,7 @@
 5. **Tom**: engraçado + nostálgico/emocionante, **sem lágrima forte**; piadas e **conselhos inteligentes**; precisa agradar o público.
 6. **Narração**: Rafael (2ª pessoa), "+/-" no estilo dos 2 vídeos de referência (ver §8); mais caloroso nas lembranças.
 7. **Final** = opção 3: Dudu criança e Dudu adulto lado a lado olhando a árvore; o pequeno pergunta "falta muito?" e o grande só sorri; natural e coerente com a história ("outro Natal vindo" = esperança/felicidade).
-8. **Muitos ganchos** (retenção). Mãe no gancho continua valendo (regra 17).
+8. **Muitos ganchos** (retenção). Mãe no gancho continua valendo (regra 17). **Gancho-espinha dito pelo Maicon (Formulário 2):** "Faltam poucas horas pro Natal, e as lembranças dos Natal anteriores vem a tona, e tudo é contado" — ver §11.
 9. **Formato**: longo **7–10 min**, Short ≤ 2:58 (corte próprio), 60 fps, thumb V do Maicon nos 0,8 s iniciais.
 
 ## 5) Rascunho meu (NÃO aprovado — só ponto de partida)
@@ -76,5 +76,18 @@
 Q1 lembranças (esperar a meia-noite · montar a árvore · ceia e panetone · tio Papai Noel e cartinha) · Q2 tom (Riso e lágrima [rec.] · Mais engraçado · Mais emocionante) · Q3 Dudu criança (Dudu criança [rec.] · Só o adulto) · Q4 final (Dudu de Papai Noel [rec.] · Janela à meia-noite · Dois Dudus lado a lado). O Maicon NÃO marcou as opções de Q1 (os itens "esperar a meia-noite / montar a árvore / ceia e panetone / tio Papai Noel" são só tempero opcional).
 
 ## 10) Próximos passos (nesta ordem)
-1. Formulário 2 (`FORMULARIO_2_TESTE.md`) → anotar as respostas aqui (seção 4) → 2. **Roteiro completo** (falas R/D/N + marcas + HUD) do longo e do Short → mostrar ao Maicon → 3. aprovação → 4. stills (casa, Dudu criança, Neide jovem, olhar de lembrança) → aprovação → 5. vozes → 6. QA 0 eventos → 7. render 60 fps (Short primeiro) → 8. mix −14 LUFS → 9. thumb base sem texto → 10. título/descrição/capítulos/comentário fixado → commit/push → entrega.
+1. ~~Formulário 2~~ (feito em 2026-12-07: §11) → 2. **Roteiro v2** (`ROTEIRO.md`: falas, marcas, HUD, longo e Short) → mostrar ao Maicon e aplicar as críticas dele → 3. aprovação → 4. stills (casa, Dudu criança, Neide jovem, olhar de lembrança) → aprovação → 5. vozes → 6. QA 0 eventos → 7. render 60 fps (Short primeiro) → 8. mix −14 LUFS → 9. thumb base sem texto → 10. título/descrição/capítulos/comentário fixado → commit/push → entrega.
 Regras fixas: `dudu/PROMPT_CHAT_NOVO.md` (seção "Regras").
+
+## 11) Respostas do Maicon ao Formulário 2 (2026-12-07, ao pé da letra)
+- **P1 Mensagem** → "Essa mesma (Recommended)": o relógio é igual em qualquer idade; o que muda é o hábito e a atenção. Moral: não deixe a pressa roubar o momento.
+- **P2 Flashbacks** → "Os dois juntos (Recommended)": gatilhos do dia (post-it à mão, vitrine, Papai Noel de rua) + a caixa de sapato da mãe (aparece em toda cena da casa; só abre no final, com a cartinha).
+- **P3 Narração** → "Engraçado hoje, caloroso antes (Recommended)": sarcasmo leve hoje; nas lembranças o narrador fala mais baixo e carinhoso; conselhos curtos em cartão `CONSELHO`.
+- **P4 Ganchos** → o Maicon **não marcou nenhuma das 4 opções** e escreveu no campo livre: "Faltam poucas horas pro Natal, e as lembranças dos Natal anteriores vem a tona, e tudo é contado (consegue deixar interessante?)"
+
+**Como entendi e apliquei na v2 (`ROTEIRO.md`) — corrigir se errei:**
+1. "Poucas horas" → o episódio começa às 19h00 com `FALTAM 5h00 PRO NATAL`.
+2. "Lembranças dos Natais anteriores (plural) vêm à tona" → faixa `NATAIS DO DUDU` (30 pontinhos; cada lembrança acende um) + lembranças de 6 e 8 anos + cartões-relâmpago de 5, 9 e 14 anos.
+3. "Tudo é contado" → lido como: o Rafael conta a história inteira (promete no começo) **e** conta o tempo (carimbo `LEMBRANÇA CUSTOU n MIN`). Pode ter sido outra coisa: se o Maicon corrigir, a palavra dele manda.
+4. "Consegue deixar interessante?" → resposta = "Mapa de ganchos" no `ROTEIRO.md` (promessas pagas, mistérios resolvidos, corte no pior momento, gag a cada ≤ 30–40 s).
+5. As 4 opções de gancho que eu havia proposto (contagem, promessa do narrador, corte no pior momento, caixa de sapato) **continuam** no roteiro como complementos; o Maicon pode cortar qualquer uma.

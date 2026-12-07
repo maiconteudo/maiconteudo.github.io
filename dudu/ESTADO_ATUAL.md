@@ -3,7 +3,7 @@
 > ## ⚡ RETOMANDO EM CHAT NOVO OU OUTRA CONTA? (2026-12-07)
 > 1. **A pasta `dudu/` só existe na branch `ccr-e132b764-jcl4tf`** (a `main` não tem). Traga-a: `git fetch origin ccr-e132b764-jcl4tf && git checkout -B <sua branch> FETCH_HEAD` — ou o Maicon pede um PR para a `main`.
 > 2. Cole o prompt de `dudu/PROMPT_CHAT_NOVO.md` no chat novo (tem também o checklist da outra conta: GitHub + Speko).
-> 3. **Ep.11 = NATAL** (pedido do Maicon): as palavras dele estão em `dudu/ep11/BRIEFING_MAICON.md`; o **Formulário 2** (teste de entendimento) está pronto em `dudu/ep11/FORMULARIO_2_TESTE.md` — fazer primeiro. **Roteiro v1 em `dudu/ep11/ROTEIRO.md` (não aprovado); nada produzido ainda.**
+> 3. **Ep.11 = NATAL** (pedido do Maicon): as palavras dele estão em `dudu/ep11/BRIEFING_MAICON.md`; o **Formulário 2** já foi respondido (BRIEFING §11; não refazer). **Roteiro v2 em `dudu/ep11/ROTEIRO.md` (aguardando aprovação do Maicon); nada produzido ainda.**
 
 > **Arquivo de retomada.** Sessão nova ou chat limpo (`/clear`)? Comece por aqui, depois `IDENTIDADE_DUDU.md` (regras) → `ESTILO_DUDU.md` (§14 = Ep.10) → `tools/README.md` (comandos). Skill: `.claude/skills/dudu-serie`.
 > Atualize este arquivo (e faça commit/push) **antes** de limpar o chat e ao fim de cada entrega. Nunca limpe o chat no meio de um render.
@@ -36,7 +36,7 @@ Marcas do longo a 60 fps (antes do corte de 0,4167 s) e capítulos prontos: `ep1
 - Ep.7 "Gênio da Letra Miúda": parado (roteiro a reescrever).
 - Nome do canal: ainda sem definição (recomendado **Dudu Prego**, slogan "Hoje é dia do Dudu").
 - Thumbs: opção de automatizar com a API de imagens da OpenAI (cobrança à parte; chave pelo formulário seguro `request_credential`, nunca no chat; liberar `api.openai.com` no ambiente) — só se o Maicon pedir.
-- **Ep.11 = NATAL** ("o tempo nunca passa mais rápido; a gente se acostuma e deixa a essência acabar") — decidido pelo Maicon em 2026-12-07; briefing com as palavras dele em `ep11/BRIEFING_MAICON.md`. Próximo passo: Formulário 2 → roteiro completo (longo 7–10 min + Short ≤ 2:58) → aprovação → stills → vozes → render 60 fps. As ideias anteriores (Pisca-Pisca, Conta de Luz, Visita da tia, Biscoito, Pote) seguem em `IDEIAS_PROXIMOS_EPISODIOS.md` para depois (o Pisca-Pisca pode virar uma cena do Natal). Cenário novo necessário: **casa** (sala com árvore, cozinha) e **palco da escola**; variantes: Dudu criança e Neide mais nova; "olhar de lembrança" quente (sem mudar o estilo).
+- **Ep.11 = NATAL** ("o tempo nunca passa mais rápido; a gente se acostuma e deixa a essência acabar") — decidido pelo Maicon em 2026-12-07; briefing com as palavras dele em `ep11/BRIEFING_MAICON.md`. Próximo passo: o Maicon avalia o roteiro v2 (`ep11/ROTEIRO.md`; Formulário 2 já respondido, BRIEFING §11) → aprovação → stills → vozes → render 60 fps. As ideias anteriores (Pisca-Pisca, Conta de Luz, Visita da tia, Biscoito, Pote) seguem em `IDEIAS_PROXIMOS_EPISODIOS.md` para depois (o Pisca-Pisca pode virar uma cena do Natal). Cenário novo necessário: **casa** (sala com árvore, cozinha) e **palco da escola**; variantes: Dudu criança e Neide mais nova; "olhar de lembrança" quente (sem mudar o estilo).
 
 ## Regras de repositório (não esquecer)
 - **Nunca** commitar `audio/`, `audio_old/`, `trim/`, `out/`, `r_*/` (já no `.gitignore`); as vozes ficam em `dudu/epN/trim.tar.gz`. MP4 finais não vão para o git.
