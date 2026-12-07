@@ -3,7 +3,7 @@
 > ## ⚡ RETOMANDO EM CHAT NOVO OU OUTRA CONTA? (2026-12-07)
 > 1. **A pasta `dudu/` só existe na branch `ccr-e132b764-jcl4tf`** (a `main` não tem). Traga-a: `git fetch origin ccr-e132b764-jcl4tf && git checkout -B <sua branch> FETCH_HEAD` — ou o Maicon pede um PR para a `main`.
 > 2. Cole o prompt de `dudu/PROMPT_CHAT_NOVO.md` no chat novo (tem também o checklist da outra conta: GitHub + Speko).
-> 3. **Ep.11 = NATAL** (pedido do Maicon): as palavras dele estão em `dudu/ep11/BRIEFING_MAICON.md`; o **Formulário 2** (teste de entendimento) está pronto em `dudu/ep11/FORMULARIO_2_TESTE.md` — fazer primeiro. **Nada produzido ainda.**
+> 3. **Ep.11 = NATAL** (pedido do Maicon): as palavras dele estão em `dudu/ep11/BRIEFING_MAICON.md`; o **Formulário 2** (teste de entendimento) está pronto em `dudu/ep11/FORMULARIO_2_TESTE.md` — fazer primeiro. **Roteiro v1 em `dudu/ep11/ROTEIRO.md` (não aprovado); nada produzido ainda.**
 
 > **Arquivo de retomada.** Sessão nova ou chat limpo (`/clear`)? Comece por aqui, depois `IDENTIDADE_DUDU.md` (regras) → `ESTILO_DUDU.md` (§14 = Ep.10) → `tools/README.md` (comandos). Skill: `.claude/skills/dudu-serie`.
 > Atualize este arquivo (e faça commit/push) **antes** de limpar o chat e ao fim de cada entrega. Nunca limpe o chat no meio de um render.

@@ -1,7 +1,7 @@
 # Ep.11 — NATAL · briefing do Maicon (salvo em 2026-12-07)
 
 > **As palavras do Maicon (seções 1–3) mandam sobre qualquer interpretação minha.** Se o roteiro mudar, confira este arquivo antes ("lembre dessas mensagens caso altere algo" — Maicon).
-> **Status: nada produzido.** Falta: Formulário 2 (teste de entendimento, `FORMULARIO_2_TESTE.md`) → roteiro completo (longo + Short) → o Maicon aprova → stills → vozes → render.
+> **Status: nada produzido.** Roteiro **v1** escrito em `ROTEIRO.md` (2026-12-07, não aprovado). Falta: Formulário 2 (`FORMULARIO_2_TESTE.md`) + críticas do Maicon → roteiro v2 → aprovação → stills → vozes → render.
 > O Maicon vai continuar em **chat novo e/ou outra conta** (créditos do Claude Code acabando). Comece por `dudu/PROMPT_CHAT_NOVO.md`.
 
 ## 1) Pedido (ao pé da letra)

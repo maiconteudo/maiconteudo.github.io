@@ -13,8 +13,8 @@ Continue a série 3D "Dudu" do Maicon (YouTube pt-BR).
 Repositório: maiconteudo/maiconteudo.github.io — o trabalho está na branch ccr-e132b764-jcl4tf (a main ainda NÃO tem a pasta dudu/).
 1) Se o repositório não estiver na sessão, anexe-o (add_repo). Depois rode:
    git fetch origin ccr-e132b764-jcl4tf && git checkout -B <a branch de trabalho desta sessão> FETCH_HEAD
-2) Leia SÓ estes arquivos, nesta ordem: CLAUDE.md → dudu/ESTADO_ATUAL.md → dudu/ep11/BRIEFING_MAICON.md → dudu/ep11/FORMULARIO_2_TESTE.md → dudu/PROMPT_CHAT_NOVO.md (seção "Regras") → dudu/IDENTIDADE_DUDU.md → dudu/ESTILO_DUDU.md (§14). Use a skill dudu-serie.
-3) Tarefa: Episódio 11 de NATAL ("o tempo nunca passa mais rápido; a gente se acostuma e deixa a essência acabar"). NÃO produza nada ainda. Primeiro faça o "Formulário 2" (teste de entendimento) com a ferramenta AskUserQuestion, exatamente como está em dudu/ep11/FORMULARIO_2_TESTE.md. Depois: registre as respostas no briefing (as palavras do Maicon mandam), escreva o ROTEIRO COMPLETO (longo 7–10 min + Short ≤ 2:58) e mostre ao Maicon; só com o OK dele: stills → vozes (Speko) → render 60 fps (Short primeiro).
+2) Leia SÓ estes arquivos, nesta ordem: CLAUDE.md → dudu/ESTADO_ATUAL.md → dudu/ep11/BRIEFING_MAICON.md → dudu/ep11/ROTEIRO.md (v1, a melhorar) → dudu/ep11/FORMULARIO_2_TESTE.md → dudu/PROMPT_CHAT_NOVO.md (seção "Regras") → dudu/IDENTIDADE_DUDU.md → dudu/ESTILO_DUDU.md (§14). Use a skill dudu-serie.
+3) Tarefa: Episódio 11 de NATAL ("o tempo nunca passa mais rápido; a gente se acostuma e deixa a essência acabar"). NÃO produza nada ainda. Primeiro faça o "Formulário 2" (teste de entendimento) com a ferramenta AskUserQuestion, exatamente como está em dudu/ep11/FORMULARIO_2_TESTE.md. Depois: registre as respostas no briefing (as palavras do Maicon mandam), melhore o ROTEIRO v1 (longo 7–10 min + Short ≤ 2:58) e mostre ao Maicon; só com o OK dele: stills → vozes (Speko) → render 60 fps (Short primeiro).
 4) Regras e economia de créditos: siga a seção "Regras" de dudu/PROMPT_CHAT_NOVO.md.
 ```
 
