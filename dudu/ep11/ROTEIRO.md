@@ -1,6 +1,6 @@
 # Ep.11 — "FALTA MUITO?" (Natal) · ROTEIRO v1 (rascunho para o Maicon melhorar)
 
-> **Status: v1 de 2026-12-07 — NÃO aprovado; nada produzido.** Base: `BRIEFING_MAICON.md` (as palavras do Maicon mandam). Alvo: longo **8:30–9:30** (limite 10:00) · Short **≤ 2:58** (alvo ~2:40 já com 0,8 s de thumb) · 60 fps.
+> **Status: v1 de 2026-12-07 — NÃO aprovado; nada produzido.** Base: `BRIEFING_MAICON.md` (as palavras do Maicon mandam). Longo: as marcas de tempo abaixo somam **~9:55** (no limite de 10:00) — proposta para a v2: enxugar S5 e S7 e fechar em **~9:00** · Short **≤ 2:58** (~2:40 já com 0,8 s de thumb) · 60 fps.
 > Pendente: Formulário 2 (`FORMULARIO_2_TESTE.md`) e críticas do Maicon → v2.
 
 ## Títulos (provisórios; ≤ 100, gancho nos 40 primeiros)
@@ -29,7 +29,7 @@ Look: lembranças = luz quente, vinheta suave, tempo em câmera lenta; presente 
 ## S1 · O ANO QUE NINGUÉM VIU (0:50–1:40)
 - Dudu escova os dentes olhando o celular. Montagem "O ANO DO DUDU": despertador → café → trabalho → sofá, repetido cada vez mais rápido; as estações trocam na janela; o prédio da frente acende o pisca-pisca. Dudu cospe a pasta: "Dezembro?!"
 - **R:** "Seu ano teve 365 dias. Você consegue lembrar de uns doze."
-- **R:** "Estudos costumam achar o seguinte: sobre horas e dias, a idade quase não muda a resposta. Sobre os últimos dez anos, quanto mais velho, mais parece que voou."
+- **R:** "Estudos costumam achar o seguinte: sobre horas e dias, a idade quase não muda a resposta. Sobre os últimos dez anos, quanto mais velho, mais parece que voou." **[CONFERIR no artigo original antes de gravar; o detalhe "horas e dias" vem de uma revisão. Se não bater, usar só: "estudos costumam achar que, sobre os últimos anos, quanto mais velho, mais parece que voou".]**
 - **R:** "O tempo não acelerou, Dudu. Quem entrou no piloto automático foi você." (chip `PILOTO AUTOMÁTICO: LIGADO` piscando)
 - Aparece a `LISTA DO NATAL`; Dudu rabisca num post-it, mordendo a caneta: "Presente… roupa… panetone…" Close na letra.
 - **R:** "Primeira vez que você escreve à mão desde o último Natal. Olha essa letra." → corte para a lembrança.
@@ -50,7 +50,7 @@ Look: lembranças = luz quente, vinheta suave, tempo em câmera lenta; presente 
 - **R:** "Você, adulto independente, não sabe o próprio número. Ela sabe o número, a cor que você não usa e quantos botões você perde por ano."
 - Provador: a mãe no viva-voz — **n:** "Não leva branca que você derruba molho." · **R:** "Previsão mais precisa do ano."
 - **R:** "Descoberta do dia: o Natal não nascia pronto. Alguém montava. Você é que nunca viu."
-- HUD: ☑ roupa; `13º SALÁRIO R$ 1.850 → R$ 1.690` (derretendo) · **R:** "O 13º chegou, cumprimentou e foi embora." · `FALTAM 10h22`.
+- HUD: ☑ roupa; `13º SALÁRIO R$ 1.850 → R$ 1.690` (derretendo; "valores ilustrativos" escrito na tela) · **R:** "O 13º chegou, cumprimentou e foi embora." · `FALTAM 10h22`.
 
 ## S4 · LEMBRANÇA 2 — O CARRINHO (3:50–5:10) · vitrine → sala da mãe, meia-noite
 - Presente: Dudu para na vitrine de brinquedos; carrinho vermelho com controle de antena; encosta o nariz no vidro, que embaça; etiqueta R$ 389.
@@ -106,7 +106,7 @@ Look: lembranças = luz quente, vinheta suave, tempo em câmera lenta; presente 
 
 ---
 ## Short (~2:40 com os 0,8 s de thumb) — corte próprio
-S0 (cortado a ~22 s) → S2 (~30 s: "falta muito?", "dezenove", P.S. coberto) → S3 (~18 s: "G, filho") → S4 (~32 s: carrinho + pilhas da TV) → S6 (~20 s: "hô… hô…") → S8–S9 (~28 s: pilhas + P.S. + dois Dudus + rabanada + 365) → S10 (~8 s). Sem S1, S5, S7 e conselhos 2–5 (mantém o 1).
+S0 (cortado a ~22 s) → S2 (~30 s: "falta muito?", "dezenove", P.S. coberto) → S3 (~18 s: "G, filho") → S4 (~32 s: carrinho + pilhas da TV) → S6 (~20 s: "hô… hô…") → S8–S9 (~28 s: pilhas + P.S. + dois Dudus + rabanada + 365) → S10 (~8 s). Sem S1, S5, S7 e conselhos 2–5 (mantém o 1). **Ponto fraco:** S8–S9 ficam apertados em ~28 s; na v2, tirar S3 do Short e dar ~40 s ao final.
 
 ## Ganchos usados (muitos, como o Maicon pediu)
 Mãe ao telefone (0–2 s) · contagem regressiva · relógio real 1,0× fixo (mistério resolvido no fim) · promessa da cartinha ("a única parte que eu não vou zoar") · P.S. coberto com a mão · cortes no pior momento (telefone, persiana descendo, loja fechando) · caixa de sapato escondida em toda cena · "Falta muito?" como refrão · "pilhas" (plantado em S4, pago em S7–S8) · gag/virada a cada ≤ 30–40 s · pergunta ao público (lembrança + panetone).
