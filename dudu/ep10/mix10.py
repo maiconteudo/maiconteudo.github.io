@@ -1,3 +1,5 @@
+# Ep.10 — mixagem: voz (papéis R/D/N/n/M/V/Z/E/d), SFX sintetizados, ambiente leve e cama musical que abaixa sob a voz.
+# uso: python3 mix10.py sfx.json saida_raw.wav [dbg]   (sfx.json = {log, marks, total} do render; trim/*.wav = falas aparadas)
 import json,wave,numpy as np,sys
 SR=44100
 SFXJ=sys.argv[1] if len(sys.argv)>1 else 'sfx.json';OUT=sys.argv[2] if len(sys.argv)>2 else 'ep10_mix_raw.wav'
@@ -185,6 +187,11 @@ def rumble(v):
     return (x*mod*env*.85+cr*.5)*v
 def thudm(v):return thud(v)
 SFX.update(horn=horn,blink=blink,paper=paper,riser=riser,pat=pat,rumble=rumble)
+def note(v):   # nota solta da "música lenta" do mercado (caixa de música suave; a altura varia, sempre pentatônica)
+    f=(523.3,587.3,659.3,784.0,880.0)[int(rng.integers(0,5))];n=int(SR*1.3);t=np.arange(n)/SR
+    w=np.sin(2*np.pi*f*t)+.3*np.sin(4*np.pi*f*t)*np.exp(-5*t)+.12*np.sin(6*np.pi*f*t)*np.exp(-9*t)
+    return w*np.exp(-3.4*t)*np.minimum(1,t/.004)*.16*v
+SFX['note']=note
 
 SPK={r[0]:r[1] for r in json.load(open('script.json'))}
 def reverb(x):
@@ -192,8 +199,10 @@ def reverb(x):
     for d,g in((.043,.38),(.079,.27),(.127,.18),(.191,.1)):
         k=int(SR*d);y[k:]+=x[:-k]*g
     return lp(y,3)
-def pa(x):  # voz do elevador: faixa estreita
+def pa(x):  # voz do locutor/app: faixa estreita
     return lp(x,2)-lp(x,14)
+def phone(x):  # mãe no celular (papel 'n'): banda de telefone (~300–3400 Hz) + leve saturação
+    y=lp(x,5)-lp(x,52);return np.tanh(y*3.2)/3.2
 sfxbuf=np.zeros(N);voice=np.zeros(N)
 for e in LOG:
     nm,t,v=e[0],e[1],e[2]
@@ -204,6 +213,8 @@ for e in LOG:
         if sp=='d':x=np.concatenate([reverb(np.concatenate([x,np.zeros(int(SR*.3))])),np.zeros(0)])*.95
         elif sp=='E':
             x=np.concatenate([x,np.zeros(int(SR*.25))]);y=pa(x);y=y/(np.sqrt(np.mean(y**2))+1e-6)*.11;x=(y*.85+.35*reverb(y))[:len(x)]
+        elif sp=='n':
+            x=np.concatenate([x,np.zeros(int(SR*.05))]);y=phone(x);y=y/(np.sqrt(np.mean(y**2))+1e-6)*.11;x=y*1.05
         elif sp=='R':x=x*1.12
         elif sp=='G':x=np.concatenate([x*.75+.55*reverb(np.concatenate([x,np.zeros(int(SR*.3))]))[:len(x)],np.zeros(0)])
         x=np.clip(x,-.95,.95);add(voice,t,x)
@@ -242,7 +253,7 @@ nb=int(TOTAL/beat)+2
 for b in range(nb):
     t=b*beat
     bar=(b//4)%4;root,tri=CH[bar]
-    bright=(t>=MK.get('sF',MK.get('sG',1e9)))
+    bright=(t>=MK.get('S8',1e9))
     vol=1.0 if bright else .8
     if t<1.0:vol*=.5+.5*t
     if t>TOTAL-4.0:vol*=max(.0,(TOTAL-t)/4.0)

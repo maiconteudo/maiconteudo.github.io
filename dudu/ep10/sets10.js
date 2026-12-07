@@ -8,7 +8,7 @@ const M10={doorK:0,music:false,notes:[],nt:0,pt:{}};window.M10=M10;
  const sgn=(txt,bg,fg,w,h,fs)=>new THREE.MeshBasicMaterial({map:signTex(txt,bg,fg,w,h,fs)});
  const plane=(w,h,mat,x,y,z,ry)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);m.position.set(x,y,z);if(ry)m.rotation.y=ry;G.add(m);return m;};
  /* placa com duas faces (texto certo dos dois lados) */
- const sign2=(txt,bg,fg,w,h,x,y,z,pw,ph,fs)=>{plane(pw,ph,sgn(txt,bg,fg,w,h,fs),x,y,z+.012,0);plane(pw,ph,sgn(txt,bg,fg,w,h,fs),x,y,z-.012,Math.PI);};
+ const sign2=(txt,bg,fg,w,h,x,y,z,pw,ph,fs)=>{const a=plane(pw,ph,sgn(txt,bg,fg,w,h,fs),x,y,z+.012,0),b=plane(pw,ph,sgn(txt,bg,fg,w,h,fs),x,y,z-.012,Math.PI);(M10.occ=M10.occ||[]).push(a,b);};   /* placas soltas somem quando a câmera passa colada nelas (M10.occ) */
  const floorTex=(a,b,w,d)=>{const t=tileTex(a,b);t.repeat.set(w/2,d/2);return t;};
  /* prateleira cheia de pães (fundo da padaria) */
  const breadShelfTex=()=>ctex(900,190,(c,W,H2)=>{c.fillStyle='#8a5a3a';c.fillRect(0,0,W,H2);c.fillStyle='#a8703f';for(let i=0;i<W;i+=60)c.fillRect(i,0,4,H2);
@@ -91,11 +91,11 @@ const M10={doorK:0,music:false,notes:[],nt:0,pt:{}};window.M10=M10;
   /* FRUTAS */
   {const fx=-1.7,fz=5.4;stand(fx,fz,2.2,1.0,0xe5533d);const r=rnd(5),fc=[0xe5533d,0xff9d2e,0xffd84a,0x7cc25a,0xd6402c];
    for(let i=0;i<30;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.085,10,8),toon(fc[i%5]));m.position.set(fx-.95+(i%10)*.21,.9+(Math.floor(i/10))*.11,fz-.3+Math.floor(i/10)*.3+r()*.1);G.add(m);}
-   cym(.025,.025,2.0,0x444444,fx-1.0,1.4,fz-.45,6);sign2('FRUTAS','#7cc25a','#fff',256,64,fx-1.0,2.35,fz-.45,1.3,.34,34);M10.pt.frutas=[fx,fz];}
+   cym(.025,.025,2.0,0x444444,fx-1.0,1.4,fz-.45,6);sign2('FRUTAS','#7cc25a','#fff',256,64,fx-.3,2.35,fz-.45,1.3,.34,34);M10.pt.frutas=[fx,fz];}
   /* CHOCOLATE: torre de caixas */
   {const cx=1.9,cz=1.4;bxm(1.7,.3,1.0,0x7a3b1e,cx,.15,cz);const r=rnd(8),cc=[0x7a3b1e,0xff6f91,0xffcf2e,0x9a5ad6,0x3d7fd6];
    for(let L=0;L<4;L++)for(let k=0;k<4-L;k++){const m=new THREE.Mesh(new THREE.BoxGeometry(.34,.2,.22),toon(cc[(k+L)%5]));m.position.set(cx-.5+L*.17+k*.34,.4+L*.2,cz);G.add(m);}
-   cym(.025,.025,2.0,0x444444,cx+.85,1.1,cz-.45,6);sign2('CHOCOLATE','#7a3b1e','#fff',300,64,cx+.85,2.05,cz-.45,1.5,.34,34);M10.pt.choco=[cx,cz];}
+   cym(.025,.025,2.0,0x444444,cx+.85,1.1,cz-.45,6);sign2('CHOCOLATE','#7a3b1e','#fff',300,64,cx+.1,2.05,cz-.45,1.5,.34,34);M10.pt.choco=[cx,cz];}
   /* ARROZ: sacos empilhados + placa */
   {const ax=-2.05,az=-1.2;const r=rnd(3);for(let i=0;i<10;i++){const m=new THREE.Mesh(new THREE.BoxGeometry(.5,.14,.32),toon(i%2?0xfff1c9:0xf6e3b0));m.position.set(ax+(i%2)*.04,.1+Math.floor(i/2)*.15,az+(r()-.5)*.1);m.rotation.y=(r()-.5)*.2;G.add(m);
     const lb=new THREE.Mesh(new THREE.PlaneGeometry(.3,.09),new THREE.MeshBasicMaterial({color:i%2?0xd6402c:0x2f8f5b}));lb.position.set(ax+.0,.1+Math.floor(i/2)*.15,az+.162);G.add(lb);}
@@ -108,7 +108,7 @@ const M10={doorK:0,music:false,notes:[],nt:0,pt:{}};window.M10=M10;
   {const ox=1.9,oz=-5.6;bxm(1.5,.12,1.1,0xb8864a,ox,.06,oz);const cn=toon(0x3ea85a),lb=toon(0xffffff);
    for(let L=0;L<4;L++)for(let k=0;k<4-L;k++)for(let d=0;d<3;d++){const m=new THREE.Mesh(new THREE.CylinderGeometry(.075,.075,.2,12),cn);m.position.set(ox-.5+L*.1+k*.2,.22+L*.2,oz-.3+d*.3);G.add(m);
     const b=new THREE.Mesh(new THREE.CylinderGeometry(.0765,.0765,.07,12),lb);b.position.copy(m.position);G.add(b);}
-   cym(.025,.025,2.0,0x444444,ox+.8,1.1,oz-.5,6);sign2('OFERTA!','#ffe14d','#d6402c',300,72,ox+.8,2.1,oz-.5,1.5,.38,44);M10.pt.oferta=[ox,oz];}
+   cym(.025,.025,2.0,0x444444,ox+.8,1.1,oz-.5,6);sign2('OFERTA!','#ffe14d','#d6402c',300,72,ox+.05,2.1,oz-.5,1.5,.38,44);M10.pt.oferta=[ox,oz];}
   /* ALTURA DOS OLHOS: estante com 4 níveis (caixas 3D de cereal + etiqueta de preço; o barato fica lá embaixo) */
   {const sx=-2.84,sz=-7.4,lv=[1.78,1.42,.82,.2],prices=['R$ 18,90','R$ 16,90','R$ 9,90','R$ 6,90'];
    bxm(.08,2.0,2.3,0xe8e4dc,sx-.12,1.0,sz);for(const y of lv)bxm(.5,.04,2.3,0xaeb4bf,sx+.13,y,sz);

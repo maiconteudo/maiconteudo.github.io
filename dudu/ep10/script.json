@@ -70,9 +70,24 @@
 "Spoiler: você cai em todos."
 ],
 [
+"R07s",
+"R",
+"O mercado tem *sete truques* para isso. Aqui vão os piores."
+],
+[
 "R09",
 "R",
 "Primeiro, você pega um carrinho. Para *um* pão."
+],
+[
+"R09b",
+"R",
+"O carrinho tem data de nascimento: *1937.* Um dono de mercado notou que, com a cesta pesada, o cliente parava de comprar."
+],
+[
+"R09c",
+"R",
+"Solução: rodinhas. Cesta cansa. Carrinho não."
 ],
 [
 "R10",
@@ -145,6 +160,16 @@
 "Ele estava no arroz. O pão estava a *vinte metros.*"
 ],
 [
+"R17b",
+"R",
+"Enquanto isso, em casa, o café esfria. *Setenta graus.* Ainda dá."
+],
+[
+"N08",
+"N",
+"Esse menino tá demorando…"
+],
+[
 "R18",
 "R",
 "Truque *três:* a provinha grátis."
@@ -190,9 +215,19 @@
 "A provinha era de graça. O pacote, não."
 ],
 [
+"R21b",
+"R",
+"Placar: mercado *três,* Dudu zero."
+],
+[
 "R22",
 "R",
 "Truque *quatro:* o preço que mente com educação."
+],
+[
+"R22s",
+"R",
+"Truque *quatro:* uma plaquinha amarela. *OFERTA.*"
 ],
 [
 "R23",
@@ -238,6 +273,16 @@
 "R27",
 "R",
 "Na mão dele: seis latas de ervilha."
+],
+[
+"R27b",
+"R",
+"Em casa: *sessenta e dois* graus. Ela já ensaiou o discurso."
+],
+[
+"N09",
+"N",
+"Quando ele chegar, ele vai ouvir. Ah, se vai."
 ],
 [
 "R28",
@@ -320,6 +365,11 @@
 "O café está a *quarenta graus.* A paciência dela, também."
 ],
 [
+"R37b",
+"R",
+"Placar: mercado *seis,* Dudu zero."
+],
+[
 "R38",
 "R",
 "Truque *sete:* o caixa."
@@ -353,6 +403,11 @@
 "R42",
 "R",
 "O cartão da sua mãe aprovou. Cartão de mãe sempre aprova."
+],
+[
+"R42b",
+"R",
+"E tem um detalhe: pagar no cartão dói menos do que pagar em dinheiro. Por isso, muita gente gasta mais."
 ],
 [
 "R43",
@@ -442,7 +497,7 @@
 [
 "R50",
 "R",
-"Tradutor de mercado."
+"Placar final: mercado *sete,* Dudu zero. Tradutor de mercado."
 ],
 [
 "R51",
@@ -473,5 +528,145 @@
 "R56",
 "R",
 "Qual foi a maior compra que você já fez só para pegar o pão? Comenta o valor!"
+],
+[
+"R57",
+"R",
+"Dudu aprendeu a lição. *Mais ou menos.* No dia seguinte, ele voltou ao mercado com um plano."
+],
+[
+"D19",
+"D",
+"Lista. Barriga cheia. Cesta. Hoje não tem erro."
+],
+[
+"R58",
+"R",
+"O mercado tenta de novo. Corredor comprido. Música lenta."
+],
+[
+"R59",
+"R",
+"Isso tem nome: *efeito Gruen.* Quando o lugar te confunde de leve, você esquece o que veio buscar."
+],
+[
+"R60",
+"R",
+"Dica *um:* vá de barriga cheia. Cheiro de pão quentinho dá fome. E quem compra com fome costuma levar mais."
+],
+[
+"R61",
+"R",
+"Dica *dois:* leve lista. O que não está na lista, não entra."
+],
+[
+"R62",
+"R",
+"Dica *três:* pegue cesta, não carrinho. Cesta cansa. Carrinho perdoa."
+],
+[
+"D20",
+"D",
+"Não, obrigado."
+],
+[
+"R63",
+"R",
+"Provinha grátis? Recusada. Reciprocidade: zero."
+],
+[
+"R64",
+"R",
+"Ponta de gôndola? Parece promoção. Nem sempre é."
+],
+[
+"R65",
+"R",
+"Plaquinha de oferta? Ele olhou. Respirou. Passou reto."
+],
+[
+"R66",
+"R",
+"Limite de três? Ele levou *um.* O pão."
+],
+[
+"R67",
+"R",
+"Dica *quatro:* olhe para baixo. O mais barato costuma morar lá."
+],
+[
+"R68",
+"R",
+"Dica *cinco:* na fila, olhe para o teto. Qualquer lugar, menos a bala."
+],
+[
+"R71",
+"R",
+"Dica *bônus:* o cartão da sua mãe tem limite. E ela sabe qual é."
+],
+[
+"M04",
+"M",
+"Cinco reais."
+],
+[
+"n10",
+"n",
+"Cinco reais?! Filho, você tá doente?"
+],
+[
+"D21",
+"D",
+"Só o pão, mãe!"
+],
+[
+"R69",
+"R",
+"Ele resistiu a tudo. Menos ao chaveiro de abacaxi."
+],
+[
+"D22",
+"D",
+"Ele me olhou, mãe."
+],
+[
+"R50L",
+"R",
+"Placar final: mercado *sete,* Dudu *um.* Tradutor de mercado."
+],
+[
+"N11",
+"N",
+"Filho… vai no mercado. *Só o pão.* De novo."
+],
+[
+"Z03",
+"Z",
+"Tá quentinho! Leva mais um?"
+],
+[
+"D23",
+"D",
+"Só o pão."
+],
+[
+"R72",
+"R",
+"Pela primeira vez, o mercado perdeu uma venda."
+],
+[
+"D24",
+"D",
+"Peguei! Em dois minutos!"
+],
+[
+"E02",
+"E",
+"Compra aprovada: quarenta e nove reais e noventa centavos."
+],
+[
+"n12",
+"n",
+"Quarenta e nove reais?! Num chaveiro?!"
 ]
 ]

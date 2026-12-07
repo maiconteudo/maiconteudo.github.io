@@ -10,6 +10,9 @@ const cut=o=>shot(Object.assign({},DM(o),{cut:true}));
 const go=o=>shot(Object.assign({},DM(o),{cut:false}));
 const EZ=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
 function on(f){everyFrame.push(f);return f;}
+/* placas soltas do mercado10 (FRUTAS/CHOCOLATE/OFERTA…) viram "fantasma" se a câmera passa a menos de ~2,2 m: nunca tapam o quadro (vertical anda mais para trás) */
+on(()=>{const O=window.M10&&M10.occ;if(!O||!window.CURSET||CURSET.name!=='mercado10')return;const c=camera.position;
+  for(const m of O){const p=m.position,dx=p.x-c.x,dy=(p.y-c.y)*.5,dz=p.z-c.z;m.visible=dx*dx+dy*dy+dz*dz>5;}});
 function off(f){const i=everyFrame.indexOf(f);if(i>=0)everyFrame.splice(i,1);}
 /* ===== ELENCO ===== */
 const SK=[0xf0c49c,0xe3a67a,0xc88a64,0xa56d48,0x8a5a3a,0xeab48a,0xd9a07a,0xd29a72];
@@ -38,11 +41,13 @@ const HUD={v:0,c:80,
   cafe(t,bump){HUD.c=t;$('cafeT').innerHTML=Math.round(t)+'<small>°C</small>';$('cafeB').style.width=(clamp((t-20)/70,0,1)*100).toFixed(1)+'%';$('cafe').classList.toggle('cold',t<30);if(bump)bumpEl($('cafe'));},
   cafeTo(t,dur){const a=HUD.c;return anim(dur||.8,u=>HUD.cafe(a+(t-a)*u),EZ);},
   pao(st){const e=$('pao');e.classList.toggle('ok',st==='ok');$('paoS').textContent=st==='ok'?'PEGOU':'NÃO PEGOU';e.classList.add('on');bumpEl(e);},
-  truque(n,txt){$('trN').textContent=n+'/7';$('trT').textContent=txt||'';const e=$('truque');e.classList.add('on');bumpEl(e);},
+  truque(n,txt){$('truque').firstElementChild.textContent='TRUQUE';$('trN').textContent=n+'/7';$('trT').textContent=txt||'';const e=$('truque');e.classList.add('on');bumpEl(e);},
+  /* dica do vídeo longo (2ª tentativa): mesmo selo amarelo, rótulo "DICA n/5" */
+  dica(n,txt,tot){$('truque').firstElementChild.textContent='DICA';$('trN').textContent=n+(tot===undefined?'/5':tot);$('trT').textContent=txt||'';const e=$('truque');e.classList.add('on');bumpEl(e);},
   fato(t,x){$('fatoT').textContent=t;$('fatoX').textContent=x||'';$('fato').classList.add('on');},
   fatoOff(){$('fato').classList.remove('on');},
   set(o){HUD.conta(o.conta||0);HUD.cafe(o.cafe===undefined?80:o.cafe);['conta','cafe','pao'].forEach(i=>$(i).classList.add('on'));$('pao').classList.remove('ok');$('paoS').textContent='NÃO PEGOU';
-    if(o.truque){$('trN').textContent=o.truque[0]+'/7';$('trT').textContent=o.truque[1];$('truque').classList.add('on');}else $('truque').classList.remove('on');$('fato').classList.remove('on');},
+    if(o.truque){$('truque').firstElementChild.textContent='TRUQUE';$('trN').textContent=o.truque[0]+'/7';$('trT').textContent=o.truque[1];$('truque').classList.add('on');}else $('truque').classList.remove('on');$('fato').classList.remove('on');},
   off(){['conta','pao','cafe','truque'].forEach(i=>$(i).classList.remove('on'));$('fato').classList.remove('on');}};
 /* ===== carrinhos ===== */
 const CARTS=[];

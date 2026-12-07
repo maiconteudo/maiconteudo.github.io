@@ -1,5 +1,6 @@
 /* ===== CENAS DO EP.10 — "Só o pão" (a mãe manda comprar SÓ o pão; o mercado faz o resto) ===== */
-const VV=!!window.VERT;
+const VV=!!window.VERT,SH=SHORT;
+const HDP=VV?{x:'5%',y:'21%'}:{x:'27%',y:'5%'},PRX=VV?58:76,PRY=VV?21:26;   /* posição das manchetes e do preço, horizontal x vertical */   /* SH: corte Short (condensado, ≤2:58) */
 const PROPS=[];   /* props soltos (não ligados a personagem): ST() esconde todos ao trocar de cena */
 /* palco: limpa tudo e troca de cenário */
 function ST(set){hideAll();useSet(set);CARTS.forEach(c=>{cartFree(c);c.visible=false;});HP.length=0;FOL.length=0;MUG.visible=false;M10.music=false;M10.doorK=0;PROPS.forEach(p=>{p.visible=false;});
@@ -50,27 +51,29 @@ async function S1(){
   holdIn(MUG,NE,0,{oy:.03,ox:.02});MUG.visible=true;HUD.cafe(80);
   cut({at:[0,1.0,0],d:3.9,az:0,el:5,fov:38,push:.02,dv:5.2});
   NARR.head('O PEDIDO.',{sub:'SÓ UMA COISA',dur:2.6});
-  const r4=nar('R04');await W(2.15);LIFE.gesture(NE,'point',.9);LIFE.punch(.07);await r4;
+  if(SH)await W(.9);else{const r4=nar('R04');await W(2.15);LIFE.gesture(NE,'point',.9);LIFE.punch(.07);await r4;}
   go({at:NE,h:1.3,d:2.7,az:16,el:4,fov:34,k:[12,7.5],dv:3.2});
   const n1=say(NE,'N01');await W(1.5);LIFE.gesture(NE,'explain',.8);await n1;
   cut({at:DU,h:1.35,d:2.2,az:-12,el:3,fov:32,push:.03,dv:2.8});DU.S.look='cam';
   LIFE.punch(.1);const d2=say(DU,'D02');await W(.2);LIFE.gesture(DU,'chest',.8);await d2;
   go({at:NE,h:1.3,d:2.7,az:14,el:4,fov:34,k:[12,7.5],dv:3.2});
   const n2=say(NE,'N02');await W(1.7);NARR.tag('R$ 5,00',{C:DU,head:true,dur:2.2});sfx('ding',.6);LIFE.gesture(NE,'explain',.8);await n2;
-  go({at:[0,1.0,0],d:3.9,az:0,el:5,fov:38,k:[12,7.5],dv:5.2});
-  await nar('R05');
+  if(!SH){go({at:[0,1.0,0],d:3.9,az:0,el:5,fov:38,k:[12,7.5],dv:5.2});
+  await nar('R05');}
   go({at:NE,h:1.3,d:2.6,az:16,el:4,fov:34,k:[12,7.5],dv:3.2});
   await say(NE,'N03');
   /* café quente: o relógio da mãe começa a andar */
   cut({at:NE,h:1.0,d:2.4,az:-10,el:6,fov:34,push:.02,dv:3});HUD.show('cafe');bumpEl($('cafe'));
   const r6=nar('R06');await W(.5);NARR.tag('80°C',{C:NE,head:true,dur:2.2});await r6;
-  cut({at:DU,h:1.4,d:2.0,az:10,el:3,fov:31,push:.03,dv:2.6});
-  await think('d01');
+  if(!SH){cut({at:DU,h:1.4,d:2.0,az:10,el:3,fov:31,push:.03,dv:2.6});
+  await think('d01');}
   go({at:[0,1.0,0],d:4.2,az:0,el:5,fov:40,k:[10,7],dv:5.6});
-  const r7=nar('R07');await W(1.7);NARR.head('7 TRUQUES',{sub:'PARA 1 PÃO',col:'red',dur:2.4});await r7;
+  if(SH){const r7=nar('R07s');await W(.9);NARR.head('7 TRUQUES',{sub:'OS PIORES',col:'red',dur:2.4});await W(.8);
+    setAct(DU,'walk',{to:[7,-4],speed:1.5});faceTo(DU,7,-4);setAct(NE,'wave');NE.S.look='cam';await r7;}
+  else{const r7=nar('R07');await W(1.7);NARR.head('7 TRUQUES',{sub:'PARA 1 PÃO',col:'red',dur:2.4});await r7;
   const r8=nar('R08');
   setAct(DU,'walk',{to:[7,-4],speed:1.5});faceTo(DU,7,-4);setAct(NE,'wave');NE.S.look='cam';
-  await r8;
+  await r8;}
   holdOut(MUG);
 }
 
@@ -88,6 +91,9 @@ function mkMesa(){const g=new THREE.Group();
 const MESA=mkMesa();
 /* balinhas/etc: caixa pequena colorida para as mãos */
 const pegar=(C,i,kind,k)=>{const it=grocery(kind||'box',i||3);it.scale.setScalar(k||1.3);scene.add(it);holdIn(it,C,0,{oy:.02});return it;};
+/* lata de ervilha (a mesma da pirâmide da OFERTA: verde com rótulo branco) na mão: braço 0 = direito, 1 = esquerdo */
+const lata=(C,arm)=>{const g=new THREE.Group(),b=new THREE.Mesh(new THREE.CylinderGeometry(.034,.034,.09,14),toon(0x3ea85a));ink(b,.004);b.position.y=.045;g.add(b);
+  const l=new THREE.Mesh(new THREE.CylinderGeometry(.0347,.0347,.034,14),toon(0xffffff));l.position.y=.045;g.add(l);g.scale.setScalar(2.2);scene.add(g);holdIn(g,C,arm,{oy:.02});return g;};
 
 /* ============ S2 — TRUQUE 1: o pão fica no fundo ============ */
 async function S2(){
@@ -100,17 +106,27 @@ async function S2(){
   await route(DU,[[-.9,9.4]],1.25);faceTo(DU,-.9,0);setAct(DU,'idle');await W(.1);cartWith(DU,CTD,.78,0);
   NARR.tag('PARA UM PÃO',{P:()=>[CTD.position.x,1.35,CTD.position.z],dur:2.2});
   await r9;
+  /* o carrinho tem data de nascimento */
+  if(!SH){HUD.fato('1937 · O CARRINHO','Um dono de mercado notou: cesta pesada, cliente parava de comprar.');
+  const r9b=nar('R09b');
+  closeOn(DU,{h:1.1,d:2.9,az:166,el:6,fov:34,dv:3.6,free:true});setAct(DU,'idle');
+  await r9b;HUD.fatoOff();
+  const r9c=nar('R09c');
+  go({at:[CTD.position.x,.55,CTD.position.z],d:2.4,az:158,el:12,fov:34,k:[6,5],dv:3.2});
+  await W(.6);NARR.tag('RODINHAS',{P:()=>[CTD.position.x,.2,CTD.position.z],dur:1.6});
+  await r9c;}
   /* o fundo da loja: a padaria brilha lá longe */
   HUD.truque(1,'O PÃO FICA NO FUNDO');
   cut({at:[0,1.5,3],d:11,az:0,el:5,fov:42,dv:13});
   const r10=nar('R10');await W(.5);NARR.spot({P:[M10.BK.x,2.3,-12.6],r:15,dur:2.6});await r10;
-  setAct(DU,'walk',{to:[0,5.6],speed:1.5});
+  if(SH){place(DU,0,3.6,Math.PI);setAct(DU,'idle');faceTo(DU,0,-5);DU.S.look=null;}
+  else{setAct(DU,'walk',{to:[0,5.6],speed:1.5});
   HUD.fato('PÃO · LEITE · OVO','O básico costuma ficar no fundo da loja, longe da porta.');
   go({at:DU,h:1.3,d:3.6,az:-28,el:6,fov:38,k:[5,5],dv:4.4});
   await nar('R11');HUD.fatoOff();
   const r12=nar('R12');setAct(DU,'walk',{to:[0,3.6],speed:1.5});go({at:DU,h:1.3,d:6,az:12,el:8,fov:40,k:[5,5],dv:7.5});await r12;
   closeOn(DU,{h:1.35,d:2.4,az:166,el:3,fov:32,dv:3.2});setAct(DU,'idle');faceTo(DU,0,-5);DU.S.look=null;
-  await think('d02');
+  await think('d02');}
   /* passou reto pela fruta, pelo chocolate, pelo chocolate de novo */
   const r13=nar('R13');
   route(DU,[[-.3,6.0],[.4,1.8],[0,-.2],[.5,2.9],[0,.9]],1.7);
@@ -165,6 +181,19 @@ async function S3(){
   HUD.contaTo(55.4,.5);cartTo(CTD,5,5);
 }
 
+/* ============ S3b — EM CASA: o café esfria (retrato da mãe esperando) ============ */
+async function S3b(){
+  NARR.clear();NARR.ghost(.5);ST('rua');
+  HUD.set({conta:55.4,cafe:76});
+  show(NE);place(NE,0,0,.15);setAct(NE,'sip');NE.S.look=null;holdIn(MUG,NE,0,{oy:.03,ox:.02});MUG.visible=true;
+  cut({at:[0,1.0,0],d:4.4,az:0,el:5,fov:38,dv:5.6});
+  NARR.head('EM CASA',{sub:'O CAFÉ ESFRIA',col:'cream',dur:2.4,x:'27%',y:'5%'});
+  const r=nar('R17b');await W(1.2);HUD.cafeTo(70,1.8);bumpEl($('cafe'));
+  go({at:NE,h:1.3,d:2.6,az:10,el:3,fov:32,k:[8,6],dv:3.2});await r;
+  setAct(NE,'mad');closeOn(NE,{h:1.35,d:2.3,az:12,el:3,fov:32,dv:2.8});NE.S.look='cam';
+  await say(NE,'N08');
+}
+
 /* ============ S4 — TRUQUE 3: a provinha grátis ============ */
 async function S4(){
   NARR.clear();NARR.ghost(.5);ST('mercado10');
@@ -178,7 +207,7 @@ async function S4(){
   await r18;
   closeOn(VE,{h:1.3,d:2.3,az:30,el:3,fov:32,dv:2.8});
   const v1=say(VE,'V01');await W(.4);LIFE.gesture(VE,'explain',.9);await v1;
-  HUD.fato('RECIPROCIDADE','Ganhou algo? Dá vontade de retribuir.');
+  if(!SH){HUD.fato('RECIPROCIDADE','Ganhou algo? Dá vontade de retribuir.');
   const r19=nar('R19');
   go({at:[T[0],1.15,T[1]+.4],d:4.0,az:14,el:6,fov:38,k:[6,5],dv:5});
   await r19;HUD.fatoOff();
@@ -187,7 +216,7 @@ async function S4(){
   closeOn(VE,{h:1.3,d:2.3,az:30,el:3,fov:32,dv:2.8});
   await say(VE,'V02');
   closeOn(DU,{h:1.35,d:2.2,az:-18,el:3,fov:32,dv:2.8});
-  await say(DU,'D07');
+  await say(DU,'D07');}
   cartTo(CTD,7,5);HUD.contaTo(66,.4);
   /* sete provinhas = sete pacotes */
   const r20=nar('R20');
@@ -199,17 +228,21 @@ async function S4(){
   closeOn(VE,{h:1.3,d:2.3,az:30,el:3,fov:32,dv:2.8});
   await say(VE,'V03');
   const r21=nar('R21');closeOn(DU,{h:1.35,d:2.4,az:-16,el:3,fov:32,dv:3});await W(.3);NARR.tag('R$ 73,50',{C:DU,head:true,dur:2});await r21;
+  if(!SH){const r21b=nar('R21b');NARR.head('MERCADO 3 × 0 DUDU',{sub:'PLACAR',col:'cream',dur:2.6,x:'27%',y:'25%'});await r21b;}
 }
 
 /* ============ S5 — TRUQUE 4: o preço que mente com educação + OFERTA ============ */
 async function S5(){
   NARR.clear();NARR.ghost(.5);ST('mercado10');
-  HUD.set({conta:128.9,cafe:66,truque:[4,'PREÇO ,99']});
+  HUD.set({conta:128.9,cafe:66,truque:[4,SH?'OFERTA!':'PREÇO ,99']});
   const O=M10.pt.oferta;
   show(DU);place(DU,-.6,-2.6,Math.PI);cartWith(DU,CTD,.78,0);cartTo(CTD,12,5);setAct(DU,'idle');
   cut({at:[.8,1.2,-4.7],d:4.2,az:14,el:7,fov:38,dv:5.2});
-  const r22=nar('R22');route(DU,[[.3,-4.0],[.5,-4.9]],1.2);await r22;
+  const r22=nar(SH?'R22s':'R22');route(DU,[[.3,-4.0],[.5,-4.9]],1.2);
+  if(SH){await W(1.7);cut(VV?{at:[O[0]+.05,1.9,O[1]-.4],d:2.8,az:-8,el:4,fov:40,dv:3.9}:{at:[O[0]+.3,1.55,O[1]-.1],d:2.8,az:-22,el:4,fov:40,dv:3.6});NARR.tag('SÓ UMA PLAQUINHA',{P:[O[0]+.05,2.5,O[1]-.5],dur:2.2});}
+  await r22;
   cartFree(CTD);cartAt(CTD,-.95,-5.3,.4);faceTo(DU,O[0],O[1]);setAct(DU,'idle');
+  if(!SH){
   const r23=nar('R23');await W(.3);NARR.price({int:9,cents:',99',x:78,y:26,dur:7});
   HUD.fato('O CÉREBRO LÊ O 1º NÚMERO','9,99 parece mais perto de 9 do que de 10.');
   closeOn(DU,{h:1.35,d:2.3,az:14,el:3,fov:32,dv:2.8});
@@ -219,10 +252,11 @@ async function S5(){
   const r24=nar('R24');NARR.priceEm(true);await W(1.2);NARR.priceOff();await r24;
   HUD.contaTo(138.9,.3);
   const r25=nar('R25');
-  cut({at:[O[0]+.5,1.5,O[1]],d:2.8,az:-22,el:4,fov:40,dv:3.6});
-  await W(.6);NARR.tag('SÓ UMA PLAQUINHA',{P:[O[0]+.8,2.5,O[1]-.5],dur:2.6});
+  cut({at:[O[0]+.3,1.55,O[1]-.1],d:2.8,az:-22,el:4,fov:40,dv:3.6});
+  await W(.6);NARR.tag('SÓ UMA PLAQUINHA',{P:[O[0]+.05,2.5,O[1]-.5],dur:2.6});
   await r25;
   holdOut(can);can.visible=false;
+  }else HUD.contaTo(138.9,.4);
   closeOn(DU,{h:1.35,d:2.3,az:14,el:3,fov:32,dv:2.8});DU.S.look='cam';
   await say(DU,'D09');
   const r26=nar('R26');
@@ -231,11 +265,25 @@ async function S5(){
   cartTo(CTD,18,5);HUD.contaTo(188.84,.5);
   await r26;
   NARR.bub=false;const n2=nar('n02');NARR.notif({app:'MÃE · MENSAGEM',body:'E aí, o pão?',dur:2,y:'13%'});await n2;NARR.bub=true;
-  const c1=pegar(DU,6,'can',2.2),c2=grocery('can',7);c2.scale.setScalar(2.2);scene.add(c2);holdIn(c2,DU,1,{oy:.02});
+  const c1=lata(DU,0),c2=lata(DU,1);
   closeOn(DU,{h:1.2,d:2.2,az:14,el:4,fov:34,dv:2.8});
   await say(DU,'D10');
   const r27=nar('R27');LIFE.gesture(DU,'chest',.8);await r27;
   holdOut(c1);holdOut(c2);c1.visible=c2.visible=false;
+}
+
+/* ============ S5b — EM CASA: ela ensaia o discurso ============ */
+async function S5b(){
+  NARR.clear();NARR.ghost(.5);ST('rua');
+  HUD.set({conta:188.84,cafe:66});
+  show(NE);place(NE,0,0,-.15);setAct(NE,'sip');NE.S.look=null;holdIn(MUG,NE,0,{oy:.03,ox:.02});MUG.visible=true;
+  cut({at:[0,1.0,0],d:4.4,az:0,el:5,fov:38,dv:5.6});
+  NARR.head('EM CASA',{sub:'DE NOVO',col:'cream',dur:2.4,x:'27%',y:'5%'});
+  const r=nar('R27b');await W(1.0);HUD.cafeTo(62,1.6);bumpEl($('cafe'));
+  go({at:NE,h:1.3,d:2.6,az:-10,el:3,fov:32,k:[8,6],dv:3.2});
+  await W(1.4);setAct(NE,'point');await r;
+  setAct(NE,'point');closeOn(NE,{h:1.35,d:2.3,az:-12,el:3,fov:32,dv:2.8});NE.S.look='cam';
+  await say(NE,'N09');
 }
 
 /* ============ S6 — TRUQUE 5: a altura dos olhos ============ */
@@ -303,6 +351,7 @@ async function S7(){
   closeOn(DU,{h:1.45,d:2.2,az:24,el:3,fov:32,dv:2.8});
   await say(DU,'D14');
   const r37=nar('R37');HUD.cafeTo(40,1.2);bumpEl($('cafe'));await r37;
+  const r37b=nar('R37b');NARR.head('MERCADO 6 × 0 DUDU',{sub:'PLACAR',col:'cream',dur:2.6,x:'27%',y:'25%'});await r37b;
 }
 
 /* ===== adereços do final: balcão de ofertinhas do caixa, cartão, maquininha, celular, sacolas, bagunça de compras ===== */
@@ -354,7 +403,7 @@ async function S8(){
   show(MA);place(MA,-4.35,-.5,Math.PI/2);setAct(MA,'idle');MA.setLook({apron:0xd6402c});
   [[EX[2],CX1,10,0],[EX[6],CX2,8,1],[EX[3],CX3,9,2]].forEach(([C,k,n,i])=>{show(C);place(C,QX[i],QZ3,QF);cartWith(C,k);cartAdd(k,n,{seed:i+3});setAct(C,'idle');});
   show(DU);place(DU,QX[3],QZ3,QF);cartWith(DU,CTD);cartTo(CTD,26,5);setAct(DU,'idle');DU.S.look=null;
-  cut({at:[.4,1.2,-.4],d:7.4,az:6,el:7,fov:44,dv:10});
+  cut({at:[VV?-.3:.4,1.2,-.4],d:7.4,az:6,el:7,fov:44,dv:VV?7.4:10});
   MK.beltRun[3]=true;MK.items[3].visible=true;setAct(MA,'press');
   const r38=nar('R38');for(let i=0;i<4;i++){await W(.38);sfx('bip',.8);}MK.beltRun[3]=false;MK.items[3].visible=false;setAct(MA,'idle');await r38;
   /* "…olhando para… bala." */
@@ -366,14 +415,14 @@ async function S8(){
   await W(.3);NARR.tag('BALAS, PILHAS, CHAVEIROS',{P:[1.0,1.95,-1.0],dur:1.8});
   await r39;
   /* "Ninguém veio para mais de uma coisa." */
-  qvis(true);
+  if(!SH){qvis(true);
   const r40=nar('R40');
   cut({at:[.2,1.1,.05],d:6.2,az:10,el:8,fov:44,dv:8.5});
   await W(.55);NARR.tag('SÓ PRA LEITE',{C:EX[2],head:true,dur:1.3});
   await W(.8);NARR.tag('SÓ PRA ALHO',{C:EX[6],head:true,dur:1.3});
   await W(.8);NARR.tag('SÓ PRA PILHA',{C:EX[3],head:true,dur:1.3});
   await W(.8);NARR.tag('SÓ O PÃO',{C:DU,head:true,dur:1.4});
-  await r40;
+  await r40;}
   /* "Chiclete. Pilha. Um chaveiro de abacaxi." */
   qvis(false);CTD.visible=false;cartFree(CTD);place(DU,-.45,-.5,0);faceTo(DU,IMP.position.x,IMP.position.z);DU.S.look=[IMP.position.x,IMP.position.z];
   const r41=nar('R41');
@@ -387,8 +436,8 @@ async function S8(){
   NARR.ghost(.3);
   show(DU);place(DU,-2.95,.05,-1.15);cartFree(CTD);cartAt(CTD,-2.2,1.05,-.5);setAct(DU,'idle');DU.S.look=MA;
   place(MA,-3.75,-.45,Math.PI/2);faceTo(MA,DU.S.x,DU.S.z);
-  closeOn(MA,{h:1.5,d:2.7,az:-26,el:3,fov:34,dv:3.4,free:true});
-  const m3=say(MA,'M03');await W(.8);NARR.price({int:412,cents:',90',x:76,y:26,dur:3.6});HUD.contaTo(412.9,.8);sfx('cash',.8);await m3;
+  closeOn(MA,{at:VV?[-3.4,1.45,-.2]:MA,h:1.5,d:2.7,az:-26,el:3,fov:34,dv:3.6,free:true});
+  const m3=say(MA,'M03');await W(.8);NARR.price({int:412,cents:',90',x:PRX,y:PRY,dur:3.6});HUD.contaTo(412.9,.8);sfx('cash',.8);await m3;
   closeOn(DU,{h:1.2,d:2.3,az:14,el:3,fov:32,dv:2.8,free:true});DU.S.look='cam';setAct(DU,'shrug');
   const d15=say(DU,'D15');HUD.pao('no');await d15;
   /* "…o cartão da sua mãe aprovou." */
@@ -398,7 +447,12 @@ async function S8(){
   await W(.9);NARR.tag('CARTÃO DA MÃE',{P:[-3.3,1.45,-.1],dur:1.6});
   await W(.9);sfx('bip',1);NARR.stamp('APROVADO',{col:'#1f9d4d',rot:-9,y:40});sfx('cash',.9);
   await r42;
-  holdOut(CARD);holdOut(MAQ);CARD.visible=MAQ.visible=false;
+  holdOut(MAQ);MAQ.visible=false;setAct(MA,'idle');setAct(DU,'idle');
+  if(!SH){HUD.fato('CARTÃO DÓI MENOS','Pagar no cartão costuma doer menos que dinheiro, e a gente tende a gastar mais.');
+  const r42b=nar('R42b');
+  closeOn(DU,{h:1.2,d:2.3,az:14,el:3,fov:32,dv:2.8,free:true});DU.S.look='cam';
+  await r42b;HUD.fatoOff();}
+  holdOut(CARD);CARD.visible=false;
 }
 
 /* ============ S9 — O CELULAR DA MÃE (rua) ============ */
@@ -408,10 +462,11 @@ async function S9(){
   show(NE);place(NE,0,0,.2);setAct(NE,'phone');NE.S.look=null;
   holdIn(MUG,NE,0,{oy:.03,ox:.02});MUG.visible=true;holdIn(PHONE,NE,1,{oy:.02});
   cut({at:[0,1.0,0],d:4.4,az:0,el:5,fov:38,dv:5.6});
-  NARR.head('EM CASA',{sub:'ENQUANTO ISSO',col:'cream',dur:2.4,x:'27%',y:'5%'});
-  const r43=nar('R43');await W(1.7);sfx('buzz',.8);LIFE.punch(.08);
+  NARR.head('EM CASA',Object.assign({sub:'ENQUANTO ISSO',col:'cream',dur:2.4},HDP));
+  if(SH){await W(1.7);sfx('buzz',.8);LIFE.punch(.08);go({at:NE,h:1.3,d:2.4,az:10,el:3,fov:32,k:[8,6],dv:3});await W(.6);}
+  else{const r43=nar('R43');await W(1.7);sfx('buzz',.8);LIFE.punch(.08);
   go({at:NE,h:1.3,d:2.4,az:10,el:3,fov:32,k:[8,6],dv:3});
-  await r43;
+  await r43;}
   NARR.bub=false;const e1=nar('E01');NARR.notif({app:'BANCO · COMPRA APROVADA',body:'R$ 412,90 · HIPER ECONOMIZA',dur:4.8,y:'13%'});await e1;NARR.bub=true;
   closeOn(NE,{h:1.4,d:2.0,az:8,el:3,fov:30,dv:2.6});setAct(NE,'scare');
   const n4=say(NE,'N04');await W(.3);spit(NE,26,1);window.shake=Math.max(window.shake||0,3);LIFE.punch(.2);await n4;
@@ -428,10 +483,10 @@ async function S10(){
   NARR.clear();NARR.ghost(.6);ST('rua');
   HUD.set({conta:412.9,cafe:23});
   show(NE);place(NE,-.9,0,.95);setAct(NE,'mad');NE.S.look='cam';
-  show(DU);place(DU,8.5,-2.4,-1.0);setAct(DU,'bags');DU.S.look=null;
+  show(DU);place(DU,SH?5.3:8.5,SH?-1.4:-2.4,-1.0);setAct(DU,'bags');DU.S.look=null;
   BAGS.forEach((b,i)=>holdIn(b,DU,i%2,{ox:[-.12,.12,-.05,.05,.0,.0][i],oy:-.18-.05*(i>>1),oz:[-.02,.02,.04,-.04,.0,.07][i]}));
   cut({at:[2.4,1.0,-.8],d:6.4,az:-4,el:5,fov:40,dv:8});
-  const w=route(DU,[[1.05,.15]],1.1);
+  const w=route(DU,[[1.05,.15]],SH?1.25:1.1);
   await w;faceTo(DU,NE.S.x,NE.S.z);faceTo(NE,DU.S.x,DU.S.z);NE.S.look=DU;
   closeOn(DU,{h:1.2,d:2.6,az:-14,el:3,fov:34,dv:3.2});DU.S.look='cam';
   await say(DU,'D16');
@@ -444,7 +499,7 @@ async function S10(){
   anim(.45,u=>PILE.scale.setScalar(.01+1.24*Math.min(1,EZ(u)*1.08)));
   HUD.pao('no');
   const r45=nar('R45');
-  cut({at:[.2,.6,.8],d:3.8,az:8,el:12,fov:40,dv:5});
+  cut({at:[.2,.7,.9],d:3.8,az:8,el:12,fov:40,dv:4.3});
   await W(.9);NARR.sign({title:'LISTA DA MÃE',label:'SÓ O PÃO',ok:false,note:'FALTOU 1 ITEM',y:'13%',dur:3});
   await r45;
 }
@@ -475,7 +530,7 @@ async function S10c(){
   await W(.7);NARR.stamp('DE NOVO?',{col:'#d6342c',rot:-7,y:34,size:.8});
   await r47;
   /* depois: a mãe volta empurrando o CARRINHO do mercado */
-  NARR.ghost(.7);NARR.head('1 HORA DEPOIS',{col:'cream',dur:2.2,x:'27%',y:'5%'});
+  NARR.ghost(.7);NARR.head('1 HORA DEPOIS',Object.assign({col:'cream',dur:2.2},HDP));
   PILE.visible=false;
   place(NE,8.8,-3.0,-1.0);setAct(NE,'walk');cartWith(NE,CTN,.78,0);cartTo(CTN,30,9);
   place(DU,.2,.4,-1.0);setAct(DU,'idle');DU.S.look=NE;
@@ -501,7 +556,7 @@ async function S10d(){
   const z2=say(ZE,'Z02');await W(.3);setAct(ZE,'wave');await z2;setAct(ZE,'idle');
   const r49=nar('R49');
   go({at:[bl[0],1.2,bl[2]],d:2.4,az:10,el:8,fov:32,k:[5,5],dv:3.4});
-  await W(.5);NARR.price({int:5,cents:',00',x:76,y:26,dur:3.4});
+  await W(.5);NARR.price({int:5,cents:',00',x:PRX,y:PRY,dur:3.4});
   await r49;
 }
 
@@ -511,11 +566,246 @@ async function S11(){
   const B=M10.BK,bl=M10.pt.balanca;
   cut({at:[bl[0]-.1,1.25,B.z-.4],d:3.2,az:6,el:5,fov:38,dv:4.6});
   $('end').classList.remove('cta');
-  const r50=nar('R50');await W(.35);endCard(true);
+  const r50=nar(SH?'R50':'R50L');await W(.35);endCard(true);
   const li=[...document.querySelectorAll('#end .tr li')];li.forEach(l=>l.classList.remove('show'));
   await r50;
-  for(let i=0;i<li.length;i++){const r=nar('R'+(51+i));await W(.45);li[i].classList.add('show');sfx('ding',.7);await r;}
+  if(SH){for(let i=0;i<li.length;i++){li[i].classList.add('show');sfx('ding',.7);await W(.52);}await W(.4);}
+  else for(let i=0;i<li.length;i++){const r=nar('R'+(51+i));await W(.45);li[i].classList.add('show');sfx('ding',.7);await r;}
   $('end').classList.add('cta');
   await nar('R56',{nocap:true});
-  await W(1.4);
+  await W(SH?1:1.4);
+}
+
+/* =====================================================================================================
+   EXTENSÃO DO VÍDEO LONGO (S10e–S10i) — só entra no longo (o Short não usa): a "2ª tentativa" do Dudu,
+   com o efeito Gruen e 5 dicas (barriga cheia · lista · cesta · olhar para baixo · teto na fila) + bônus do cartão
+   ===================================================================================================== */
+ACTS.baixo={dur:Infinity,talkOK:1,f:(t,C)=>Object.assign({},idleF(t,C),{side:0,lean:4,htilt:3,lookY:-.9,lookX:0,mouth:'smile',eo:1.0})};
+ACTS.ceu={dur:Infinity,talkOK:1,f:(t,C)=>Object.assign({},idleF(t,C),{side:0,lean:-3,htilt:-4,lookY:.85,lookX:0,mouth:'smile',eo:1.08})};
+/* cesta de mão vermelha: a origem é o topo da alça (fica na mão; o corpo da cesta pende para baixo) */
+const CESTA=(()=>{const g=new THREE.Group(),mt=toon(0xe5533d);
+  const bx=(w,h,d,x,y,z)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mt);ink(m,.005);m.position.set(x,y,z);g.add(m);};
+  bx(.34,.018,.22,0,-.33,0);bx(.34,.2,.016,0,-.22,.11);bx(.34,.2,.016,0,-.22,-.11);bx(.016,.2,.22,.17,-.22,0);bx(.016,.2,.22,-.17,-.22,0);
+  const h=new THREE.Mesh(new THREE.TorusGeometry(.12,.011,6,18,Math.PI),toon(0x2a2f3a));h.position.y=-.12;g.add(h);
+  g.visible=false;scene.add(g);PROPS.push(g);return g;})();
+/* ponta de gôndola com "PROMOÇÃO!" (nem sempre é promoção) */
+const PONTA=(()=>{const g=new THREE.Group();
+  const base=new THREE.Mesh(new THREE.BoxGeometry(1.5,.5,.9),toon(0x3d7fd6));ink(base,.01);base.position.y=.25;g.add(base);
+  const cc=[0xffcf2e,0xe5533d,0x2fa86a,0xff6f91];
+  for(let L=0;L<3;L++)for(let k=0;k<4-L;k++){const m=new THREE.Mesh(new THREE.BoxGeometry(.3,.22,.5),toon(cc[(k+L)%4]));ink(m,.006);m.position.set(-.45+L*.15+k*.3,.61+L*.22,0);g.add(m);}
+  const pole=new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,1.4,6),toon(0x444444));pole.position.set(.72,1.2,-.3);g.add(pole);
+  const sg=new THREE.Mesh(new THREE.PlaneGeometry(1.5,.54),new THREE.MeshBasicMaterial({map:signTex('PROMOÇÃO!','#ffe14d','#d6402c',600,216,84),side:THREE.DoubleSide}));sg.position.set(.2,1.95,-.3);g.add(sg);
+  g.visible=false;scene.add(g);PROPS.push(g);return g;})();
+/* chaveiro de abacaxi (o mesmo da prateleira do caixa) */
+const ABX=(()=>{const g=new THREE.Group();
+  const b=new THREE.Mesh(new THREE.SphereGeometry(.045,12,10),toon(0xffcf2e));b.scale.set(.85,1.25,.85);b.position.y=-.07;ink(b,.004);g.add(b);
+  for(let i=0;i<5;i++){const l=new THREE.Mesh(new THREE.ConeGeometry(.014,.07,5),toon(0x2fa86a));const a=i/5*6.28;l.position.set(Math.cos(a)*.017,.0,Math.sin(a)*.017);l.rotation.z=-Math.cos(a)*.4;l.rotation.x=Math.sin(a)*.4;g.add(l);}
+  const r=new THREE.Mesh(new THREE.TorusGeometry(.02,.004,6,12),toon(0x8a8f9a));r.position.y=.055;g.add(r);
+  g.scale.setScalar(3.0);g.visible=false;scene.add(g);PROPS.push(g);return g;})();
+
+/* ============ S10e — DIA SEGUINTE (em casa): "aprendeu a lição. Mais ou menos." ============ */
+async function S10e(){
+  NARR.clear();NARR.ghost(.7);ST('rua');
+  HUD.set({conta:0,cafe:80});
+  show(NE);show(DU);place(NE,-.9,0,.95);place(DU,.9,.2,-.95);
+  setAct(NE,'sip');setAct(DU,'idle');NE.S.look=DU;DU.S.look=NE;
+  holdIn(MUG,NE,0,{oy:.03,ox:.02});MUG.visible=true;
+  cut({at:[0,1.0,0],d:3.9,az:0,el:5,fov:38,push:.02,dv:5.2});
+  const r57=nar('R57');
+  await W(.4);NARR.stamp('LIÇÃO APRENDIDA',{col:'#1f9d4d',rot:-6,y:34,size:.8});sfx('ding',.6);
+  await W(1.7);LIFE.gesture(DU,'shrug',.9);NARR.stamp('MAIS OU MENOS',{col:'#d6342c',rot:6,y:50,size:.72});
+  await W(1.3);NARR.head('DIA SEGUINTE',Object.assign({sub:'2ª TENTATIVA',col:'cream',dur:2.6},HDP));LIFE.gesture(NE,'point',.9);
+  await r57;
+  go({at:NE,h:1.3,d:2.7,az:16,el:4,fov:34,k:[12,7.5],dv:3.2});
+  const n11=say(NE,'N11');await W(2.9);LIFE.gesture(NE,'point',.9);await n11;
+  closeOn(DU,{h:1.35,d:2.2,az:-12,el:3,fov:32,dv:2.8});DU.S.look='cam';
+  const d19=say(DU,'D19');
+  await W(.1);NARR.tag('LISTA',{C:DU,head:true,dur:.9});
+  await W(.95);NARR.tag('BARRIGA CHEIA',{C:DU,head:true,dur:.9});LIFE.gesture(DU,'chest',.8);
+  await W(.95);NARR.tag('CESTA',{C:DU,head:true,dur:.9});
+  await d19;
+  holdOut(MUG);
+}
+
+/* ============ S10f — A 2ª TENTATIVA: efeito Gruen + dicas 1, 2 e 3 ============ */
+async function S10f(){
+  NARR.clear();NARR.ghost(.5);ST('mercado10');
+  HUD.set({conta:0,cafe:80});
+  const B=M10.BK,C0=M10.pt.choco;
+  show(DU);place(DU,0,11.3,Math.PI);setAct(DU,'idle');DU.S.look=null;holdIn(CESTA,DU,0,{oy:.02});
+  cut({at:[-.3,1.2,10.2],d:4,az:168,el:5,fov:40,dv:5});
+  anim(.7,u=>M10.doorK=EZ(u));M10.music=true;
+  const r58=nar('R58');
+  await route(DU,[[0,8.8]],1.3);
+  cut({at:[0,1.5,3],d:11,az:0,el:5,fov:42,dv:13});
+  setAct(DU,'walk',{to:[0,1.6],speed:1.15});
+  NARR.spot({P:[B.x,2.3,-12.6],r:15,dur:2.2});
+  await r58;
+  /* efeito Gruen */
+  const r59=nar('R59');
+  go({at:DU,h:1.25,d:3.4,az:-24,el:7,fov:38,k:[5,5],dv:4.4});
+  await W(2.3);HUD.fato('EFEITO GRUEN','O ambiente te confunde de leve e você esquece o que veio buscar.');
+  await W(1.0);setAct(DU,'dreamy');
+  for(let i=0;i<3;i++){await W(.4);NARR.tag('?',{C:DU,head:true,dy:-.05*i,dur:.8});}
+  await W(.5);NARR.sign({title:'O QUE EU VIM FAZER?',label:'???',ok:false,y:VV?'27%':'13%',dur:1.6});
+  await r59;HUD.fatoOff();
+  /* dica 1: barriga cheia */
+  setAct(DU,'idle');HUD.dica(1,'BARRIGA CHEIA');
+  const r60=nar('R60');
+  closeOn(DU,{h:1.35,d:2.3,az:-14,el:3,fov:32,dv:2.8});DU.S.look='cam';
+  await W(1.3);LIFE.gesture(DU,'chest',.9);NARR.tag('FOME: 0%',{C:DU,head:true,dur:1.8});sfx('ding',.6);
+  await W(1.9);
+  M10.music=false;cut({at:[B.x,1.4,B.z],d:6.5,az:8,el:5,fov:40,dv:8});
+  NARR.spot({P:[B.x,1.6,B.z],r:22,dur:1.9});NARR.tag('CHEIRINHO DE PÃO',{P:[B.x,2.5,B.z],dur:1.7});
+  await W(2.3);NARR.spot(false);
+  show(EX[2]);place(EX[2],.5,-5.5,0);cartWith(EX[2],CX1);cartAdd(CX1,10,{seed:9});setAct(EX[2],'walk',{to:[.5,4],speed:1.1});
+  cut({at:[.2,1.1,-1.2],d:5.4,az:8,el:8,fov:40,dv:7});
+  await W(.5);NARR.tag('COM FOME',{C:EX[2],head:true,dur:2});
+  await r60;
+  show(EX[2],false);cartFree(CX1);CX1.visible=false;
+  /* dica 2: lista */
+  HUD.dica(2,'LISTA');
+  const r61=nar('R61');
+  place(DU,0,C0[1]+3.2,Math.PI);setAct(DU,'idle');holdIn(CESTA,DU,0,{oy:.02});
+  closeOn(DU,{h:1.35,d:2.3,az:-14,el:3,fov:32,dv:2.8});DU.S.look='cam';
+  NARR.sign({title:'LISTA DO DUDU',label:'SÓ O PÃO',ok:true,note:'O RESTO NÃO ENTRA',y:VV?'27%':'13%',dur:3.2});
+  await W(2.6);
+  setAct(DU,'walk',{to:[0,C0[1]-2.4],speed:1.5});
+  cut({at:[.8,1.2,C0[1]],d:5.2,az:-35,el:6,fov:38,dv:6.4});
+  NARR.tag('CHOCOLATE',{P:[C0[0],1.5,C0[1]],dur:1.5});await W(.4);NARR.stamp('FORA DA LISTA',{col:'#d6342c',rot:-8,y:58,size:.7});
+  await r61;
+  /* dica 3: cesta, não carrinho */
+  NARR.clear();
+  HUD.dica(3,'CESTA, NÃO CARRINHO');
+  const r62=nar('R62');
+  place(DU,-.2,-1.2,Math.PI);setAct(DU,'idle');holdIn(CESTA,DU,0,{oy:.02});
+  closeOn(DU,{h:1.1,d:2.6,az:-20,el:4,fov:34,dv:3.2});DU.S.look='cam';
+  await W(1.3);NARR.tag('CESTA',{C:DU,head:true,dur:1.4});
+  await W(1.9);setAct(DU,'bags');NARR.tag('PESA!',{C:DU,head:true,dur:1.2});
+  await W(1.2);setAct(DU,'idle');
+  cartAt(CTD,-.6,-3.4,Math.PI*.9);cartTo(CTD,22,5);
+  cut({at:[-.5,.7,-3.4],d:3.8,az:150,el:10,fov:38,dv:4.8});NARR.tag('CABE TUDO',{P:[-.5,1.4,-3.4],dur:1.6});
+  await r62;
+}
+
+/* ============ S10g — NA PADARIA: "Leva mais um?" — "Só o pão." ============ */
+async function S10g(){
+  NARR.clear();NARR.ghost(.5);ST('mercado10');
+  const B=M10.BK,bl=M10.pt.balanca;
+  show(ZE);place(ZE,bl[0]-1.05,B.z-.95,0);setAct(ZE,'idle');ZE.S.look='cam';
+  PAO1.position.set(bl[0],bl[1]+.06,bl[2]);PAO1.visible=true;
+  show(DU);place(DU,bl[0]-.3,B.z+4.2,Math.PI);setAct(DU,'idle');holdIn(CESTA,DU,0,{oy:.02});
+  cut({at:[bl[0]-.5,1.2,B.z+.6],d:5.2,az:8,el:5,fov:38,dv:6.2});
+  await route(DU,[[bl[0]-.3,B.z+1.5]],2.4);faceTo(DU,bl[0]-.6,B.z);setAct(DU,'idle');DU.S.look=ZE;
+  const z3=say(ZE,'Z03');await W(.3);setAct(ZE,'wave');await z3;setAct(ZE,'idle');
+  closeOn(DU,{h:1.35,d:2.2,az:-8,el:3,fov:32,dv:2.8});DU.S.look='cam';
+  await say(DU,'D23');
+  const r72=nar('R72');
+  PAO1.visible=false;holdIn(PAO1,DU,1,{oy:.04});HUD.pao('ok');sfx('ding',.8);NARR.tag('PÃO NA MÃO',{C:DU,head:true,dur:1.8});
+  await r72;
+  const d24=say(DU,'D24');LIFE.gesture(DU,'chest',.8);NARR.tag('2 MINUTOS',{C:DU,head:true,dur:1.7});NARR.stamp('11 MIN → 2 MIN',{col:'#1f9d4d',rot:-5,x:VV?50:24,y:VV?58:46,size:VV?.5:.5});await d24;
+}
+
+/* ============ S10h — A VOLTA: ele passa pelos truques (montagem) + dica 4 ============ */
+async function S10h(){
+  NARR.clear();NARR.ghost(.4);ST('mercado10');
+  const T=M10.pt.provinha,O=M10.pt.oferta,L=M10.pt.limite,E=M10.pt.estante;
+  const arm=()=>{holdIn(CESTA,DU,0,{oy:.02});holdIn(PAO1,DU,1,{oy:.04});};
+  /* provinha grátis: recusada */
+  show(DU);place(DU,T[0]+.95,T[1]+2.8,Math.PI);setAct(DU,'idle');arm();
+  show(VE);place(VE,T[0]-.85,T[1],Math.PI/2);setAct(VE,'idle');VE.S.look=null;
+  cut({at:[T[0],1.15,T[1]+.5],d:4.2,az:12,el:6,fov:38,dv:5.4});
+  route(DU,[[T[0]+.95,T[1]+.8]],1.1);VE.S.look=DU;
+  const v1=say(VE,'V01');await W(.4);LIFE.gesture(VE,'explain',.9);await v1;
+  faceTo(DU,T[0],T[1]);setAct(DU,'idle');
+  closeOn(DU,{h:1.35,d:2.2,az:-18,el:3,fov:32,dv:2.8});DU.S.look='cam';
+  const d20=say(DU,'D20');LIFE.gesture(DU,'palms',.8);await d20;
+  const r63=nar('R63');
+  cut({at:[T[0],1.15,T[1]+.5],d:4.2,az:12,el:6,fov:38,dv:5.4});
+  await W(.5);NARR.stamp('RECUSADA',{col:'#d6342c',rot:-8,y:44,size:.8});
+  await r63;
+  /* ponta de gôndola: parece promoção */
+  NARR.clear();show(VE,false);
+  PONTA.position.set(1.7,0,4.4);PONTA.visible=true;
+  place(DU,-.5,7.2,Math.PI);setAct(DU,'walk',{to:[-.5,2.0],speed:1.45});arm();
+  const r64=nar('R64');
+  cut({at:[1.1,1.25,4.4],d:3.7,az:-28,el:6,fov:40,dv:4.6});
+  await W(.4);NARR.tag('PROMOÇÃO?',{P:[1.9,2.45,4.1],dur:1.3});
+  await W(1.0);NARR.tag('ANTES R$ 9,90 · AGORA R$ 9,90',{P:[1.8,1.35,4.1],dur:1.7});
+  await r64;
+  /* oferta: ele olhou, respirou, passou reto */
+  NARR.clear();PONTA.visible=false;
+  place(DU,.1,O[1]-1.6,0);setAct(DU,'walk',{to:[.1,O[1]+.9],speed:1.0});arm();
+  const r65=nar('R65');
+  cut({at:[O[0]-.4,1.4,O[1]+.5],d:4.4,az:-62,el:5,fov:40,dv:5.4});
+  await W(.5);NARR.tag('OFERTA!',{P:[O[0]+.05,2.4,O[1]-.5],dur:1.3});
+  await W(1.0);faceTo(DU,O[0],O[1]);setAct(DU,'idle');DU.S.look=[O[0],O[1]];
+  await W(.7);LIFE.gesture(DU,'chest',.9);
+  await W(.7);DU.S.look=null;setAct(DU,'walk',{to:[.1,O[1]+4.2],speed:1.7});NARR.tag('PASSOU RETO',{C:DU,head:true,dur:1.3});
+  await r65;
+  /* limite: levou um */
+  NARR.clear();
+  place(DU,-.7,L[1]+1.8,Math.PI);setAct(DU,'idle');arm();
+  const r66=nar('R66');
+  cut({at:[L[0]+.5,1.5,L[1]],d:4.4,az:20,el:2,fov:38,dv:5.4});
+  await W(.3);NARR.tag('MÁXIMO 3',{P:[L[0]+.8,2.5,L[1]-.5],dur:1.4});
+  await W(1.3);closeOn(DU,{h:1.35,d:2.4,az:12,el:3,fov:32,dv:3});DU.S.look='cam';NARR.tag('LEVOU: 1',{C:DU,head:true,dur:1.5});
+  await r66;
+  /* dica 4: olhe para baixo */
+  NARR.clear();HUD.dica(4,'OLHE PARA BAIXO');
+  place(DU,-1.5,E.z+.3,Math.PI);faceTo(DU,E.x,E.z);setAct(DU,'idle');arm();
+  const r67=nar('R67');
+  cut({at:[E.x+.6,1.2,E.z],d:4.4,az:30,el:6,fov:38,dv:5.2});
+  await W(.5);NARR.tag('R$ 18,90',{P:[E.x+.3,1.82,E.z+.8],dur:1.5});
+  await W(1.7);setAct(DU,'baixo');cut({at:[E.x+.2,.35,E.z],d:2.6,az:30,el:10,fov:36,dv:3.2});NARR.tag('R$ 6,90',{P:[E.x+.4,.2,E.z],dur:2.1});
+  await r67;
+}
+
+/* ============ S10i — NO CAIXA: olhe para o teto, bônus do cartão, "Cinco reais" e o chaveiro de abacaxi ============ */
+async function S10i(){
+  NARR.clear();NARR.ghost(.5);ST('mercado');IMP.visible=true;
+  show(MA);place(MA,-4.35,-.5,Math.PI/2);setAct(MA,'idle');MA.setLook({apron:0xd6402c});
+  show(DU);place(DU,-.45,-.5,0);faceTo(DU,IMP.position.x,IMP.position.z);setAct(DU,'idle');DU.S.look=[IMP.position.x,IMP.position.z];
+  holdIn(CESTA,DU,0,{oy:.02});holdIn(PAO1,DU,1,{oy:.04});
+  HUD.dica(5,'NA FILA: OLHE PRO TETO');
+  const r68=nar('R68');
+  cut({at:[.95,.9,-1.3],d:3.0,az:-6,el:3,fov:40,dv:4});
+  await W(.6);setAct(DU,'ceu');DU.S.look=null;
+  closeOn(DU,{h:1.45,d:2.2,az:-20,el:-6,fov:32,dv:2.8});NARR.tag('TETO',{C:DU,head:true,dur:1.6});
+  await W(2.4);
+  cut({at:[.95,.9,-1.3],d:3.0,az:-6,el:3,fov:40,dv:4});
+  NARR.tag('NÃO OLHE!',{P:[1.0,1.95,-1.0],dur:1.5});
+  await r68;
+  /* bônus: o cartão da sua mãe tem limite */
+  NARR.clear();HUD.dica('BÔNUS','O CARTÃO TEM LIMITE','');
+  show(DU);place(DU,-2.95,.05,-1.15);setAct(DU,'offer');DU.S.look=null;
+  holdOut(CESTA);CESTA.position.set(-2.5,.33,.5);CESTA.visible=true;holdOut(PAO1);PAO1.position.set(-3.3,1.07,-.55);PAO1.visible=true;
+  place(MA,-3.75,-.45,Math.PI/2);faceTo(MA,DU.S.x,DU.S.z);setAct(MA,'idle');MA.S.look=DU;
+  holdIn(CARD,DU,1,{oy:.0});DU.hd.t=-1.2;
+  const r71=nar('R71');
+  cut({at:[-3.35,1.05,-.2],d:2.5,az:-4,el:4,fov:36,dv:3.2});
+  await W(.8);NARR.tag('LIMITE: ELA SABE',{P:[-3.3,1.5,-.1],dur:2});
+  await r71;
+  /* "Cinco reais." */
+  setAct(MA,'offerL');holdIn(MAQ,MA,1,{oy:.0});MA.hd.t=1.3;
+  const m4=say(MA,'M04');await W(.2);NARR.price({int:5,cents:',00',x:PRX,y:PRY,dur:3});HUD.contaTo(5,.5);sfx('bip',1);sfx('cash',.8);await m4;
+  NARR.stamp('APROVADO',{col:'#1f9d4d',rot:-9,y:40});
+  holdOut(MAQ);MAQ.visible=false;holdOut(CARD);CARD.visible=false;setAct(MA,'idle');setAct(DU,'idle');
+  /* a mãe liga */
+  NARR.bub=false;const n10=nar('n10');NARR.notif({app:'MÃE · CHAMADA',body:'Cinco reais?! Você tá doente?',dur:3.6,y:'13%'});
+  closeOn(DU,{h:1.3,d:2.3,az:-10,el:3,fov:32,dv:2.8});DU.S.look='cam';
+  await n10;NARR.bub=true;
+  const d21=say(DU,'D21');LIFE.gesture(DU,'chest',.8);await d21;
+  /* o chaveiro de abacaxi */
+  const r69=nar('R69');
+  await W(.9);setAct(DU,'offer');holdIn(ABX,DU,1,{oy:.0});ABX.visible=true;sfx('pop',.8);
+  await W(1.0);const hp=new THREE.Vector3();DU.ARM[1].hand.getWorldPosition(hp);
+  cut({at:[hp.x,hp.y-.11,hp.z],d:1.25,az:-10,el:2,fov:30,dv:1.6});
+  NARR.tag('R$ 49,90',{P:[hp.x,hp.y+.3,hp.z],dur:1.9});HUD.contaTo(54.9,.4);
+  await r69;
+  /* 2ª compra aprovada → a mãe liga de novo */
+  NARR.bub=false;const e2=nar('E02');NARR.notif({app:'BANCO · COMPRA APROVADA',body:'R$ 49,90 · HIPER ECONOMIZA',dur:3.9,y:'13%'});await e2;
+  const n12=nar('n12');NARR.notif({app:'MÃE · CHAMADA',body:'Quarenta e nove reais?! Num chaveiro?!',dur:3.9,y:'13%'});await n12;NARR.bub=true;
+  setAct(DU,'shrug');closeOn(DU,{h:1.3,d:2.3,az:-10,el:3,fov:32,dv:2.8});DU.S.look='cam';
+  await say(DU,'D22');
 }

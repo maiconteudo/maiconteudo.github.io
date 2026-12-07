@@ -37,8 +37,12 @@ const NARR={on:true,nextWho:undefined,thinker:null,bub:true,
    if(b===e){while(b>s&&ws[b].w.replace(/[^a-záàâãéêíóôõúüç]/gi,'').length<=2)b--;}
    for(let i=s;i<=b;i++)ch[i]=c;s=b+1;c++;}
   return ch;}
- function weights(ws){return ws.map(o=>{const s=o.w.toLowerCase().replace(/[^a-záàâãéêíóôõúüç]/g,'');const m=s.match(/[aeiouáàâãéêíóôõúü]+/g);
-   let v=(m?m.length:1)+.4+Math.min(s.length,12)*.04;if(/[.!?…]$/.test(o.w))v+=.9;else if(/[,;:]$/.test(o.w))v+=.45;return v;});}
+ /* números escritos em algarismos são FALADOS por extenso: o peso é o nº de sílabas da fala (senão a legenda adianta/atrasa o resto da frase) */
+ const NUMW={'1937':11,'1982':11,'9,99':9};
+ function weights(ws){return ws.map(o=>{const raw=o.w.replace(/[.,;:!?…]+$/,''),s=o.w.toLowerCase().replace(/[^a-záàâãéêíóôõúüç]/g,'');let v;
+   if(NUMW[raw]!==undefined)v=NUMW[raw]+.9;else if(/^R\$$/.test(raw))v=.25;else if(/\d/.test(raw))v=raw.replace(/\D/g,'').length*2+.4;
+   else{const m=s.match(/[aeiouáàâãéêíóôõúü]+/g);v=(m?m.length:1)+.4+Math.min(s.length,12)*.04;}
+   if(/[.!?…]$/.test(o.w))v+=.9;else if(/[,;:]$/.test(o.w))v+=.45;return v;});}
  /* início de cada palavra: proporcional às sílabas, "grudado" nos vales do envelope real da voz */
  function align(ws,id,dur){
   const wt=weights(ws),tot=wt.reduce((a,b)=>a+b,0);let t0=0,t1=dur,sm=null;
