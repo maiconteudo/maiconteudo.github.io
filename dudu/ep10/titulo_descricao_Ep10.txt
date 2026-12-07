@@ -1,0 +1,71 @@
+EP.10 — SÓ O PÃO  (a mãe manda buscar só o pão… o mercado tem 7 truques)
+==========================================================================
+Formato novo: narrador sarcástico em 2ª pessoa + legenda karaokê + 60 fps. Longo ~7:08 · Short 2:26,8.
+
+---------- VÍDEO LONGO (YouTube) — 7:08 ----------
+TÍTULO (≤100; gancho nos 40 primeiros):
+Minha mãe mandou comprar SÓ o pão (e eu voltei com R$ 412)
+
+(Alternativas para teste A/B:
+ "Fui buscar SÓ o pão e saí com R$ 412: os 7 truques do mercado"  ·
+ "O mercado me fez esquecer o pão (7 truques que funcionam) 🛒😭")
+
+DESCRIÇÃO:
+"Filho, vai no mercado e traz SÓ o pão." 🛒😭
+O Dudu foi buscar um pão de R$ 5. Voltou com R$ 412,90 em compras… e sem o pão.
+Neste episódio o mercado usa 7 truques (reais!) para ele esquecer o que foi buscar — e o narrador conta cada um, com humor, enquanto o café da mãe esfria em casa. ☕
+
+⏱️ CAPÍTULOS
+0:00 "Só o pão": o recibo e o pedido da mãe
+0:39 Truque 1: o pão fica no fundo (e o carrinho de 1937)
+1:14 Truque 2: a música lenta
+1:44 Truque 3: a provinha grátis
+2:10 Truque 4: o preço ,99 e a plaquinha OFERTA
+2:48 Truque 5: a altura dos olhos
+3:05 Truque 6: o limite por cliente
+3:34 Truque 7: o caixa (R$ 412,90)
+4:04 O celular da mãe vibra
+4:18 "Cadê o pão?!" — e a mãe também cai
+4:57 2ª tentativa: o plano do Dudu
+5:14 Efeito Gruen + dicas 1 a 3
+5:43 O pão em 2 minutos (e a dica 4)
+6:16 O caixa e o chaveiro de abacaxi
+6:45 Tradutor de mercado
+
+🧠 Os truques são práticas conhecidas do varejo; o efeito varia de loja para loja. A ideia é rir… e reparar na próxima ida ao mercado.
+👀 Detalhe: o café da mãe esfria o episódio inteiro (80 °C → 23 °C). Você reparou?
+💬 Qual foi a maior compra que você já fez só para pegar o pão? Comenta o valor!
+🔔 Se inscreve para o próximo episódio — todo episódio do Dudu é uma situação que você já viveu.
+
+#humor #animação #mercado #supermercado #comédia #vidareal #mãe #dudu #situaçãoengraçada #sóopão
+
+---------- SHORT (YouTube Shorts) — 2:26,8 (inclui 0,8 s de thumb no início) ----------
+TÍTULO:
+Mãe: "só o pão" 💀 (eu voltei com R$ 412) #shorts
+
+(Alternativas: "E o pão, comprou? 😡😂 #shorts"  ·  "Fui buscar SÓ o pão… e o mercado ganhou de 7 a 0 #shorts")
+
+DESCRIÇÃO:
+Mãe: "vai no mercado e traz SÓ o pão." 🛒 Resultado: R$ 412,90 em compras… e nenhum pão. 💀
+Os piores truques do mercado, em 2 minutos: o pão no fundo, a provinha grátis, a plaquinha OFERTA e o caixa cheio de bala.
+Comenta: qual foi a maior compra que você já fez só para pegar o pão?
+Vídeo completo (7 min) no canal 👆
+#shorts #humor #animação #mercado #mãe #comédia #relatable
+
+---------- INSTAGRAM (Reels) ----------
+Mãe: "vai no mercado e traz SÓ o pão." 💀
+Resultado: R$ 412,90 em compras e nenhum pão. O mercado tem 7 truques e o Dudu caiu em todos.
+Marca aquela pessoa que vai buscar UMA coisa e volta com o carrinho cheio 👇
+Qual foi a maior compra que você já fez só para pegar o pão? Comenta o valor!
+#reels #humor #animação #mercado #mãe #comédia #relatable #fyp
+
+---------- COMENTÁRIO FIXADO ----------
+Tradutor de mercado 👇 "Só o pão" = R$ 412 · "Oferta" = uma plaquinha · "Limite de 3" = leve 3 · "9,99" = 10 · "Volto já" = 23 minutos. Qual foi a maior compra que você já fez só para pegar o pão? Comenta o valor 👇
+
+---------- NOTAS DE PRODUÇÃO (não publicar) ----------
+- Capítulos do longo = marcas do `dumplog` a 60 fps − 0,4167 s (25 quadros em branco cortados), arredondadas para cima (como no Ep.9). Conferir o último quadro de cada capítulo no vídeo final antes de publicar. Cada capítulo tem ≥ 10 s (exigência do YouTube): S0+S1, S3+S3b, S5+S5b, S10+S10b+S10c+S10d e S10g+S10h foram fundidos.
+- Marcas (s, 60 fps, antes do corte): S0 .40 · S1 9.72 · S2 39.03 · S3 74.15 · S3b 96.77 · S4 104.2 · S5 129.7 · S5b 159.58 · S6 168.38 · S7 184.87 · S8 214.0 · S9 243.55 · S10 258.0 · S10b 274.5 · S10c 278.63 · S10d 290.65 · S10e 296.73 · S10f 313.77 · S10g 343.13 · S10h 351.92 · S10i 375.93 · S11 405.12.
+- Thumbs: base SEM texto `thumb_ep10_h.jpg` (1920×1080) e `thumb_ep10_v.jpg` (1080×1920) + recortes transparentes `*_recorte.png` (referência para o ChatGPT). A vertical FINAL do Maicon ("E o Pão, comprou? 😡😂", feita no ChatGPT com a nossa como referência) = `thumb_ep10_v_publicada.png` (941×1672, ampliada para 1080×1920) → única imagem nos 0,8 s iniciais do Short (`dudu/tools/paste_thumb.sh`, sem renderizar de novo). O LONGO não leva thumb embutida: o Maicon sobe a horizontal como miniatura personalizada no YouTube.
+- Áudio −14 LUFS / TP ≤ −1,5 (loudnorm em 2 passadas) nos dois. Vídeo 1080p em 60 fps. QA 0 eventos (longo e Short).
+- Fatos citados com cautela (ver ROTEIRO.md): carrinho 1937 (Sylvan Goldman), música lenta (estudo de 1982), reciprocidade (provinha), efeito do dígito da esquerda (,99), plaquinha OFERTA, altura dos olhos, limite por cliente, "dor de pagar" no cartão, efeito Gruen. Não citar Tal & Wansink 2013 nem inventar porcentagens.
+- Sem marcas reais no vídeo (monetização segura).

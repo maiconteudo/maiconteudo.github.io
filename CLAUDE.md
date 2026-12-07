@@ -1,7 +1,9 @@
 # maiconteudo.github.io
 
 Site do Maicon + **série 3D "Dudu"** (pasta `dudu/`). Se a tarefa envolve vídeos/episódios/roteiros/thumbs do Dudu:
-1. Leia `dudu/IDENTIDADE_DUDU.md` (regras inegociáveis do estilo) e depois `dudu/ESTILO_DUDU.md` (detalhes técnicos).
+1. Comece por `dudu/ESTADO_ATUAL.md` (o que está pronto/pendente e como retomar); leia `dudu/IDENTIDADE_DUDU.md` (regras inegociáveis do estilo) e depois `dudu/ESTILO_DUDU.md` (detalhes técnicos; §14 = Ep.10).
 2. Use a skill `dudu-serie` (`.claude/skills/dudu-serie`) quando existir.
-3. Não altere o estilo aprovado (Ep.8 é a referência). Mostrar roteiro e stills antes de renderizar.
+3. Não altere o estilo aprovado (Ep.8 é a referência; o formato mais novo é o Ep.10). Mostrar roteiro e stills antes de renderizar.
+4. Vídeos em **60 fps** (padrão), longo ~7–8 min + Short ≤ 2:58 com a thumb do Maicon nos 0,8 s iniciais. Comandos: `dudu/tools/README.md`; thumbs: `dudu/GUIA_THUMBS.md`.
+5. Nunca commitar `audio/`, `audio_old/`, `trim/`, `out/`, `r_*/` (as vozes aparadas ficam em `dudu/epN/trim.tar.gz`).
 Convenções de commit: terminar com `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`; não abrir PR sem pedido.

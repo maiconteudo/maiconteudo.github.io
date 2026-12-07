@@ -1,0 +1,38 @@
+# ESTADO ATUAL — série Dudu (atualizado em 2026-12-07)
+
+> **Arquivo de retomada.** Sessão nova ou chat limpo (`/clear`)? Comece por aqui, depois `IDENTIDADE_DUDU.md` (regras) → `ESTILO_DUDU.md` (§14 = Ep.10) → `tools/README.md` (comandos). Skill: `.claude/skills/dudu-serie`.
+> Atualize este arquivo (e faça commit/push) **antes** de limpar o chat e ao fim de cada entrega. Nunca limpe o chat no meio de um render.
+
+## Onde estamos
+- Repositório `maiconteudo/maiconteudo.github.io`, branch de trabalho `ccr-e132b764-jcl4tf` (push só nela; **sem PR a menos que o Maicon peça**).
+- Último episódio: **Ep.10 "Só o Pão"** (a mãe manda buscar só o pão; mercado com 7 truques; narrador sarcástico + kit NARR/LIFE + **60 fps**). Fontes e vozes aparadas em `dudu/ep10/` (`trim.tar.gz`); roteiro `ROTEIRO.md`; textos prontos `titulo_descricao_Ep10.txt`.
+- **Short vertical do Ep.10: ENTREGUE** — 2:26,8 (146,78 s), 1080×1920, 60 fps, −14,0 LUFS, com a thumb final do Maicon ("E o Pão, comprou? 😡😂", `thumb_ep10_v_publicada.png`) nos 0,8 s iniciais.
+- **Longo do Ep.10 (~7:08, 60 fps): em render/entrega** — etapa A (quadros 0–17.850) e etapa B (17.850–25.740) rodam em `ws/r_long/`; depois `./encode10.sh 60` e entrega com título/descrição/capítulos/comentário fixado de `titulo_descricao_Ep10.txt`. (Se este arquivo ainda disser "em render", confira se o longo já foi entregue no chat/commit mais recente.)
+- O longo **não** leva thumb embutida: o Maicon sobe a horizontal (`thumb_ep10_h.jpg` como base) como miniatura personalizada no YouTube.
+
+## Como o Maicon quer (resumo; detalhes em IDENTIDADE §2 e §7)
+- Longo ~7–8 min, Short ≤ 2:58, **60 fps em tudo**. Dar ETA honesto (render 60 fps de 7 min ≈ 1 h de máquina), **entregar o Short primeiro**, depois o longo, e junto de cada entrega mandar prontos: título (≤100, gancho nos 40), descrição, hashtags, capítulos e comentário fixado.
+- História de dia comum, causa e efeito, gancho com a **mãe** (funciona), narração reativa engraçada, humor que funciona no mudo, QA com 0 eventos, **mostrar roteiro e stills antes de renderizar**.
+- Thumbs: eu entrego a base **sem texto** (H e V + recortes transparentes). O Maicon refina no ChatGPT (usando a nossa como referência), manda a final e eu **colo nos 0,8 s do Short** (`dudu/tools/paste_thumb.sh`, ~1 min, sem re-renderizar). O estilo do vídeo e do personagem não muda (Ep.8 é a referência). Fluxo e prompt em `GUIA_THUMBS.md`.
+
+## Como retomar / refazer o Ep.10 (container novo)
+```bash
+T=/home/user/maiconteudo.github.io/dudu/tools ; cd <pasta de trabalho>
+$T/sync.sh ep10 ws && cd ws                      # engine + ep10 + extrai trim.tar.gz
+FPS=60 Q="" node dumplog.js                      # sfx.json (marcas/total NO fps final)
+python3 mix10.py sfx.json raw.wav && python3 finish_audio.py raw.wav ep10_long_audio.wav
+FPS=60 ./render_range.sh long 0 17850 "" "" A    # + etapa B: 17850 25741 … B  (≈ 8 quadros/s no total)
+./encode10.sh 60                                 # longo (corta 25 quadros em branco) ; Short: ver tools/README.md
+```
+Marcas do longo a 60 fps (antes do corte de 0,4167 s) e capítulos prontos: `ep10/titulo_descricao_Ep10.txt`. Short = `?short=1&v=1&add=S2`, vertical 360×640 (DSF 3), marcas em ESTILO §14.
+
+## Pendências e ideias (nenhuma bloqueia o Ep.10)
+- Ep.7 "Gênio da Letra Miúda": parado (roteiro a reescrever).
+- Nome do canal: ainda sem definição (recomendado **Dudu Prego**, slogan "Hoje é dia do Dudu").
+- Thumbs: opção de automatizar com a API de imagens da OpenAI (cobrança à parte; chave pelo formulário seguro `request_credential`, nunca no chat; liberar `api.openai.com` no ambiente) — só se o Maicon pedir.
+- Próximo episódio: usar o mesmo formato do Ep.10 (narrador + NARR/LIFE + 60 fps), novo tema de dia comum com a mãe no gancho; propor 3 roteiros antes de produzir.
+
+## Regras de repositório (não esquecer)
+- **Nunca** commitar `audio/`, `audio_old/`, `trim/`, `out/`, `r_*/` (já no `.gitignore`); as vozes ficam em `dudu/epN/trim.tar.gz`. MP4 finais não vão para o git.
+- Commits seguem o rodapé definido no `CLAUDE.md` da raiz (Co-Authored-By + Claude-Session); nenhum identificador de modelo dentro dos arquivos do repositório.
+- Sem créditos pagos do vidIQ a menos que o Maicon diga que comprou. Privacidade: nunca enviar e-mail/dados pessoais a serviços externos.
