@@ -65,7 +65,7 @@ Custo de voz é irrisório (~US$0,00005/fala): ver `credits_balance_get`; **não
 | 7 | Gênio da Letra Miúda | PARADO (`dudu/ep7`, roteiro a reescrever) |
 | 8 | A Fila do Mercado | **feito, aprovado** (long 3:09 + Short 2:54) — o estilo de referência |
 | 9 | O Portão Azul (Dudu entregador de moto) | **feito** (longo 3:02 + Short 2:50, 0 eventos de QA) — fontes em `dudu/ep9` |
-| 10 | Só o Pão (a mãe manda buscar só o pão; narrador + kit NARR/LIFE + **60 fps**) | **Short entregue** (2:26,8, com a thumb final do Maicon) · **longo ~7:08 em render/entrega** (60 fps; 0 eventos de QA) — fontes em `dudu/ep10`; estado em `dudu/ESTADO_ATUAL.md` |
+| 10 | Só o Pão (a mãe manda buscar só o pão; narrador + kit NARR/LIFE + **60 fps**) | **feito e entregue**: Short 2:26,8 (com a thumb final do Maicon) + longo 7:08,6 (60 fps; 0 eventos de QA) — fontes em `dudu/ep10`; estado em `dudu/ESTADO_ATUAL.md` |
 
 **Referência de estilo preferida pelo Maicon: o longo do Ep.8 (3:09)** — "o estilo tá muito engraçado". Reproduzir sua dinâmica: cold open caótico → rebobinar → escalada com HUD → loop → tradutor.
 

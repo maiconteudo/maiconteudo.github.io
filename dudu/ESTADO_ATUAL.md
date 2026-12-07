@@ -7,7 +7,7 @@
 - Repositório `maiconteudo/maiconteudo.github.io`, branch de trabalho `ccr-e132b764-jcl4tf` (push só nela; **sem PR a menos que o Maicon peça**).
 - Último episódio: **Ep.10 "Só o Pão"** (a mãe manda buscar só o pão; mercado com 7 truques; narrador sarcástico + kit NARR/LIFE + **60 fps**). Fontes e vozes aparadas em `dudu/ep10/` (`trim.tar.gz`); roteiro `ROTEIRO.md`; textos prontos `titulo_descricao_Ep10.txt`.
 - **Short vertical do Ep.10: ENTREGUE** — 2:26,8 (146,78 s), 1080×1920, 60 fps, −14,0 LUFS, com a thumb final do Maicon ("E o Pão, comprou? 😡😂", `thumb_ep10_v_publicada.png`) nos 0,8 s iniciais.
-- **Longo do Ep.10 (7:08,6, 60 fps): renderizado e codificado** (1920×1080, 25.716 quadros, 428,6 s; etapas A 0–17.850 + B 17.850–25.741 + C 24.300–25.741 re-renderizada com o cartão final corrigido para 16:9). Entrega com título/descrição/capítulos/comentário fixado de `titulo_descricao_Ep10.txt`. Se este arquivo ainda disser que falta entregar, confira o chat/commit mais recente.
+- **Longo do Ep.10: ENTREGUE** — 7:08,6 (428,6 s), 1920×1080, 60 fps, 25.716 quadros, −14,4 LUFS / −1,2 dBTP, 336 MB (etapas A 0–17.850 + B 17.850–25.741 + C 24.300–25.741 re-renderizada com o cartão final corrigido para 16:9; encode = cabeça + cauda concatenadas, SPS idêntico, 0 erros de decodificação). Título/descrição/capítulos/comentário fixado: `titulo_descricao_Ep10.txt`.
 - O longo **não** leva thumb embutida: o Maicon sobe a horizontal (`thumb_ep10_h.jpg` como base) como miniatura personalizada no YouTube.
 
 ## Como o Maicon quer (resumo; detalhes em IDENTIDADE §2 e §7)
