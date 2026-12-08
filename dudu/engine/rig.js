@@ -52,7 +52,7 @@ function makeChar(o0){
   // avental
   if(o.apron){const ap=mesh(new THREE.BoxGeometry(.2,.3,.03),toon(o.apron));ap.position.set(0,.2,.158);ink(ap,.012);torso.add(ap);const pk=mesh(new THREE.BoxGeometry(.11,.07,.032),toon(shade('#'+('000000'+new THREE.Color(o.apron).getHexString()).slice(-6),-.15)));pk.position.set(0,.16,.17);torso.add(pk);C.apronM=ap;}
   // cabeça
-  const head=new THREE.Group();pel.add(head);head.rotation.order='YXZ';head.scale.setScalar(1.42);C.head=head;
+  const head=new THREE.Group();pel.add(head);head.rotation.order='YXZ';C.headK=o.headK||1;head.scale.setScalar(1.42*C.headK);C.head=head;
   const skull=mesh(sph(1,40,28),mSkin);skull.scale.set(.30,.28,.29);ink(skull,.02);head.add(skull);
   C.eyes=[];
   for(const sx of[-1,1]){

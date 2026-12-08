@@ -1,7 +1,8 @@
 /* ===== DIRETOR: câmera orbital, partículas contra-giro, HUD, legendas, loop ===== */
 const $=id=>document.getElementById(id);
 window.VERT=/[?&]v=1/.test(location.search);if(window.VERT)document.documentElement.classList.add('vert');
-const VK=1.9;
+window.PANE=/[?&]pane=1/.test(location.search);if(window.PANE)document.documentElement.classList.add('pane');
+const VK=window.PANE?1.4:1.9;
 /* ---------- câmera ---------- */
 const CAMS={f:[new Sp(0,12,8),new Sp(1,12,8),new Sp(0,12,8)],az:new Sp(0,7,5.5),el:new Sp(.1,7,5.5),d:new Sp(4,7,5.5),fov:new Sp(40,12,8),dutch:new Sp(0,9,6)};
 const CAMT={at:[0,1,0],h:1,sx:0,sy:0,rate:0,dRate:0,fRate:0,azT:0,dT:4,fovT:40};

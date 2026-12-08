@@ -270,6 +270,18 @@ html:not(.vert) #end>i{font-size:calc(var(--u)*3.1);padding:calc(var(--u)*.6) ca
 #call .btn u:nth-child(1){background:#3ddc84}#call .btn u:nth-child(2){background:#ff4a3a}
 #call.talk .btn u:nth-child(1){display:none}
 .vert #call{--u:7.2px;top:20.5%}
+
+/* ===== v4: tela dividida (cada painel 9:8, empilhados no compositor) ===== */
+.pane .stage{width:360px;aspect-ratio:6/5}
+.pane #cap{display:none}
+.pane #call{--u:4.4px;top:auto;bottom:5%}
+#pnl{position:absolute;left:50%;top:5%;transform:translateX(-50%);display:none;align-items:baseline;gap:calc(var(--u)*1.1);padding:calc(var(--u)*.8) calc(var(--u)*2.4);border-radius:calc(var(--u)*5);background:rgba(120,38,28,.94);border:calc(var(--u)*.35) solid #ffd24a;color:#fff;white-space:nowrap;z-index:9;font-family:"Fredoka",system-ui,sans-serif}
+#pnl.on{display:flex}
+#pnl.cold{background:rgba(20,34,70,.94);border-color:#7fb4ff}
+#pnl b{font-weight:700;font-size:calc(var(--u)*3.1);letter-spacing:.02em}
+#pnl em{font-style:normal;font-size:calc(var(--u)*1.7);opacity:.9}
+#pnl #pnlV{color:#ffe14d;font-size:calc(var(--u)*3.6)}
+#pnl.cold #pnlV{color:#9ad0ff}
 </style></head><body>
 <div class="stage" id="stage">
  <div class="vig"></div><div id="grade"></div><div id="flash"></div><div id="wipe"></div>

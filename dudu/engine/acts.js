@@ -192,7 +192,7 @@ function updateRig(C,t,dt){
   if(C.props)for(const pr of C.props){const hl=C.ARM[0].hand.position,hr=C.ARM[1].hand.position;pr.obj.position.set((hl.x+hr.x)/2+pr.off[0],(hl.y+hr.y)/2+pr.off[1],(hl.z+hr.z)/2+pr.off[2]);if(pr.rot)pr.obj.rotation.set(...pr.rot);}
   if(C.propR){const hr=C.ARM[1].hand;C.propR.obj.position.set(hr.position.x+C.propR.off[0],hr.position.y+C.propR.off[1],hr.position.z+C.propR.off[2]);}
   // cabeça
-  const ha=P.lean*.5+P.htilt;C.head.position.copy(neckP).add(PU(ha,.41,side));
+  const ha=P.lean*.5+P.htilt;C.head.position.copy(neckP).add(PU(ha,.41+((C.headK||1)-1)*.11,side));
   // olhar: câmera, ponto ou nada
   let want=0;
   if(S.look==='cam'){const ang=Math.atan2(camera.position.x-S.x,camera.position.z-S.z);want=wrapA(ang-C.hd.v);}
