@@ -1,4 +1,4 @@
-# Ep.11 — "FALTA MUITO?" (Natal) · ROTEIRO v3.1 "viral" (aguardando aprovação do Maicon)
+# Ep.11 — "FALTA MUITO?" (Natal) · ROTEIRO v3.1 "viral" — **REPROVADO pelo Maicon em 2026-12-08 após o teste; SUBSTITUÍDO por `ROTEIRO_v4.md`** (mantido só como histórico)
 
 > **Status: v3.1 de 2026-12-08 — NÃO aprovado; nada produzido.** Substitui a v2 na ordem e no ritmo; a tese, as 3 lembranças, o final dos dois Dudus e as palavras do Maicon (`BRIEFING_MAICON.md`) continuam mandando. Falas completas das cenas que não mudaram: `ROTEIRO.md` (v2). Estudo aplicado: `ESTUDO_VIRAL_E_SE.md` (vídeo "E Se…" colado pelo Maicon).
 > Decisão do Maicon (2026-12-08): voltar ao método de sempre — **3D puro do motor** (os testes de cenário real/objetos recortados ficam em `ref/`, para um episódio futuro).
