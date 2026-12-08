@@ -84,5 +84,7 @@ mkSet('cozinha11',{sky:false,bg:0xf2dcb0,fog:[0xf2dcb0,14,40],hemi:[0xfff2dc,0xa
 }
 /* ---------- painel do HUD de cada tela: "6 ANOS · FALTAM 19 DIAS" ---------- */
 const PNL={el:null,
-  set(a,v,warm){if(!PNL.el){PNL.el=document.createElement('div');PNL.el.id='pnl';PNL.el.innerHTML='<b id="pnlA"></b><em>FALTAM</em><b id="pnlV"></b>';$('stage').appendChild(PNL.el);}
-    $('pnlA').textContent=a;$('pnlV').textContent=v;PNL.el.classList.toggle('cold',!warm);PNL.el.classList.add('on');}};
+  set(a,v,warm,mid){if(!PNL.el){PNL.el=document.createElement('div');PNL.el.id='pnl';PNL.el.innerHTML='<b id="pnlA"></b><em id="pnlM"></em><b id="pnlV"></b>';$('stage').appendChild(PNL.el);}
+    $('pnlA').textContent=a;$('pnlV').textContent=v;$('pnlM').textContent=(mid===undefined?'FALTAM':mid);$('pnlM').style.display=(mid==='')?'none':'';
+    PNL.el.classList.toggle('cold',!warm);PNL.el.classList.add('on');PNL.el.classList.remove('pop');void PNL.el.offsetWidth;PNL.el.classList.add('pop');},
+  hide(){if(PNL.el)PNL.el.classList.remove('on');}};

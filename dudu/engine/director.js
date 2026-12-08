@@ -2,6 +2,7 @@
 const $=id=>document.getElementById(id);
 window.VERT=/[?&]v=1/.test(location.search);if(window.VERT)document.documentElement.classList.add('vert');
 window.PANE=/[?&]pane=1/.test(location.search);if(window.PANE)document.documentElement.classList.add('pane');
+window.PGE=((location.search.match(/[?&]p=(\w+)/)||[])[1])||'';if(window.PGE)document.documentElement.classList.add('p_'+window.PGE);
 const VK=window.PANE?1.4:1.9;
 /* ---------- câmera ---------- */
 const CAMS={f:[new Sp(0,12,8),new Sp(1,12,8),new Sp(0,12,8)],az:new Sp(0,7,5.5),el:new Sp(.1,7,5.5),d:new Sp(4,7,5.5),fov:new Sp(40,12,8),dutch:new Sp(0,9,6)};
