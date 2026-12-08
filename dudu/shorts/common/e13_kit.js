@@ -81,7 +81,7 @@ E13.spoonOn=C=>{E13.spoonC=C;holdIn(E13.spoon,C,1,{oy:.03});};E13.spoonOff=()=>{
 /* ---------- folhas de calendário voando pela cozinha (primeiro plano: profundidade) ---------- */
 const PT=[3,17,28,31].map(n=>ctex(64,80,(c,w,h)=>{c.fillStyle='#fffdf4';c.fillRect(0,0,w,h);c.fillStyle='#d6342c';c.fillRect(0,0,w,18);c.fillStyle='#14101a';c.font='700 38px Fredoka,Arial';c.textAlign='center';c.fillText(String(n),w/2,64);c.strokeStyle='#cfc6a8';c.lineWidth=3;c.strokeRect(1,1,w-2,h-2);}));
 E13.pages=function(n,o){o=o||{};const dur=o.dur||1.3,L=[];
-  for(let i=0;i<n;i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(.46,.575),new THREE.MeshBasicMaterial({map:PT[i%4],side:THREE.DoubleSide}));
+  for(let i=0;i<n;i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(o.sz||.46,o.sz||.575),new THREE.MeshBasicMaterial({map:(o.tex||PT)[i%(o.tex||PT).length],transparent:!!o.tex,side:THREE.DoubleSide}));
     m.userData={a:[(o.x0===undefined?-2.6:o.x0)+Math.random()*(o.xw||6),.5+Math.random()*1.9,(o.z0===undefined?-3.1:o.z0)+Math.random()*1.7],v:[(Math.random()-.5)*2.4,.8+Math.random()*1.8,2.8+Math.random()*2.6],r:[(Math.random()-.5)*11,(Math.random()-.5)*11,(Math.random()-.5)*9],d:Math.random()*.4};
     m.visible=false;scene.add(m);L.push(m);}
   sfx('whoosh',.8);
@@ -118,10 +118,11 @@ function mkWin(k){return ctex(260,180,(c,W,Hh)=>{
 const ERAS=[
  {mode:'day',win:0,cal:2026,clock:[19,2]},
  {mode:'day',win:1,cal:2146,clock:[18,10],tint:{bg:0xffd9b0,fog:[0xffd9b0,16,46],hemi:[0xffe6c8,0xa8885c,.8],sunC:0xffb070,sunI:.5,rim:[0xff9a50,.36],fill:[0xffd8a8,.25]}},
- {mode:'night',win:2,cal:2426,clock:[23,40]},
+ {mode:'night',win:2,cal:2426,clock:[23,40],soft:1},
  {mode:'day',win:3,cal:2726,clock:[7,30],tint:{bg:0xdfeeff,fog:[0xdfeeff,16,46],hemi:[0xdfeaf8,0x8e7b60,.74],sunC:0xe8f2ff,sunI:.5,rim:[0xbfe0ff,.34],fill:[0xe0eeff,.26]}},
  {mode:'day',win:4,cal:3026,clock:[17,45],tint:{bg:0xffe2a8,fog:[0xffe2a8,16,46],hemi:[0xfff0c0,0xc09050,.84],sunC:0xffd27a,sunI:.55,rim:[0xffb050,.4],fill:[0xffe0a0,.26]}}];
-E13.era=function(i,age){const e=ERAS[i];CASA.setMode(e.mode);if(e.tint)Object.assign(SETS.casa,e.tint);useSet('casa');
+E13.nightSoft=function(){Object.assign(SETS.casa,{bg:0x1a2036,fog:[0x1a2036,10,34],hemi:[0xb4c0f0,0x6a5c70,.86],sunC:0xc4d2ff,sunI:.34,rim:[0xa4bcff,.55],fill:[0xffd9a8,.36]});CASA.LP.intensity=.7;CASA.KL.intensity=.6;CASA.lamp.material.emissive.setHex(0x50300c);CASA.pool.material.opacity=.14;CASA.pool.material.color.setHex(0xffd890);useSet('casa');};
+E13.era=function(i,age){const e=ERAS[i];CASA.setMode(e.mode);if(e.tint)Object.assign(SETS.casa,e.tint);if(e.soft)E13.nightSoft();useSet('casa');
   if(e.win>0){if(!E13.winTex[e.win])E13.winTex[e.win]=mkWin(e.win);CASA.win.material.map=E13.winTex[e.win];CASA.win.material.needsUpdate=true;}
   CASA.clock(e.clock[0],e.clock[1]);E13.cal(age?2026+age-30:e.cal);};
 /* calendário na parede: entre a geladeira e a janela (montado quando o cenário existir) */

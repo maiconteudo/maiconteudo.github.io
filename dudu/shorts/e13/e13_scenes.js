@@ -9,7 +9,7 @@ NARR.bubCol.tiao='#a8e0ff';NARR.bubCol.neide='#ff9fcf';NARR.col.tiao='#a8e0ff';
 const PH13=mkPhone([(c,w,h)=>{c.fillStyle='#14101a';c.fillRect(0,0,w,h);const g=c.createLinearGradient(0,0,w,h);g.addColorStop(0,'#ff5a8a');g.addColorStop(1,'#ffb84a');c.fillStyle=g;c.fillRect(10,40,w-20,150);c.fillStyle='#fff';c.font='700 26px Fredoka,Arial';c.textAlign='center';c.fillText('▶ ROLANDO…',w/2,126);c.fillStyle='#333a4a';c.fillRect(10,206,w-20,16);c.fillRect(10,232,w-60,16);}]);
 let EAGE=30;
 function stageE13(){
-  NARR.clear();CASA.setMode('day');ST();useSet('casa');E13.mount();E13.era(0,30);CASA.steam(true);CASA.fridge(0);
+  NARR.clear();CASA.setMode('day');ST();useSet('casa');E13.mount();E13.mount2();E13.mount3();E13.mount4();E13.reset();E13.era(0,30);CASA.steam(true);CASA.fridge(0);
   E13.ageOff(DU);E13.babyOff(DU);E13.spoonOff();HUD2.age(30,{snap:true});HUD2.pac(100);HUD2.show(false);
   show(DU);place(DU,DX,DZ,0);faceTo(DU,NX+.4,NZ);setAct(DU,'tphone');DU.S.look=null;phHold(PH13,DU,1,-.02,.02,.1,0,0,0);PH13.userData.scr(0);
   show(NE);place(NE,NX,NZ,0);faceTo(NE,NX,-6);setAct(NE,'knead');NE.S.look=null;
@@ -17,6 +17,33 @@ function stageE13(){
 }
 /* a MESMA cozinha em outra época: luz/janela/calendário mudam, o Dudu envelhece, a mãe não */
 function eraCut(i,age,chin){E13.era(i,age);E13.age(DU,age);HUD2.age(age,{dur:.4});E13.chinAt(chin[0],chin[1],chin[2]);sfx('whoosh',.6);window.shake=Math.max(window.shake||0,1.5);}
+
+/* ===== helpers dos capítulos ===== */
+const CU=(C,o)=>closeOn(C,Object.assign({h:1.3,d:2.2,dv:2.5,az:14,el:3,fov:34,free:true},o||{}));
+const NEback=()=>{setAct(NE,'knead');NE.S.look=null;faceTo(NE,NX,-6);};
+const NElook=(at)=>{faceTo(NE,NE.S.x+1.2,NE.S.z+2);setAct(NE,'hold',{hold:'proud'});NE.S.look=at||DU;};
+const calm=C=>{setAct(C,'idle');C.S.look=null;};
+if(!ACTS.raise)ACTS.raise={dur:Infinity,talkOK:1,f:(t,C)=>Object.assign({},idleF(t,C),{uR:148+3*Math.sin(t*2),fR:150,lean:-3,htilt:5,mouth:'smile',eyes:'open',by:-4,ba:4})};
+E13.mount4=function(){if(E13.m4)return;E13.m4=1;
+  {const g=E13g();g.add(e13m(new THREE.SphereGeometry(.09,12,8),0xe6b36a,0,0,0,1.3,.8,.8));g.add(e13m(new THREE.SphereGeometry(.03,6,5),0xc08a40,.02,.05,.0,2,.5,1,false));E13P.bun=g;g.visible=false;scene.add(g);}
+  E13.bunOn=(C,i)=>holdIn(E13P.bun,C,i===undefined?1:i,{oy:.04,oz:.08});E13.bunOff=()=>{holdOut(E13P.bun);E13P.bun.visible=false;};
+  {const g=E13g();const ar=new THREE.Mesh(new THREE.TorusGeometry(.37,.05,8,22,Math.PI),toon(0xff3d8a));ar.position.y=-.02;g.add(ar);ink(ar,.012);for(const s of[-1,1]){const c=e13m(new THREE.CylinderGeometry(.15,.15,.11,16),0x2a2530,s*.34,-.04,0);c.rotation.z=Math.PI/2;g.add(c);g.add(e13m(new THREE.CylinderGeometry(.13,.13,.03,16),0xff3d8a,s*.41,-.04,0)).rotation.z=Math.PI/2;}
+    E13P.hph=g;g.visible=false;}
+  E13.hphOn=C=>{C.head.add(E13P.hph);E13P.hph.visible=true;};E13.hphOff=C=>{E13P.hph.visible=false;};
+  {const g=E13g();g.add(e13m(new THREE.BoxGeometry(.46,.58,.04),0x7a4a2a,0,0,0));const cv=ctex(128,160,(c,w,h)=>{c.fillStyle='#bfe3d0';c.fillRect(0,0,w,h);c.fillStyle='#8a4acb';c.beginPath();c.ellipse(64,150,46,40,0,0,7);c.fill();c.fillStyle='#e9b890';c.beginPath();c.arc(64,86,30,0,7);c.fill();c.fillStyle='#f2f2f6';c.beginPath();c.arc(64,52,18,0,7);c.fill();c.beginPath();c.arc(64,66,28,Math.PI,0);c.fill();c.fillStyle='#4a2a6a';c.fillRect(42,82,18,3);c.fillRect(68,82,18,3);c.fillStyle='#14101a';c.beginPath();c.arc(52,88,2.5,0,7);c.arc(76,88,2.5,0,7);c.fill();c.strokeStyle='#c0504a';c.lineWidth=3;c.beginPath();c.arc(64,98,9,.2,2.9);c.stroke();});
+    const pn=new THREE.Mesh(new THREE.PlaneGeometry(.4,.52),new THREE.MeshBasicMaterial({map:cv}));pn.position.z=.025;g.add(pn);g.position.set(1.55,1.78,-3.54);e13reg('vpic',g);}
+  {const g=E13g();g.add(e13m(new THREE.CylinderGeometry(.008,.008,.16,5),0x1f7ab0,0,0,0));E13P.pen=g;g.visible=false;scene.add(g);}
+  E13.penOn=C=>holdIn(E13P.pen,C,1,{oy:.03,oz:.05});E13.penOff=()=>{holdOut(E13P.pen);E13P.pen.visible=false;};
+  const _r=E13.reset;E13.reset=function(){_r();E13.bunOff();E13.penOff();[DU,NE,ZE,MA,VE,VO].forEach(C=>E13.hphOff(C));};
+};
+/* palco de um capítulo: a MESMA cozinha, a mãe no fogão, o Dudu na idade pedida */
+function stageC(o){o=o||{};const age=o.age||30;
+  NARR.clear();CASA.setMode('day');ST();useSet('casa');E13.mount();E13.mount2();E13.mount3();E13.mount4();E13.reset();E13.era(o.era||0,age);CASA.steam(o.steam!==false);CASA.fridge(0);
+  E13.age(DU,age);E13.babyOff(DU);E13.spoonOff();HUD2.age(age,{snap:true});HUD2.pac(o.pac||100);HUD2.show(o.hud!==false);
+  show(DU);place(DU,DX,DZ,0);faceTo(DU,NX+.4,NZ);setAct(DU,'idle');DU.S.look=null;
+  show(NE);place(NE,NX,NZ,0);faceTo(NE,NX,-6);setAct(NE,'knead');NE.S.look=null;
+  if(o.chin!==false)E13.chinAt(...(o.chin||[1.45,-0.35,.4]));window.shake=0;}
+
 const WIDE=o=>cut(Object.assign({at:[-.35,1.18,-1.9],d:4.0,dv:4.7,az:14,el:4,fov:36},o||{}));
 async function T13(){
   stageE13();
