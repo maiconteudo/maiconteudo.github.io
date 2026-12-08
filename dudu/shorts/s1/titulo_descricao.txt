@@ -1,0 +1,25 @@
+SHORT 1 · "TROCO EM BALA" (mercado · ~35 s · 60 fps · vertical) — textos prontos para colar
+
+=== TÍTULO (escolha 1; todos ≤100 e com o gancho nos primeiros 40) ===
+A) Mercado: "sem troco, pode ser bala?" 🍬 (o troco do ano todo)   <- principal
+B) Troco em BALA: 15 balas e nenhum real 🍬😭
+C) "Sem troco. Pode ser bala?" Fiz 5 compras… 🍬
+
+=== DESCRIÇÃO ===
+"Deu nove e noventa." Dudu paga com R$ 10 e recebe… uma bala. 🍬
+A mãe mandou cinco compras. Cinco compras = cinco trocos = 15 balas. Isso já é poupança? 😅
+Spoiler: no fim, o caixa também tem troco… de bala.
+
+👇 Qual foi o troco mais estranho que já te deram? Comenta aí!
+
+Dudu é uma série de animação 3D de humor sobre o dia a dia — todo dia tem uma situação comum que você reconhece.
+
+#shorts #humor #mercado #animação #dudu
+
+=== COMENTÁRIO FIXADO ===
+Qual foi o troco mais estranho que já te deram? 🍬👇 (bala, chiclete, "fica devendo"…) Comenta aí!
+
+=== NOTAS DE PRODUÇÃO ===
+- Short nativo (não é corte do longo): ~34 s, gancho "Deu nove e noventa" nos 2 primeiros segundos, HUD BALAS DE TROCO 1→15, virada (balas não são dinheiro) e loop (o caixa devolve troco em bala).
+- Vídeo: 1080×1920, 60 fps, thumb base sem texto nos 0,8 s iniciais (trocar pela final com tools/paste_thumb.sh).
+- Números são piada/dramatização; nenhuma marca real.

@@ -1,0 +1,24 @@
+SHORT 3 · "O CLIENTE QUE NÃO ATENDE" (portão do Tales · ~34 s · 60 fps · vertical) — textos prontos para colar
+
+=== TÍTULO (escolha 1; todos ≤100 e com o gancho nos primeiros 40) ===
+A) Motoboy na sua porta, você olhando o mapa 📍🏍️   <- principal
+B) "O motoboy está longe" (ele estava do meu lado) 😭🏍️
+C) App: 3 minutos. Realidade: 6. Gorjeta: zero 🏍️
+
+=== DESCRIÇÃO ===
+"Moço, tô na sua porta!" — "Calma… o mapa diz que ele tá longe." 📍
+Cinco ligações, zero olhadas pra cima. O motoboy esperou seis minutos ao lado do cliente… que só olhava o mapa. 🏍️😅
+E no fim: novo pedido do mesmo cliente. Spoiler: ele já está olhando o mapa de novo.
+
+👇 Já esperou o motoboy olhando o mapa… com ele na sua frente? Comenta aí!
+
+Dudu é uma série de animação 3D de humor sobre o dia a dia — todo dia tem uma situação comum que você reconhece.
+
+#shorts #humor #motoboy #entregador #animação #dudu
+
+=== COMENTÁRIO FIXADO ===
+Já esperou o motoboy olhando o mapa… com ele na sua frente? 📍🏍️👇 Comenta aí (e marca aquele amigo que faz isso)!
+
+=== NOTAS DE PRODUÇÃO ===
+- Short nativo (~34 s): gancho "Moço, tô na sua porta!" nos 2 primeiros segundos, HUD LIGAÇÕES ×1→×5, virada ("Você já tá aí?!" → OLHOU PRA CIMA ×0→×1; "Há seis minutos."), recibo APP × REALIDADE × GORJETA e loop (novo pedido do mesmo cliente → LIGAÇÕES ×1 de novo).
+- Vídeo 1080×1920, 60 fps, thumb base sem texto nos 0,8 s iniciais (trocar pela final com tools/paste_thumb.sh). Cenário = rua/portão do Ep.9 (de dia). Nenhuma marca real; números são piada/dramatização.

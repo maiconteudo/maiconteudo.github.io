@@ -1,0 +1,7 @@
+# Dudu: áudio pesado/regerável nunca vai para o git (as takes finais ficam em dudu/epN/trim.tar.gz)
+dudu/**/audio/
+dudu/**/audio_old/
+dudu/**/trim/
+# saídas de render
+dudu/**/out/
+dudu/**/r_*/

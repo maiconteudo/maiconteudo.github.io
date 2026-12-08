@@ -1,0 +1,11 @@
+#!/bin/bash
+# Teste do Ep.11 (abertura S0, vertical 60 fps, SEM thumb): quadros r_teste/all/f_*.jpg + ep11_teste_audio.wav -> out/ep11_teste.mp4
+# Corta os 25 quadros em branco do início (vídeo E áudio). AGAIN (dB) compensa o pico do AAC.
+cd "$(dirname "$0")"; mkdir -p out
+FPS=60; SK=25; SKT=$(python3 -c "print($SK/$FPS)"); AGAIN=${AGAIN:--0.4}
+n=$(ls r_teste/all | grep -c '^f_.*\.jpg$'); D=$(python3 -c "print(round(($n-$SK)/$FPS,4))")
+echo "frames $n -> ${D}s"
+nice -n 10 ffmpeg -hide_banner -loglevel error -y -framerate $FPS -start_number $SK -i r_teste/all/f_%05d.jpg \
+  -ss $SKT -i ep11_teste_audio.wav -map 0:v -map 1:a -t $D \
+  -vf "scale=1080:1920:flags=lanczos,setsar=1" -c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p -r $FPS \
+  -af "volume=${AGAIN}dB" -c:a aac -b:a 192k -ar 44100 -movflags +faststart out/ep11_teste.mp4 && echo OK
