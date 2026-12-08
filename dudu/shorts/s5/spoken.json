@@ -1,0 +1,74 @@
+[
+{
+"id": "s5_01",
+"role": "D",
+"voice": "71UaF1rBHO8vXlliAqQg",
+"text": "Tia, qual é a senha do wi-fi?"
+},
+{
+"id": "s5_02",
+"role": "N",
+"voice": "pTvaBhRPJxXaOQkalYkj",
+"text": "Fácil! Nome do cachorro, uma maiúscula no meio, o ano que ele nasceu e um ponto final."
+},
+{
+"id": "s5_03",
+"role": "R",
+"voice": "5zhPEr1JjXte8KOSGXI1",
+"text": "Fácil. Só falta um dicionário, um cartório e o cachorro."
+},
+{
+"id": "s5_04",
+"role": "D",
+"voice": "71UaF1rBHO8vXlliAqQg",
+"text": "Tia… a senha não entrou."
+},
+{
+"id": "s5_05",
+"role": "N",
+"voice": "pTvaBhRPJxXaOQkalYkj",
+"text": "Tenta de novo, meu filho. Com carinho."
+},
+{
+"id": "s5_06",
+"role": "R",
+"voice": "5zhPEr1JjXte8KOSGXI1",
+"text": "Tentativa nove. Agora o wi-fi também tá com raiva."
+},
+{
+"id": "s5_07",
+"role": "D",
+"voice": "71UaF1rBHO8vXlliAqQg",
+"text": "Achei! Tá no adesivo do roteador!"
+},
+{
+"id": "s5_08",
+"role": "N",
+"voice": "pTvaBhRPJxXaOQkalYkj",
+"text": "Ah, essa é a de ontem."
+},
+{
+"id": "s5_09",
+"role": "R",
+"voice": "5zhPEr1JjXte8KOSGXI1",
+"text": "A senha de hoje só a tia sabe. E ela esqueceu."
+},
+{
+"id": "s5_10",
+"role": "N",
+"voice": "pTvaBhRPJxXaOQkalYkj",
+"text": "Agora liga a TV nesse wi-fi."
+},
+{
+"id": "s5_11",
+"role": "D",
+"voice": "71UaF1rBHO8vXlliAqQg",
+"text": "Tia… socorro."
+},
+{
+"id": "s5_12",
+"role": "R",
+"voice": "5zhPEr1JjXte8KOSGXI1",
+"text": "Comenta aí: qual a senha de wi-fi mais difícil que você já ouviu?"
+}
+]
