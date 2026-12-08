@@ -9,6 +9,7 @@ EP=${1:?uso: sync.sh epN [WS]}; mkdir -p "${2:-ws}"; W="$(cd "${2:-ws}" && pwd)"
 cp -r "$R/engine/"* "$W/"
 # FAMILY (opcional): lista de pastas de episódios cujos arquivos (cenários/props/cabeça) o Short reaproveita; os arquivos do próprio Short sobrescrevem
 [ -f "$R/$EP/FAMILY" ] && for F in $(cat "$R/$EP/FAMILY"); do cp -r "$R/$F/"* "$W/" 2>/dev/null || true; done
+case "$EP" in shorts/*) cp -r "$R/shorts/common/"* "$W/" 2>/dev/null || true;; esac   # arquivos comuns dos Shorts (acts_extra.js)
 cp "$R/$EP/"* "$W/" 2>/dev/null || true
 [ -d "$R/$EP/trim" ] && cp -r "$R/$EP/trim" "$W/"
 { [ -f "$W/trim.tar.gz" ] && [ ! -d "$W/trim" ]; } && (cd "$W" && tar -xzf trim.tar.gz) || true

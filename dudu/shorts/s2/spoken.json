@@ -1,0 +1,68 @@
+[
+{
+"id": "s2_01",
+"role": "D",
+"voice": "71UaF1rBHO8vXlliAqQg",
+"text": "Mãe, cadê a manteiga?"
+},
+{
+"id": "s2_02",
+"role": "N",
+"voice": "pTvaBhRPJxXaOQkalYkj",
+"text": "Na geladeira."
+},
+{
+"id": "s2_03",
+"role": "D",
+"voice": "71UaF1rBHO8vXlliAqQg",
+"text": "NÃO TÁ!"
+},
+{
+"id": "s2_04",
+"role": "R",
+"voice": "5zhPEr1JjXte8KOSGXI1",
+"text": "Sete olhadas. A manteiga está a doze centímetros do nariz dele."
+},
+{
+"id": "s2_05",
+"role": "D",
+"voice": "71UaF1rBHO8vXlliAqQg",
+"text": "Não tem manteiga nessa casa!"
+},
+{
+"id": "s2_06",
+"role": "N",
+"voice": "pTvaBhRPJxXaOQkalYkj",
+"text": "Tá aqui."
+},
+{
+"id": "s2_07",
+"role": "R",
+"voice": "5zhPEr1JjXte8KOSGXI1",
+"text": "Superpoder de mãe: nível um."
+},
+{
+"id": "s2_08",
+"role": "N",
+"voice": "pTvaBhRPJxXaOQkalYkj",
+"text": "E o meu chinelo?"
+},
+{
+"id": "s2_09",
+"role": "D",
+"voice": "71UaF1rBHO8vXlliAqQg",
+"text": "Na… geladeira?"
+},
+{
+"id": "s2_10",
+"role": "R",
+"voice": "5zhPEr1JjXte8KOSGXI1",
+"text": "Ninguém pergunta por quê."
+},
+{
+"id": "s2_11",
+"role": "R",
+"voice": "5zhPEr1JjXte8KOSGXI1",
+"text": "Comenta aí: o que a sua mãe acha em um segundo e você nunca acha?"
+}
+]

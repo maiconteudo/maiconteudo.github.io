@@ -1,0 +1,24 @@
+SHORT 2 · "A MÃE ACHA TUDO" (cozinha · ~27 s · 60 fps · vertical) — textos prontos para colar
+
+=== TÍTULO (escolha 1; todos ≤100 e com o gancho nos primeiros 40) ===
+A) Mãe: "tá na geladeira" (eu olhei 7 vezes) 🧈😭   <- principal
+B) A manteiga estava a 12 cm do meu nariz 🧈😭
+C) Mãe acha em 1 segundo o que eu procuro há 7 olhadas 😂
+
+=== DESCRIÇÃO ===
+"Mãe, cadê a manteiga?" — "Na geladeira." — "NÃO TÁ!" 🧈
+Sete olhadas depois, a mãe chega, nem olha direito e tira em meio segundo. E quando ela pergunta pelo chinelo… adivinha onde estava. 🩴😅
+Todo mundo tem um superpoder de mãe: achar o que a gente já olhou 7 vezes.
+
+👇 O que a sua mãe acha em 1 segundo e você nunca acha? Comenta aí!
+
+Dudu é uma série de animação 3D de humor sobre o dia a dia — todo dia tem uma situação comum que você reconhece.
+
+#shorts #humor #mãe #animação #dudu
+
+=== COMENTÁRIO FIXADO ===
+O que a sua mãe acha em 1 segundo e você nunca acha? 🧈🩴👇 Comenta aí e marca a sua mãe!
+
+=== NOTAS DE PRODUÇÃO ===
+- Short nativo (~27 s): gancho "Mãe, cadê a manteiga?" nos 2 primeiros segundos, HUD OLHOU NA GELADEIRA ×1→7, virada (a mãe tira sem olhar → HUD OLHADAS DA MÃE ×0) e loop (o chinelo na geladeira).
+- Vídeo 1080×1920, 60 fps, thumb base sem texto nos 0,8 s iniciais (trocar pela final com tools/paste_thumb.sh). Cenário = cozinha do Ep.11 sem as decorações de Natal. Nenhuma marca real.

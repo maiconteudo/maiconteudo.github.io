@@ -1,0 +1,74 @@
+[
+{
+"id": "s3_01",
+"role": "D",
+"voice": "71UaF1rBHO8vXlliAqQg",
+"text": "Moço, tô na sua porta!"
+},
+{
+"id": "s3_02",
+"role": "T",
+"voice": "bwyQncWHVMGxXBkYZndk",
+"text": "Calma… o mapa diz que ele tá longe."
+},
+{
+"id": "s3_03",
+"role": "R",
+"voice": "5zhPEr1JjXte8KOSGXI1",
+"text": "O mapa não tem janela."
+},
+{
+"id": "s3_04",
+"role": "D",
+"voice": "71UaF1rBHO8vXlliAqQg",
+"text": "Tô aqui! Na sua frente!"
+},
+{
+"id": "s3_05",
+"role": "E",
+"voice": "t5q52frgoPLFcGZPyr7A",
+"text": "Motoboy a oitocentos metros. Chegada em três minutos."
+},
+{
+"id": "s3_06",
+"role": "R",
+"voice": "5zhPEr1JjXte8KOSGXI1",
+"text": "Cinco ligações. Zero olhadas pra cima."
+},
+{
+"id": "s3_07",
+"role": "T",
+"voice": "bwyQncWHVMGxXBkYZndk",
+"text": "Você já tá aí?!"
+},
+{
+"id": "s3_08",
+"role": "D",
+"voice": "71UaF1rBHO8vXlliAqQg",
+"text": "Há seis minutos."
+},
+{
+"id": "s3_09",
+"role": "R",
+"voice": "5zhPEr1JjXte8KOSGXI1",
+"text": "App: três minutos. Realidade: seis. Gorjeta: zero."
+},
+{
+"id": "s3_10",
+"role": "E",
+"voice": "t5q52frgoPLFcGZPyr7A",
+"text": "Novo pedido do mesmo cliente."
+},
+{
+"id": "s3_11",
+"role": "D",
+"voice": "71UaF1rBHO8vXlliAqQg",
+"text": "De novo?"
+},
+{
+"id": "s3_12",
+"role": "R",
+"voice": "5zhPEr1JjXte8KOSGXI1",
+"text": "Comenta aí: já esperou o motoboy olhando o mapa, com ele na sua frente?"
+}
+]
