@@ -32,7 +32,7 @@ async function C3(){
   setAct(DU,'idle');faceTo(DU,1.5,-.9);E13.cupSet(0);E13P.cup.visible=false;HUD2.age(538,{dur:3});E13.age(DU,538);
   TW({az:0,at:[.6,1.2,-1.6]});const r4=nar('c3_04');E13.hearts(VE,5);await W(1.8);E13.cnt(0,37.5,{label:'ANOS DE NAMORO',dur:2.2,y:'27%',fmt:v=>v.toFixed(1).replace('.',','),col:'#ff6fa0'});E13.pages(10,{dur:2,x0:-2,xw:5});await r4;
   /* 5 · "Você vai me pedir em casamento?" / "Calma… tô pensando." */
-  CU(VE,{h:1.3,d:2.1,dv:2.5,az:-16,face:false});VE.S.look=DU;setAct(VE,'hold',{hold:'proud'});
+  CU(VE,{h:1.3,d:2.1,dv:2.5,az:-16,face:false});faceTo(VE,VE.S.x-1.0,VE.S.z+4);VE.S.look=DU;setAct(VE,'hold',{hold:'proud'});
   await say(VE,'c3_05');
   CU(DU,{h:1.2,d:2.0,dv:2.4,az:14,face:false});DU.S.look=null;faceTo(DU,DX+1.0,DZ+3);setAct(DU,'think');
   const d6=say(DU,'c3_06');LIFE.gesture(DU,'tilt',1.2);await d6;
@@ -43,7 +43,7 @@ async function C3(){
   /* 7 · casamento: véu, buquê, gravata-borboleta */
   NARR.ghost(.35);E13.tieOff(DU);E13.bow(DU,0xe5533d);E13.veilOn(VE);E13.bqOn(VE);setAct(VE,'hold',{hold:'proud'});calm(DU);faceTo(DU,1.5,-.9);faceTo(VE,-.3,-1.3);
   TW({az:-4,at:[.6,1.25,-1.6],dv:5.2});HUD2.age(580,{dur:.3});E13.age(DU,580);
-  CU(VE,{h:1.25,d:2.1,dv:2.5,az:-14,face:false});E13.hearts(VE,7);
+  CU(VE,{h:1.25,d:2.1,dv:2.5,az:-14,face:false});faceTo(VE,VE.S.x-1.0,VE.S.z+4);E13.hearts(VE,7);
   const v8=say(VE,'c3_08');LIFE.gesture(VE,'chest',1.2);await v8;
   CU(DU,{h:1.2,d:2.0,dv:2.4,az:14,face:false});DU.S.look='cam';setAct(DU,'hold',{hold:'shock'});
   const d9=say(DU,'c3_09');await W(1.4);NARR.tag('EM ALGUM MOMENTO…',{C:DU,head:true,dur:1.8});await d9;

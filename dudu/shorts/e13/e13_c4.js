@@ -44,7 +44,7 @@ async function C4(){
   await W(.7);E13.detAlarm(true);sfx('siren',.7);window.shake=3;await W(.8);
   go({at:[1.3,1.2,-1.9],d:4.4,dv:5.4,az:-4,el:-2,fov:38,k:[1.5,1.5]});E13P.rain.visible=true;E13.umbOn(DU);setAct(DU,'offer');anim(1.0,u=>{E13.flameK=1-u;},x=>x);sfx('rain',.6);sfx('splash',.4);await r10;
   /* 8 · "Mãe… eu vou sair de casa." / "Já?! Tava tão bom." */
-  E13.detAlarm(false);E13P.rain.visible=false;E13.umbOff();E13.bagOn(DU);setAct(DU,'idle');
+  E13.detAlarm(false);E13P.det.visible=false;E13P.rain.visible=false;E13.umbOff();E13.bagOn(DU);setAct(DU,'idle');
   CU(DU,{h:1.2,d:2.1,dv:2.5,az:14,face:false});faceTo(DU,DX+1.0,DZ+4);DU.S.look='cam';
   const d11=say(DU,'c4_11');LIFE.gesture(DU,'chest',1.0);await d11;
   CU(NE,{h:1.28,d:2.2,dv:2.6,az:12,face:false});NElook(DU);setAct(NE,'hold',{hold:'shock'});E13.recoil(NE,1.0);

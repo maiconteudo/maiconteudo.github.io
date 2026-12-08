@@ -49,3 +49,13 @@ async function EP(){
   const r3=nar('ep_03');await W(1.4);NARR.sign({title:'PRÓXIMO VÍDEO',label:'E SE NINGUÉM PRECISASSE DORMIR?',note:'se inscreve e ativa o sininho',y:'16%',dur:9});
   await W(1.8);setAct(DU,'hold',{hold:'proud'});await r3;await W(6.5);
 }
+
+/* base de THUMB (sem HUD/legendas): Dudu de 1.000 anos chocado + a mãe + o bolo de mil velas · uso: thumb13.js (?part=TH) */
+async function THUMB(){
+  NARR.ghost(.01);stageC({age:1000,era:0,hud:false,chin:[-.6,-.4,.6]});E13.age(DU,1000);
+  E13P.cake.visible=true;E13.flameK=1;
+  place(DU,1.2,-.45,0);faceTo(DU,1.9,2.5);DU.S.look='cam';setAct(DU,'hold',{hold:'shock'});
+  place(NE,2.7,-.5,0);faceTo(NE,2.2,2.5);NE.S.look='cam';setAct(NE,'hold',{hold:'angry'});
+  cut({at:[1.95,1.05,-.8],d:3.2,dv:3.4,az:0,el:3,fov:38});
+  await W(4);
+}
