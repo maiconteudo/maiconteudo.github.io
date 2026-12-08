@@ -11,13 +11,16 @@ const {chromium}=require('playwright');const fs=require('fs');
  await p.addScriptTag({path:process.env.PLATE});
  await p.evaluate(async(opt)=>{
   const P=window.PLATE;
+  if(P.foot){opt.fx=P.foot.fx;opt.fy=P.foot.fy;opt.dFoot=P.foot.dFoot;opt.zFoot=P.foot.zFoot;if(P.foot.far)opt.far=P.foot.far;opt.pad=P.foot.pad||0;if(P.foot.hemi)opt.hemi[0]=P.foot.hemi[0];if(P.foot.key)opt.key[0]=P.foot.key[0];}  // plate_prep.py grava o ponto do chão e as cores de luz
   hideAll();for(const k in SETS)SETS[k].group.visible=false;scene.fog=null;scene.background=null;renderer.setClearColor(0x000000,1);
   CHARS.forEach(c=>c.root.visible=false);DU.root.visible=true;DU.hvInit=false;if(DU.blob)DU.blob.visible=false;
   {const chain=[];for(let q=DU.root;q&&q!==scene;q=q.parent)chain.push(q);let par=scene;for(let i=chain.length-1;i>=0;i--){par.children.forEach(o=>{if(o!==chain[i]&&!o.isLight)o.visible=false;});chain[i].visible=true;par=chain[i];}}
   const loadTex=u=>new Promise((res,rej)=>new THREE.TextureLoader().load(u,res,undefined,rej));
   const [tc,td,tb]=await Promise.all([loadTex(P.img),loadTex(P.depth),loadTex(P.bg)]);
   [tc,td,tb].forEach(t=>{t.minFilter=THREE.LinearFilter;t.magFilter=THREE.LinearFilter;t.generateMipmaps=false;});
-  const asp=P.w/P.h,th=Math.tan(opt.hfov*Math.PI/180/2),far=opt.far;
+  const asp=P.w/P.h,th0=Math.tan(opt.hfov*Math.PI/180/2),th=th0*(1+2*opt.pad),far=opt.far;  // th0 = campo da imagem original; th = com a margem
+  DU.root.scale.setScalar(opt.dus);  // padrão: Dudu com 1,70 m (rig bruto ≈ 1,95 m)
+  const ZM=opt.zoom;
   const dF=opt.dFoot,near=1/(1/far+(1/opt.zFoot-1/far)/dF);
   const zOf=d=>1/(1/far+d*(1/near-1/far));
   const unp=(px,py,d)=>{const z=zOf(d),nx=2*px/P.w-1,ny=1-2*py/P.h;return new THREE.Vector3(nx*th*z,ny*th/asp*z,-z);};
@@ -44,6 +47,8 @@ const {chromium}=require('playwright');const fs=require('fs');
   const cv=document.createElement('canvas');cv.width=cv.height=128;const cx=cv.getContext('2d');const gr=cx.createRadialGradient(64,64,4,64,64,62);gr.addColorStop(0,'rgba(0,0,0,.55)');gr.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=gr;cx.fillRect(0,0,128,128);
   const sh=new THREE.Mesh(new THREE.PlaneBufferGeometry(1.5,1.5),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4}));
   sh.rotation.x=-Math.PI/2;sh.position.set(0,.03,.05);scene.add(sh);
+  if(P.foot&&P.foot.shadow){const [sx,sz,sl]=P.foot.shadow;const s2=new THREE.Mesh(new THREE.PlaneBufferGeometry(1.2,1.2),new THREE.MeshBasicMaterial({map:sh.material.map,transparent:true,opacity:.62,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3}));
+   s2.rotation.x=-Math.PI/2;s2.rotation.z=-Math.atan2(sz,sx);s2.scale.set(sl,.7,1);s2.position.set(sx*sl*.28,.025,sz*sl*.28);scene.add(s2);}  // sombra projetada alongada na direção da luz do cenário
   /* luz quente de palco no Dudu */
   scene.traverse(o=>{if(o.isHemisphereLight){o.color.set(opt.hemi[0]);o.groundColor.set(opt.hemi[1]);o.intensity=opt.hemi[2];}if(o.isDirectionalLight){o.color.set(opt.key[0]);o.intensity=opt.key[1];}});
   console.log('LOG near='+near.toFixed(2)+' F='+F.toArray().map(v=>v.toFixed(2))+' lights='+[...(()=>{const a=[];scene.traverse(o=>{if(o.isLight)a.push(o.type+':'+o.intensity)});return a})()]);
@@ -51,13 +56,13 @@ const {chromium}=require('playwright');const fs=require('fs');
   const C0=new THREE.Vector3(-F.x,-F.y,-F.z*-1);C0.set(-F.x,-F.y,-F.z);
   window.CAMSET=(t)=>{
    const e=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;const s=e(Math.min(1,t));
-   const Q=new THREE.Vector3(0,opt.qy,0);const R0=Math.hypot(C0.x-Q.x,C0.z-Q.z);
+   const Q=new THREE.Vector3(0,opt.qy,0);const R0=Math.hypot(C0.x-Q.x,C0.z-Q.z);const Ql=new THREE.Vector3(Q.x,C0.y+(Q.y-C0.y)*opt.pk,Q.z);
    const az0=Math.atan2(C0.x-Q.x,C0.z-Q.z);const az=az0+(opt.az0+(opt.az1-opt.az0)*s)*Math.PI/180;const R=R0-opt.dolly*s;
    const pos=new THREE.Vector3(Q.x+Math.sin(az)*R,C0.y+opt.rise*s,Q.z+Math.cos(az)*R);
-   const qId=new THREE.Quaternion();const m=new THREE.Matrix4().lookAt(pos,Q,new THREE.Vector3(0,1,0));const qLook=new THREE.Quaternion().setFromRotationMatrix(m);
+   const qId=new THREE.Quaternion();const m=new THREE.Matrix4().lookAt(pos,Ql,new THREE.Vector3(0,1,0));const qLook=new THREE.Quaternion().setFromRotationMatrix(m);
    const w=Math.min(1,s*1.6);const q=qId.clone().slerp(qLook,w);
-   camera.position.copy(pos);camera.quaternion.copy(q);camera.fov=2*Math.atan(th/asp)*180/Math.PI;camera.aspect=opt.vert?9/16:asp;camera.updateProjectionMatrix();};
- },{hfov:62,far:16,zFoot:6.6,dFoot:.2275,fx:600,fy:505,thr:+(process.env.THR||.14),cols:240,rows:135,face:0,qy:1.0,az0:0,az1:+(process.env.AZ1||6),dolly:+(process.env.DOLLY||1.4),rise:.1,vert:V,hemi:[0xffcf9e,0x3a2420,.62],key:[0xffc58a,.8]});
+   camera.position.copy(pos);camera.quaternion.copy(q);camera.fov=2*Math.atan(th0*(1+2*opt.pad)/asp/ZM/(1+2*opt.pad))*180/Math.PI;camera.aspect=opt.vert?9/16:asp;camera.updateProjectionMatrix();};
+ },{hfov:62,far:16,zFoot:6.6,dFoot:.2275,fx:600,fy:505,thr:+(process.env.THR||.14),cols:240,rows:135,face:0,qy:1.0,az0:0,az1:+(process.env.AZ1||3.5),dolly:+(process.env.DOLLY||.8),rise:.04,pk:+(process.env.PK||0),vert:V,dus:+(process.env.DUS||.87),zoom:+(process.env.ZOOM||1.04),hemi:[0xffcf9e,0x3a2420,+(process.env.HEMI||.62)],key:[0xffc58a,+(process.env.KEY||.8)]});
  const frames=only||Array.from({length:NF},(_,i)=>i);
  let done=0,last=-1;
  for(const i of frames){
