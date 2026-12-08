@@ -81,3 +81,17 @@ Falas das cenas inalteradas: `ROTEIRO.md` (v2). Todas as cenas mantêm HUD `FALT
 3. **`CHAMADAS DA MÃE`** (7 → 8 → … → atendida no 1º toque), **`NEIDE · idade`** e **caça ao Seu Zé** (5 cenas + "põe o minuto do lado"): ficam?
 4. **3 conselhos** em vez de 5 e a conta **17% → 3%** no lugar do estudo científico: ok?
 5. Vitrine/persiana cortadas (gatilho do carrinho = menino com carrinho no parque): ok? Longo **8:40**: ok?
+
+## 7. Teste da abertura v3.1 (2026-12-08) — medido no motor, vertical 60 fps, sem thumb
+`?short=1&v=1&v3=1` (cenas `PONTE` + `S0B`; vozes novas P1, R01b, R03b, R05 geradas no Speko; N0 gerada e não usada). QA 0 eventos; 42,8 s; −14,3 LUFS.
+| Marco | Tabela v3.1 | **Medido no teste** |
+|---|---|---|
+| 1ª voz (Rafael, ponte) | 0,8 s | 0,83 s |
+| 1ª voz da mãe (viva-voz) | 5,0 s | **8,15 s** |
+| "Hoje é… vinte e quatro?!" | 8,5 s | 11,85 s |
+| Piada principal (D04 termina) | ~16 s | **29,0 s** |
+| Promessa da carta (R03b) | ~20 s | 32,0 s |
+| Aviso do Seu Zé + árvore + manchete | 20–26 s | 36,4–42,3 s |
+| Fim do trecho | ~26 s | **42,8 s** |
+Causas: a fala da ponte dura 6,4 s (a tabela previa 4,2 s com a fala da mãe junto); R01b ocupa 3,7 s; os cartões TRADUÇÃO + comentário ocupam ~2,9 s sem voz; D01 dura 3,4 s por causa das reticências.
+**Cortes propostos (v3.2, ainda não feitos):** (a) ponte ≤ 3 s só visual com a fala curta do Rafael, e a frase completa ("…pijama de rena, falando com um menino que só ele enxerga") passa para DEPOIS da piada, como promessa; (b) tirar R01b do Short (o post-it voando já conta a piada; a frase vai para o longo); (c) cartões TRADUÇÃO/comentário rodando por cima da fala R03b (−2,9 s); (d) D01 encurtada. Meta realista: 1ª voz da mãe ~4 s e piada ~17–19 s.
