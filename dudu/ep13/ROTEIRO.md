@@ -6,7 +6,7 @@
 ## A "gramática" do vídeo (vale para TODOS os capítulos)
 | Elemento | Como aparece |
 |---|---|
-| **Timecard forte** | abre cada capítulo: manchete serifada `TERÇA · 19h02` + sub `COZINHA DA MÃE · ANO 2026 · IDADE 30` (carimbo + whoosh) |
+| **Timecard forte** | abre cada capítulo: manchete serifada `TERÇA · 17h02` + sub `COZINHA DA MÃE · ANO 2026 · IDADE 30` (carimbo + whoosh) |
 | **2 medidores simultâneos** (topo, lado a lado) | **IDADE** (sobe a cada salto, com o ANO embaixo) + **PACIÊNCIA DA MÃE** (fica em 100% o vídeo todo: a pergunta é "vai cair?"; no máx. 99% na adolescência). Cap.2 troca por **DÍVIDA** (R$ sobe) + **FALTAM P/ APOSENTAR** (anos, desce); Cap.3: **NATAIS** (sobe) + **LOUÇA SUJA** (sobe) |
 | **Balões na cor do personagem** | Dudu azul-gelo · Neide rosa · Seu Zé âmbar · Marcão azul-aço · Vera menta; narrador = legenda karaokê branca/dourada (sem balão) |
 | **Profundidade em 3 camadas** | 1º plano (borda da mesa, fruteira, lustre, folhas de calendário voando, vapor) · plano médio (personagens + sombra real no piso) · fundo (janela com a cidade que cresce, fogão, geladeira, poeira na luz) |
@@ -26,7 +26,7 @@
 | 5:55–7:35 | CAP.4 — O MUNDO MUDA, A MÃE NÃO | 750→1000 (2996) | **Short D** (~1:45) |
 | 7:35–8:00 | EPÍLOGO — pergunta + CTA + teaser | 1000 | — |
 
-## PRÓLOGO (0:00–0:50) · TERÇA 19h02 · idade 30 · cozinha de dia   ⟵ **É O TESTE QUE ESTÁ SENDO RENDERIZADO**
+## PRÓLOGO (0:00–0:50) · TERÇA 17h02 · idade 30 · cozinha de dia   ⟵ **É O TESTE QUE ESTÁ SENDO RENDERIZADO**
 1. [plano por cima do ombro do Dudu: ele (1º plano, celular) · a mãe cozinhando (fundo)] timecard. **N:** "Filho, quando você vai sair de casa?"
 2. [close do Dudu] **D:** "Mãe, eu tenho *trinta anos!*"
 3. [close da mãe, só a cabeça vira] **N:** "Faz trinta anos que eu *pergunto.*"
