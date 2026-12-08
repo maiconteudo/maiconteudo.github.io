@@ -56,7 +56,7 @@ A single three-seat fabric sofa in warm terracotta color, a crocheted blanket dr
 
 **A04 · poltrona**
 ```
-A single single fabric armchair in warm mustard color with a small crocheted lace doily on the backrest, short wooden feet, lived-in, isolated on a pure flat white background (#FFFFFF), centered and fully visible with a white margin around it, nothing cropped. Straight front view, at eye level, minimal perspective distortion. Photorealistic with real materials, soft even warm studio lighting, no cast shadow, no reflection, no floor, no other objects, no people, no text, no letters, no logos, no brands, no watermark. Aspect ratio 1:1.
+A single single-seat fabric armchair in warm mustard color with a small crocheted lace doily on the backrest, short wooden feet, lived-in, isolated on a pure flat white background (#FFFFFF), centered and fully visible with a white margin around it, nothing cropped. Straight front view, at eye level, minimal perspective distortion. Photorealistic with real materials, soft even warm studio lighting, no cast shadow, no reflection, no floor, no other objects, no people, no text, no letters, no logos, no brands, no watermark. Aspect ratio 1:1.
 ```
 
 **A05 · rack_tv**
@@ -81,12 +81,12 @@ A single round wall clock with a wooden frame and a plain cream face with simple
 
 **A09 · tapete_croche**
 ```
-A single oval crocheted rug 2 m long in warm cream, orange and brown concentric rings, slightly worn edges, isolated on a pure flat white background (#FFFFFF), centered and fully visible with a white margin around it, nothing cropped. Top-down flat view (seen exactly from above), at eye level, minimal perspective distortion. Photorealistic with real materials, soft even warm studio lighting, no cast shadow, no reflection, no floor, no other objects, no people, no text, no letters, no logos, no brands, no watermark. Aspect ratio 1:1.
+A single oval crocheted rug 2 m long in warm cream, orange and brown concentric rings, slightly worn edges, isolated on a pure flat white background (#FFFFFF), centered and fully visible with a white margin around it, nothing cropped. Top-down flat view (seen exactly from above), minimal perspective distortion. Photorealistic with real materials, soft even warm studio lighting, no cast shadow, no reflection, no floor, no other objects, no people, no text, no letters, no logos, no brands, no watermark. Aspect ratio 1:1.
 ```
 
 **A10 · quadros_parede**
 ```
-A single three separate framed wall pictures spaced apart in a row, wooden frames: a painted landscape of a small house on a hill, a bouquet of flowers, an abstract geometric painting; no people, no text, no signature, isolated on a pure flat white background (#FFFFFF), centered and fully visible with a white margin around it, nothing cropped. Straight front view, at eye level, minimal perspective distortion. Photorealistic with real materials, soft even warm studio lighting, no cast shadow, no reflection, no floor, no other objects, no people, no text, no letters, no logos, no brands, no watermark. Aspect ratio 16:9.
+A set of three separate framed wall pictures spaced apart in a row, wooden frames: a painted landscape of a small house on a hill, a bouquet of flowers, an abstract geometric painting; no people, no text, no signature, isolated on a pure flat white background (#FFFFFF), centered and fully visible with a white margin around it, nothing cropped. Straight front view, at eye level, minimal perspective distortion. Photorealistic with real materials, soft even warm studio lighting, no cast shadow, no reflection, no floor, no other objects, no people, no text, no letters, no logos, no brands, no watermark. Aspect ratio 16:9.
 ```
 
 **A11 · caixa_sapato**
@@ -96,12 +96,12 @@ A single old cardboard shoebox with its lid slightly open, worn corners, a rubbe
 
 **A12 · pisca_pisca**
 ```
-A single string of warm gold Christmas fairy lights hanging in a gentle sagging curve, thin dark green wire, bulbs lit warm gold with a small tight glow, isolated on a pure flat white background (#FFFFFF), centered and fully visible with a white margin around it, nothing cropped. Straight front view, at eye level, minimal perspective distortion. Photorealistic with real materials, soft even warm studio lighting, no cast shadow, no reflection, no floor, no other objects, no people, no text, no letters, no logos, no brands, no watermark. Aspect ratio 16:9.
+A string of warm gold Christmas fairy lights hanging in a gentle sagging curve, thin dark green wire, bulbs lit warm gold with a small tight glow, isolated on a pure flat white background (#FFFFFF), centered and fully visible with a white margin around it, nothing cropped. Straight front view, at eye level, minimal perspective distortion. Photorealistic with real materials, soft even warm studio lighting, no cast shadow, no reflection, no floor, no other objects, no people, no text, no letters, no logos, no brands, no watermark. Aspect ratio 16:9.
 ```
 
 **A13 · presentes**
 ```
-A single pile of five wrapped gift boxes of different sizes, red, kraft-paper and gold wrapping with ribbons and bows, no text, isolated on a pure flat white background (#FFFFFF), centered and fully visible with a white margin around it, nothing cropped. Straight front view, at eye level, minimal perspective distortion. Photorealistic with real materials, soft even warm studio lighting, no cast shadow, no reflection, no floor, no other objects, no people, no text, no letters, no logos, no brands, no watermark. Aspect ratio 1:1.
+A pile of five wrapped gift boxes of different sizes, red, kraft-paper and gold wrapping with ribbons and bows, no text, isolated on a pure flat white background (#FFFFFF), centered and fully visible with a white margin around it, nothing cropped. Straight front view, at eye level, minimal perspective distortion. Photorealistic with real materials, soft even warm studio lighting, no cast shadow, no reflection, no floor, no other objects, no people, no text, no letters, no logos, no brands, no watermark. Aspect ratio 1:1.
 ```
 
 **A14 · meias_natal**
@@ -181,7 +181,7 @@ A single round green bush hedge, dense leaves, about 1 m tall, with a flat-cut b
 
 **B05 · mato_grama_alta**
 ```
-A single tuft of tall grass and small weeds growing in a clump, roots cut flat at the bottom, isolated on a pure flat white background (#FFFFFF), centered and fully visible with a white margin around it, nothing cropped. Straight front view, at eye level, minimal perspective distortion. Photorealistic with real materials, soft even warm studio lighting, no cast shadow, no reflection, no floor, no other objects, no people, no text, no letters, no logos, no brands, no watermark. Aspect ratio 1:1.
+A tuft of tall grass and small weeds growing in a clump, roots cut flat at the bottom, isolated on a pure flat white background (#FFFFFF), centered and fully visible with a white margin around it, nothing cropped. Straight front view, at eye level, minimal perspective distortion. Photorealistic with real materials, soft even warm studio lighting, no cast shadow, no reflection, no floor, no other objects, no people, no text, no letters, no logos, no brands, no watermark. Aspect ratio 1:1.
 ```
 
 **B06 · canteiro_flores**
@@ -253,12 +253,12 @@ A single bakery glass display counter with trays of bread and sweet rolls, no pr
 
 **C02 · panetones**
 ```
-A single two panettone cakes in plain unbranded paper wrappers: one with candied fruit, one with chocolate chips; no text, isolated on a pure flat white background (#FFFFFF), centered and fully visible with a white margin around it, nothing cropped. Three-quarter front view, at eye level, minimal perspective distortion. Photorealistic with real materials, soft even warm studio lighting, no cast shadow, no reflection, no floor, no other objects, no people, no text, no letters, no logos, no brands, no watermark. Aspect ratio 1:1.
+A two panettone cakes in plain unbranded paper wrappers: one with candied fruit, one with chocolate chips; no text, isolated on a pure flat white background (#FFFFFF), centered and fully visible with a white margin around it, nothing cropped. Three-quarter front view, at eye level, minimal perspective distortion. Photorealistic with real materials, soft even warm studio lighting, no cast shadow, no reflection, no floor, no other objects, no people, no text, no letters, no logos, no brands, no watermark. Aspect ratio 1:1.
 ```
 
 **C03 · rabanadas_bandeja**
 ```
-A single tray of rabanadas (Brazilian French toast) dusted with sugar and cinnamon, isolated on a pure flat white background (#FFFFFF), centered and fully visible with a white margin around it, nothing cropped. Three-quarter front view, at eye level, minimal perspective distortion. Photorealistic with real materials, soft even warm studio lighting, no cast shadow, no reflection, no floor, no other objects, no people, no text, no letters, no logos, no brands, no watermark. Aspect ratio 1:1.
+A tray of rabanadas (Brazilian French toast) dusted with sugar and cinnamon, isolated on a pure flat white background (#FFFFFF), centered and fully visible with a white margin around it, nothing cropped. Three-quarter front view, at eye level, minimal perspective distortion. Photorealistic with real materials, soft even warm studio lighting, no cast shadow, no reflection, no floor, no other objects, no people, no text, no letters, no logos, no brands, no watermark. Aspect ratio 1:1.
 ```
 
 **C04 · cesta_paes**
@@ -273,7 +273,7 @@ A single supermarket shelving unit (gondola) filled with generic colored boxes a
 
 **C06 · cartela_pilhas**
 ```
-A single blister card with four AA batteries, plain generic packaging, no brand, no text, isolated on a pure flat white background (#FFFFFF), centered and fully visible with a white margin around it, nothing cropped. Straight front view, at eye level, minimal perspective distortion. Photorealistic with real materials, soft even warm studio lighting, no cast shadow, no reflection, no floor, no other objects, no people, no text, no letters, no logos, no brands, no watermark. Aspect ratio 1:1.
+A blister card with four AA batteries, plain generic packaging, no brand, no text, isolated on a pure flat white background (#FFFFFF), centered and fully visible with a white margin around it, nothing cropped. Straight front view, at eye level, minimal perspective distortion. Photorealistic with real materials, soft even warm studio lighting, no cast shadow, no reflection, no floor, no other objects, no people, no text, no letters, no logos, no brands, no watermark. Aspect ratio 1:1.
 ```
 
 **C07 · carrinho_mercado**
@@ -344,7 +344,7 @@ A single plastic school-hall chair in blue, isolated on a pure flat white backgr
 
 **E03 · cortinas_palco**
 ```
-A single pair of red velvet stage curtains tied open at the sides, floor-length, plain, isolated on a pure flat white background (#FFFFFF), centered and fully visible with a white margin around it, nothing cropped. Straight front view, at eye level, minimal perspective distortion. Photorealistic with real materials, soft even warm studio lighting, no cast shadow, no reflection, no floor, no other objects, no people, no text, no letters, no logos, no brands, no watermark. Aspect ratio 16:9.
+A pair of red velvet stage curtains tied open at the sides, floor-length, plain, isolated on a pure flat white background (#FFFFFF), centered and fully visible with a white margin around it, nothing cropped. Straight front view, at eye level, minimal perspective distortion. Photorealistic with real materials, soft even warm studio lighting, no cast shadow, no reflection, no floor, no other objects, no people, no text, no letters, no logos, no brands, no watermark. Aspect ratio 16:9.
 ```
 
 **E04 · fantasia_papai_noel**
