@@ -1,3 +1,4 @@
+// MODO NODAL (recomendado p/ imagens únicas): NODAL=1 AZ1=3 ZOOM=1.04 ZOOM1=1.16 → a câmera só gira e dá zoom (sem paralaxe, sem buracos). Sem NODAL há órbita com paralaxe (gera rasgos em bordas de grande salto de profundidade).
 // uso: PLATE=/caminho/plate_stage.js FRAMES=0,60,120 OUT=dir node platetest.js
 const {chromium}=require('playwright');const fs=require('fs');
 (async()=>{const OUT=process.env.OUT;const NF=+(process.env.NF||165);const only=process.env.FRAMES?process.env.FRAMES.split(',').map(Number):null;
@@ -59,10 +60,10 @@ const {chromium}=require('playwright');const fs=require('fs');
    const Q=new THREE.Vector3(0,opt.qy,0);const R0=Math.hypot(C0.x-Q.x,C0.z-Q.z);const Ql=new THREE.Vector3(Q.x,C0.y+(Q.y-C0.y)*opt.pk,Q.z);
    const az0=Math.atan2(C0.x-Q.x,C0.z-Q.z);const az=az0+(opt.az0+(opt.az1-opt.az0)*s)*Math.PI/180;const R=R0-opt.dolly*s;
    const pos=new THREE.Vector3(Q.x+Math.sin(az)*R,C0.y+opt.rise*s,Q.z+Math.cos(az)*R);
-   const qId=new THREE.Quaternion();const m=new THREE.Matrix4().lookAt(pos,Ql,new THREE.Vector3(0,1,0));const qLook=new THREE.Quaternion().setFromRotationMatrix(m);
-   const w=Math.min(1,s*1.6);const q=qId.clone().slerp(qLook,w);
-   camera.position.copy(pos);camera.quaternion.copy(q);camera.fov=2*Math.atan(th0*(1+2*opt.pad)/asp/ZM/(1+2*opt.pad))*180/Math.PI;camera.aspect=opt.vert?9/16:asp;camera.updateProjectionMatrix();};
- },{hfov:62,far:16,zFoot:6.6,dFoot:.2275,fx:600,fy:505,thr:+(process.env.THR||.14),cols:240,rows:135,face:0,qy:1.0,az0:0,az1:+(process.env.AZ1||3.5),dolly:+(process.env.DOLLY||.8),rise:.04,pk:+(process.env.PK||0),vert:V,dus:+(process.env.DUS||.87),zoom:+(process.env.ZOOM||1.04),hemi:[0xffcf9e,0x3a2420,+(process.env.HEMI||.62)],key:[0xffc58a,+(process.env.KEY||.8)]});
+   const qId=new THREE.Quaternion();const q=qId.clone().setFromAxisAngle(new THREE.Vector3(0,1,0),(opt.az0+(opt.az1-opt.az0)*s)*Math.PI/180);  // órbita pura: a câmera gira o mesmo ângulo em que se desloca (não re-centraliza no Dudu, o que expunha a borda quando ele está fora do centro)
+   if(opt.nodal)camera.position.copy(C0);else camera.position.copy(pos);
+   const zm=opt.nodal?opt.zoom+(opt.zoom1-opt.zoom)*s:ZM;camera.quaternion.copy(q);camera.fov=2*Math.atan(th0/asp/zm)*180/Math.PI;camera.aspect=opt.vert?9/16:asp;camera.updateProjectionMatrix();};
+ },{hfov:62,far:16,zFoot:6.6,dFoot:.2275,fx:600,fy:505,thr:+(process.env.THR||(process.env.NODAL?100:.14)),cols:240,rows:135,face:0,qy:1.0,az0:0,az1:+(process.env.AZ1||3.5),dolly:+(process.env.DOLLY||.8),rise:.04,pk:+(process.env.PK||0),vert:V,dus:+(process.env.DUS||.87),zoom:+(process.env.ZOOM||1.04),zoom1:+(process.env.ZOOM1||1.04),nodal:+(process.env.NODAL||0),hemi:[0xffcf9e,0x3a2420,+(process.env.HEMI||.62)],key:[0xffc58a,+(process.env.KEY||.8)]});
  const frames=only||Array.from({length:NF},(_,i)=>i);
  let done=0,last=-1;
  for(const i of frames){

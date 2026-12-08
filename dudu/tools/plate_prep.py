@@ -20,7 +20,9 @@ for spec in sys.argv[3:]:
     far=float(parts[4]);hemi=int(parts[5],16) if len(parts)>5 else 0xffcf9e;key=int(parts[6],16) if len(parts)>6 else 0xffc58a;shadow=[float(v) for v in parts[7].split(',')] if len(parts)>7 else None
     im=Image.open(f).convert('RGB');w,h=im.size
     if w*9!=h*16:  # recorta para 16:9, preservando o chão (corta mais o teto)
-        nh=round(w*9/16);ex=h-nh;y0=int(ex*.65);im=im.crop((0,y0,w,y0+nh))
+        nh=round(w*9/16)
+        if nh<=h:ex=h-nh;y0=int(ex*.65);im=im.crop((0,y0,w,y0+nh))
+        else:nw=round(h*16/9);x0=(w-nw)//2;im=im.crop((x0,0,x0+nw,h))  # imagem mais larga que 16:9 (ex.: 1376×768): corta as laterais
     im=im.resize((1600,900),Image.LANCZOS).filter(ImageFilter.UnsharpMask(radius=2,percent=60,threshold=2))
     PAD=.08;pw,ph=int(1600*PAD),int(900*PAD)  # margem de 8% por reflexão, para o giro de câmera não mostrar a borda do plate
     im=Image.fromarray(cv2.copyMakeBorder(np.asarray(im),ph,ph,pw,pw,cv2.BORDER_REFLECT_101))
