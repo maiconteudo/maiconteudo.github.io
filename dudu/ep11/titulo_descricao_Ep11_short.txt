@@ -1,0 +1,29 @@
+EP.11 · SHORT "FALTA MUITO?" (Natal · tela dividida criança × adulto) — textos prontos para colar
+
+=== TÍTULO (escolha 1; todos ≤100 e com o gancho nos primeiros 40) ===
+A) Falta muito pro Natal? 6 anos × 30 anos 🎄⏰        <- principal
+B) Mesmo Natal, mesmo relógio… e só um parece lento 🎄
+C) "Faltam 19 dias" × "faltam 5 horas" 🎄⏰
+
+=== DESCRIÇÃO ===
+Criança: "FALTAM 19 DIAS?!". Adulto: "FALTAM 5 HORAS?!". Mesma cara, motivos opostos. 😅
+O relógio é o mesmo (1,0× — tempo real nos dois lados). O que mudou? Quem olha o relógio.
+
+🎄 6 anos: 11 minutos escrevendo uma cartinha, 4 horas de espera, 47 olhadas no relógio.
+🎄 30 anos: 4 segundos pra mandar 43 mensagens de Feliz Natal, 1 clique pra comprar o presente, 0 olhadas no relógio.
+
+O Natal não passa rápido. A gente é que passa correndo. 💛
+
+👇 Com que idade o Natal ficou "rápido" pra você? Comenta a idade e marca quem ainda olha o relógio!
+
+Dudu é uma série de animação 3D de humor sobre o dia a dia — toda semana tem um dia comum que você reconhece.
+
+#shorts #natal #humor #animação #dudu
+
+=== COMENTÁRIO FIXADO ===
+Com que idade o Natal ficou "rápido" pra você? 👇 Comenta a idade e marca quem ainda olha o relógio 😅🎄
+
+=== NOTAS DE PRODUÇÃO ===
+- Vídeo: out/ep11_short_v4.mp4 (1080×1920, 60 fps, ≈52,7 s; thumb base sem texto nos 0,8 s iniciais — trocar pela final com tools/paste_thumb.sh).
+- Números do vídeo são piada/dramatização (cartinha 11 min, mensagem 4 s, 47 olhadas), sem afirmação científica. Nenhuma marca real.
+- Capítulos: não se aplica (Short). Para o longo (≈8:30, ROTEIRO_v4 §4) os capítulos virão no titulo_descricao_Ep11.txt.

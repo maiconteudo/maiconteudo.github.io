@@ -181,14 +181,15 @@ async function SOFA4(){
   show(KID4);place(KID4,.5,-1.64,0,0);KID4.S.noSep=true;KID4.S.look=[-.4,-.6];setAct(KID4,'sitKid');
   PNL.set('OLHOU O RELÓGIO','0',true,'');
   cut({at:[0,1.0,-1.64],d:3.4,az:0,el:3,fov:34,dv:3.4});flash(.95);
-  await at(MS.K2);say(KID4,'v4_10');KID4.S.look=[-.5,-1.2];
+  await at(MS.K2);say(KID4,'v4_10');capRun('v4_10');KID4.S.look=[-.5,-1.2];
   await at(MS.D2-.6);DU.S.look=[-.3,-3.4];setAct(DU,'sitChat');
-  await at(MS.D2);say(DU,'v4_11');setAct(DU,'sitKidPoint');KID4.S.look=[-.3,-3.4];
+  await at(MS.D2);say(DU,'v4_11');capRun('v4_11');setAct(DU,'sitKidPoint');KID4.S.look=[-.3,-3.4];
   go({at:[0,1.0,-1.64],d:3.1,az:0,el:3,fov:33,k:[3,3],dv:3.1});
   await at(MS.D2+.5);PNL.set('OLHOU O RELÓGIO','1',true,'');sfx('ding',.8);sfx('sting',.5);
-  await at(MS.R6);setAct(DU,'sitChat');
+  await at(MS.R6);capRun('v4_12');setAct(DU,'sitChat');
   go({at:[0,1.0,-1.64],d:3.0,az:0,el:3,fov:32,k:[2,2],dv:3.0});
   await at(MS.R7-.3);CTA4.classList.add('on');DU.S.look=[0,-.6];KID4.S.look=[0,-.6];setAct(DU,'sitChatLaugh');
+  await at(MS.R7);capRun('v4_13');
   await at(MS.END);
 }
 async function SHORT4(){

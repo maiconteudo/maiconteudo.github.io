@@ -212,7 +212,12 @@ def jingle(v):  # guizos/pisca-pisca: cinco "plins" agudos
     for k,f in enumerate((3136,2637,3520,2349,2960)):
         sx=mixs(tn(f,f,.25,'sine',.18,5),tn(f*2.01,f*2.01,.15,'sine',.05,7));i=int(SR*(k*.07+rng.random()*.02));o[i:i+len(sx)]+=sx[:len(o)-i]
     return o*v
-SFX.update(ring=ring,vibe=vibe,jingle=jingle)
+def ring1(v):   # toque curto: UMA rajada de 4 bips (a mãe atende logo em seguida)
+    o=np.zeros(int(SR*.6))
+    for k in range(4):
+        sx=mixs(tn(1318,1318,.07,'sine',.22,2.2),tn(1760,1760,.07,'sine',.12,2.2),tn(2637,2637,.05,'sine',.05,3));i=int(SR*(k*.11));o[i:i+len(sx)]+=sx[:len(o)-i]
+    return lp(o,2)*v
+SFX.update(ring=ring,vibe=vibe,jingle=jingle,ring1=ring1)
 
 SPK={r[0]:r[1] for r in json.load(open('script.json'))}
 def reverb(x):
