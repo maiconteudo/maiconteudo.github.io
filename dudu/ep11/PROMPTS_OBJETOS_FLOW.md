@@ -56,7 +56,7 @@ A single three-seat fabric sofa in warm terracotta color, a crocheted blanket dr
 
 **A04 · poltrona**
 ```
-A single single-seat fabric armchair in warm mustard color with a small crocheted lace doily on the backrest, short wooden feet, lived-in, isolated on a pure flat white background (#FFFFFF), centered and fully visible with a white margin around it, nothing cropped. Straight front view, at eye level, minimal perspective distortion. Photorealistic with real materials, soft even warm studio lighting, no cast shadow, no reflection, no floor, no other objects, no people, no text, no letters, no logos, no brands, no watermark. Aspect ratio 1:1.
+A single fabric armchair in warm mustard color with a small crocheted lace doily on the backrest, short wooden feet, lived-in, isolated on a pure flat white background (#FFFFFF), centered and fully visible with a white margin around it, nothing cropped. Straight front view, at eye level, minimal perspective distortion. Photorealistic with real materials, soft even warm studio lighting, no cast shadow, no reflection, no floor, no other objects, no people, no text, no letters, no logos, no brands, no watermark. Aspect ratio 1:1.
 ```
 
 **A05 · rack_tv**
