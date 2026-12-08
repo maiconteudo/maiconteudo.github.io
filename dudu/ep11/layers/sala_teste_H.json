@@ -1,0 +1,11 @@
+{"objs":[
+ {"f":"/home/user/maiconteudo.github.io/dudu/ref/objetos/png/A09_tapete_topo.png","x":0.2,"z":0.3,"w":1.4,"flat":true,"rot":90},
+ {"f":"/home/user/maiconteudo.github.io/dudu/ref/objetos/png/A01_arvore_natal_v3.png","x":-3.0,"z":-1.45,"h":1.8},
+ {"f":"/home/user/maiconteudo.github.io/dudu/ref/objetos/png/A05_rack_frente.png","x":-1.35,"z":-1.8,"w":1.4},
+ {"f":"/home/user/maiconteudo.github.io/dudu/ref/objetos/png/A06_tv_tubo_3q.png","x":-1.35,"z":-1.77,"w":0.55,"y0":0.4627,"shadow":0},
+ {"f":"/home/user/maiconteudo.github.io/dudu/ref/objetos/png/A03_sofa_frente.png","x":1.85,"z":-1.75,"w":2.0},
+ {"f":"/home/user/maiconteudo.github.io/dudu/ref/objetos/png/A08_relogio_frente.png","x":1.85,"z":-1.99,"w":0.36,"y0":1.65,"shadow":0},
+ {"f":"/home/user/maiconteudo.github.io/dudu/ref/objetos/png/A04_poltrona_frente.png","x":3.25,"z":-1.25,"w":0.88,"rot":-12}
+],
+"wall":{"z":-2.0},"window":{"x":0.15,"y0":0.95,"w":1.5,"h":1.4},"dudu":{"x":0.2,"z":0.4,"face":0},
+"cam":{"x":0.1,"y":1.5,"z":5.9},"qy":1.0,"vfov":33.3,"dolly":0.6,"rise":0.05,"az0":-4,"az1":4}

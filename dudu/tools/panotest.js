@@ -24,7 +24,7 @@ const {chromium}=require('playwright');
   const sph=new THREE.Mesh(g,new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide,depthWrite:false}));sph.frustumCulled=false;sph.renderOrder=-10;scene.add(sph);
   /* Dudu no chão: elevação do pixel do chão → distância */
   const d=HC/Math.tan(-P.elev0*D),y0=P.yaw0*D,x=d*Math.sin(y0),z=-d*Math.cos(y0);
-  DU.root.scale.setScalar(opt.dus);place(DU,x,z,Math.atan2(-x,-z));DU.S.look='cam';
+  DU.o.scale=opt.dus;place(DU,x,z,Math.atan2(-x,-z));DU.S.look='cam';
   ACTS.pt={dur:Infinity,f:(t,Cc)=>{const k=t<1.0?0:Math.min(1,(t-1.0)/.25)*(t>3.2?Math.max(0,1-(t-3.2)/.3):1);
    return Object.assign({},idleF(0,Cc),{side:0,uR:30+90*k+6*Math.sin(t*6)*k,fR:10+150*k+22*Math.sin(t*9)*k,uL:-26,fL:-8,mouth:k>.2?'grin':'smile',by:-4*k,htilt:6*k,lean:-3*k});}};
   setAct(DU,'pt');

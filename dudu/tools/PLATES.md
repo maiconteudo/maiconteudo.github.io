@@ -16,7 +16,7 @@ Teste feito com o palco da escola (imagem do Flow): câmera com push-in e giro d
 - O Dudu 3D é branco e com contorno: casar luz (hemi/dir quentes), sombra de contato, grão e vinheta no ffmpeg (`noise=alls=4:allf=t,vignette=PI/5`).
 
 ## Padrão de escala e anti-anomalias (2026-12-08, 2º teste com cenários remasterizados pelo Maicon)
-**Padrão: o Dudu tem 1,70 m de altura** (o rig bruto mede ≈1,95 m com óculos na cabeça; `platetest.js` aplica `dus=.87`) **e cada plate é calibrado em metros** com objetos de referência de altura conhecida, nunca "a olho":
+**Padrão: o Dudu tem 1,70 m de altura** (o rig bruto mede ≈1,95 m com óculos na cabeça; `platetest.js` aplica `dus=.87` via `DU.o.scale` — NÃO via `root.scale`, que o motor reescreve a cada quadro; antes de 2026-12-08 o Dudu saía com ≈1,94 m) **e cada plate é calibrado em metros** com objetos de referência de altura conhecida, nunca "a olho":
 - referências: porta 2,05 m · carro 1,45 m · balcão 0,95 m · mesa 0,75 m · assento de banco 0,45 m;
 - `python3 -I plate_scale.py PASTA nome far foot=fx,fy ref=px,py,h_px,Hm …` → `zFoot` (distância do Dudu à câmera; f = 800/tan 31° = 1331 px no plate 1600×900). Conferir pelo plano do chão: `z ∝ 1/(y − y_horizonte)` (cidade: depth-ratio 9,35 m × chão 8,9 m ✓; escritório: porta 7,3 m e mesas 16,6 m dão o mesmo horizonte, y≈345 ✓);
 - onde o Dudu pisa define o tamanho (física, não opinião): resultado **rua/cruzamento ≈ 30% da altura do quadro, parque ≈ 45%, interiores ≈ 50%**. A rua antiga (zFoot 5,5 m, 53% do quadro) estava grande demais: o ponto certo é ≈ 8,4 m.
@@ -29,3 +29,7 @@ Anomalias corrigidas e como: (1) faixa preta/cinza na borda ao girar → margem 
 - **Mas têm menos pixels por grau:** panorâmica 1584 px/180° ≈ 8,8 px/° (vista de 60° ≈ 530 px, ampliada 2,4× para 1280); a única de 1376 px cobre ~65° ≈ 21 px/°. Para igualar, pedir panorâmicas de **≥ 4000 px** (ou ampliar no Flow/ChatGPT). `onibus_pano` (360° em 1584 px = 4,4 px/°) fica mole demais.
 - **Imagem única = nítida, mas câmera quase parada.** Órbita com paralaxe (±3°) rasga bordas de grande salto de profundidade (janela/porta/toldo, beiral do ponto de ônibus), mesmo com filtro guiado. **Modo recomendado para únicas: `NODAL=1`** (a câmera só gira ±3° e dá zoom 1,04→1,14; `THR` vira 100 = sem descarte, então o quadro 0 é idêntico à imagem). A órbita pura (sem re-centralizar no Dudu) ficou como opção sem `NODAL`.
 - **Marcas:** `mercado_corredor`/`mercado_pano_*` mostram caixas de cereal com nome de marca → regerar com "generic unbranded packaging, no text".
+
+
+## Cenário em camadas (`layertest.js`)
+Alternativa a plates com profundidade: parede + piso (procedurais ou imagens) + objetos PNG recortados em pé (cartazes, tamanho real em metros, sombra de contato) + Dudu 3D. A câmera orbita em torno do Dudu e a paralaxe entre as camadas é real (sem rasgos). `SCENE=cena.json OUT=dir NF=150 [VERT=1] node layertest.js` de dentro do workspace do episódio; cena de exemplo em `ep11/layers/`. Objetos de vista frontal aguentam ±5° de órbita; para girar mais, usar as vistas 3q/costas ou 3D. Limite atual: sem a sala vazia real (W01) a parede/piso procedurais destoam dos objetos fotográficos.

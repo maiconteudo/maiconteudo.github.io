@@ -20,7 +20,7 @@ const {chromium}=require('playwright');const fs=require('fs');
   const [tc,td,tb]=await Promise.all([loadTex(P.img),loadTex(P.depth),loadTex(P.bg)]);
   [tc,td,tb].forEach(t=>{t.minFilter=THREE.LinearFilter;t.magFilter=THREE.LinearFilter;t.generateMipmaps=false;});
   const asp=P.w/P.h,th0=Math.tan(opt.hfov*Math.PI/180/2),th=th0*(1+2*opt.pad),far=opt.far;  // th0 = campo da imagem original; th = com a margem
-  DU.root.scale.setScalar(opt.dus);  // padrão: Dudu com 1,70 m (rig bruto ≈ 1,95 m)
+  DU.o.scale=opt.dus;  // padrão: Dudu com 1,70 m (rig bruto ≈ 1,95 m). ATENÇÃO: o motor reaplica C.o.scale a cada quadro; mexer em root.scale não tem efeito
   const ZM=opt.zoom;
   const dF=opt.dFoot,near=1/(1/far+(1/opt.zFoot-1/far)/dF);
   const zOf=d=>1/(1/far+d*(1/near-1/far));
