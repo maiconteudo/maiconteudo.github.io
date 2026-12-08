@@ -40,7 +40,8 @@ with open(tx) as f:
             if not isinstance(b, dict):
                 continue
             if b.get('type') == 'tool_use' and str(b.get('name', '')).endswith('audio_synthesize'):
-                body = (b.get('input') or {}).get('body') or {}
+                inp = b.get('input') or {}
+                body = inp.get('body') or inp   # o schema do Speko mudou: texto/voz ora em input.body, ora direto em input
                 order += 1
                 calls[b['id']] = (order, body.get('text'), body.get('voice'))
             elif b.get('type') == 'tool_result' and b.get('tool_use_id') in calls:
