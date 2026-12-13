@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Começa comigo · 4 canais do zero, sem filtro | Maiconteudo</title>
+<meta name="description" content="Estou construindo 4 canais de vídeos animados do zero e mostro prints e números reais. Quer aprender como eu faço e crescer junto com quem está começando? Entra na turma fundadora.">
+<meta name="theme-color" content="#07030F">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Começa comigo · 4 canais do zero, sem filtro">
+<meta property="og:description" content="Prints e números reais dos meus 4 canais, e uma turma pra crescer junto com quem está começando.">
+<meta property="og:image" content="https://maiconteudo.github.io/canais/media/maiconteudo_poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Figtree:wght@400;600;800&display=swap">
+<style>
+/* Voz: honesta e próxima. "Estou começando e te mostro tudo."
+   Ideia: um painel de acompanhamento do Dia 0 de 4 canais, com prints reais em celulares e coisas pra tocar.
+   Cores: o roxo-noite do site principal; cada canal tem a sua cor (ciano, laranja, verde, violeta).
+   Fontes: as mesmas do site principal (Big Shoulders Display + Figtree). */
+:root{
+  color-scheme:dark;
+  --bg:#07030F; --s1:#120A22; --s2:#1B1030; --linha:#ffffff1f;
+  --tinta:#FFF4E6; --mudo:#CFC4E6; --luz:#FFD9A0;
+  --c-m:#3DF0FF; --c-d:#FF8A5B; --c-v:#5BE37D; --c-a:#B49CFF;
+  --titulo:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --texto:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --raio:22px;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{margin:0;background:var(--bg);color:var(--tinta);font:400 17px/1.6 var(--texto);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+  radial-gradient(60% 40% at 80% 0%,#3a1a6e55,transparent 70%),
+  radial-gradient(50% 35% at 0% 30%,#0e5c7040,transparent 70%),var(--bg)}
+h1,h2,h3{font-family:var(--titulo);font-weight:800;line-height:1.02;letter-spacing:.01em;margin:0;text-wrap:balance;text-transform:uppercase}
+h1{font-size:clamp(46px,9vw,92px)}
+h2{font-size:clamp(34px,5.4vw,56px)}
+h3{font-size:28px}
+p{margin:0}
+a{color:inherit}
+.in{max-width:1120px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left))}
+section{padding-block:clamp(54px,8vw,92px)}
+.kicker{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border-radius:999px;background:#ffffff12;border:1px solid var(--linha);font-weight:600;font-size:14px;color:var(--luz)}
+.kicker i{width:9px;height:9px;border-radius:50%;background:var(--c-v);box-shadow:0 0 10px var(--c-v);animation:pisca 1.6s infinite}
+@keyframes pisca{50%{opacity:.35}}
+.sub{color:var(--mudo);max-width:40em;margin-top:14px;font-size:clamp(17px,1.9vw,20px)}
+.centro{text-align:center}.centro .sub{margin-inline:auto}
+.nota{font-size:14px;color:var(--mudo)}
+.passo{display:inline-block;font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--luz);margin-bottom:10px}
+
+/* topo + progresso do tour */
+.topo{position:sticky;top:0;z-index:30;background:#07030Fd9;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--linha)}
+.topo .in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.marca{display:flex;align-items:center;gap:10px;font-family:var(--titulo);font-weight:800;font-size:24px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none}
+.marca svg{width:34px;height:22px}
+.tour{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--mudo)}
+.tour .trilho{width:clamp(70px,16vw,180px);height:8px;border-radius:8px;background:#ffffff1c;overflow:hidden}
+.tour .fio{height:100%;width:0;background:linear-gradient(90deg,var(--c-m),var(--luz));border-radius:8px;transition:width .5s}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:14px;border:0;cursor:pointer;
+  font:800 17px var(--texto);text-decoration:none;color:#1A0B24;background:var(--luz);box-shadow:0 5px 0 #b9894a;transition:transform .12s,box-shadow .12s,background .2s}
+.btn:hover{background:#ffe6bf}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #b9894a}
+.btn.sec{background:transparent;color:var(--tinta);box-shadow:inset 0 0 0 2px #ffffff55}
+.btn.sec:hover{box-shadow:inset 0 0 0 2px var(--luz);background:#ffffff0d}
+.btn.peq{min-height:44px;padding:0 18px;font-size:15px;box-shadow:0 3px 0 #b9894a}
+.btn.peq.sec{box-shadow:inset 0 0 0 2px #ffffff55}
+.btn:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* hero */
+.hero{padding-top:clamp(40px,6vw,76px);text-align:center}
+.hero h1 span{color:var(--luz)}
+.hero .sub{margin-inline:auto}
+.acoes{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:28px}
+.leque{display:flex;justify-content:center;gap:0;margin-top:46px;padding-bottom:20px}
+.leque .cel{width:clamp(140px,19vw,210px);margin-inline:-14px;transform:rotate(var(--r)) translateY(var(--y));transition:transform .3s}
+.leque .cel:hover{transform:rotate(0) translateY(-10px);z-index:3}
+.leque .cel:nth-child(1){--r:-7deg;--y:14px}.leque .cel:nth-child(2){--r:-2.5deg;--y:0px}
+.leque .cel:nth-child(3){--r:2.5deg;--y:0px}.leque .cel:nth-child(4){--r:7deg;--y:14px}
+.tira{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:34px;max-width:760px;margin-inline:auto}
+.tira div{background:var(--s1);border:1px solid var(--linha);border-radius:16px;padding:14px 8px}
+.tira b{display:block;font-family:var(--titulo);font-size:clamp(34px,6vw,52px);line-height:1;color:var(--luz)}
+.tira span{font-size:14px;color:var(--mudo)}
+
+/* celular */
+.cel{background:#0a0a10;border-radius:30px;padding:8px;box-shadow:0 24px 40px #00000070,inset 0 0 0 2px #2c2c36}
+.cel .tela{position:relative;border-radius:23px;overflow:hidden;background:#000;aspect-ratio:360/710}
+.cel img,.cel video{display:block;width:100%;height:100%;object-fit:cover}
+.cel .play{position:absolute;right:10px;bottom:10px;width:44px;height:44px;border-radius:50%;border:0;background:#000000a8;color:#fff;font-size:16px;cursor:pointer;display:grid;place-items:center}
+
+/* painel dos canais */
+.abas{display:flex;flex-wrap:wrap;gap:8px}
+.aba{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border-radius:999px;border:2px solid var(--linha);background:transparent;color:var(--tinta);font:600 15px var(--texto);cursor:pointer;transition:background .2s,border-color .2s}
+.aba i{width:11px;height:11px;border-radius:50%;background:var(--c,#fff)}
+.aba[aria-selected=true]{background:var(--s2);border-color:var(--c,var(--luz))}
+.painel{margin-top:30px;background:linear-gradient(180deg,var(--s1),#0d0719);border:1px solid var(--linha);border-radius:28px;padding:clamp(18px,3vw,34px);position:relative;overflow:hidden;--c:var(--c-m)}
+.painel::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--c);transition:background .3s}
+.corpo{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:clamp(22px,4vw,52px);align-items:start}
+.painel .cel{width:100%;max-width:270px;margin-inline:auto;box-shadow:0 24px 44px #00000080,0 0 40px color-mix(in srgb,var(--c) 28%,transparent),inset 0 0 0 2px #2c2c36}
+.tag{display:inline-block;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:800;color:#0b0614;background:var(--c,var(--luz))}
+.painel h3{margin:12px 0 2px;font-size:clamp(36px,5.4vw,54px)}
+.arroba{color:var(--c);font-weight:800;text-decoration:none}
+.arroba:hover{text-decoration:underline}
+.desc{color:var(--mudo);margin-top:10px}
+.dados{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+.dados div{background:#ffffff0c;border:1px solid var(--linha);border-radius:14px;padding:12px 14px}
+.dados b{display:block;font-family:var(--titulo);font-size:clamp(32px,5vw,44px);line-height:1;color:var(--c)}
+.dados span{font-size:14px;color:var(--mudo);line-height:1.3;display:block;margin-top:4px}
+.bloco h4{margin:20px 0 8px;font:800 13px var(--texto);letter-spacing:.12em;text-transform:uppercase;color:var(--luz)}
+.lista{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.lista li{padding-left:30px;position:relative}
+.lista li::before{content:"✓";position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--c-v);color:#06220f;display:grid;place-items:center;font-size:13px;font-weight:800}
+
+/* barras */
+.barras{display:grid;gap:9px}
+.barra{display:grid;gap:3px}
+.barra .rot{font-size:14px;color:var(--mudo);display:flex;justify-content:space-between;gap:10px}
+.barra .rot b{color:var(--tinta);white-space:nowrap}
+.barra .trilho{height:14px;border-radius:8px;background:#ffffff10;overflow:hidden}
+.barra .fio{height:100%;border-radius:8px;background:var(--c);width:0;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.rank{background:var(--s1);border:1px solid var(--linha);border-radius:var(--raio);padding:clamp(16px,3vw,28px);margin-top:26px}
+.rank h3{font-size:30px;margin-bottom:4px}
+.rank .barras{margin-top:16px}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.achado{background:var(--s1);border:1px solid var(--linha);border-radius:var(--raio);padding:22px}
+.achado b{display:block;font-family:var(--titulo);font-size:46px;line-height:1;color:var(--luz);text-transform:uppercase}
+.achado p{color:var(--mudo);margin-top:8px;font-size:16px}
+
+/* ganchos */
+.galeria{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 18px;margin-top:30px;scrollbar-width:thin}
+.g{flex:0 0 clamp(150px,20vw,190px);scroll-snap-align:center;border:0;background:none;padding:0;cursor:pointer;text-align:left;color:inherit;font:inherit}
+.g .cel{padding:6px;border-radius:24px;transition:transform .2s,box-shadow .2s}
+.g .tela{border-radius:18px}
+.g:hover .cel{transform:translateY(-6px)}
+.g[aria-pressed=true] .cel{box-shadow:0 0 0 3px var(--c),0 0 34px color-mix(in srgb,var(--c) 45%,transparent)}
+.g .vw{display:block;margin-top:10px;font-weight:800;font-size:15px;color:var(--c)}
+.g .cn{display:block;font-size:13px;color:var(--mudo)}
+.detalhe{margin-top:6px;background:var(--s1);border:1px solid var(--linha);border-left:5px solid var(--c,var(--luz));border-radius:var(--raio);padding:22px;display:grid;gap:8px}
+.detalhe b{font-family:var(--titulo);font-size:32px;text-transform:uppercase;line-height:1.05}
+.detalhe p{color:var(--mudo)}
+.detalhe .vw2{font-weight:800;color:var(--c)}
+
+/* quiz + plano */
+.quiz{max-width:760px;margin:34px auto 0;background:var(--s1);border:1px solid var(--linha);border-radius:28px;padding:clamp(20px,4vw,36px)}
+.quiz .pg{display:flex;gap:6px;margin-bottom:18px}
+.quiz .pg i{flex:1;height:6px;border-radius:6px;background:#ffffff1c}
+.quiz .pg i.on{background:var(--luz)}
+.quiz h3{font-size:clamp(28px,4.4vw,38px);margin-bottom:16px}
+.opcoes{display:grid;gap:10px}
+.op{min-height:58px;text-align:left;padding:12px 18px;border-radius:16px;border:2px solid var(--linha);background:#ffffff08;color:var(--tinta);font:600 17px/1.35 var(--texto);cursor:pointer;transition:transform .12s,border-color .2s,background .2s}
+.op:hover{border-color:var(--luz);background:#ffffff12;transform:translateX(3px)}
+.resultado{--c:var(--c-m)}
+.resultado .tag{margin-bottom:10px}
+.resultado h3{font-size:clamp(34px,6vw,50px);color:var(--c)}
+.plano{margin-top:20px;padding-top:20px;border-top:1px solid var(--linha)}
+.plano label{display:flex;justify-content:space-between;gap:10px;font-weight:600;margin-bottom:8px}
+.plano label b{color:var(--luz)}
+input[type=range]{width:100%;accent-color:var(--luz);height:34px}
+.marcos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.m3{background:#ffffff0c;border:1px solid var(--linha);border-radius:14px;padding:14px}
+.m3 b{display:block;font-family:var(--titulo);font-size:34px;color:var(--c);line-height:1}
+.m3 span{display:block;font-size:14px;color:var(--mudo);margin-top:4px}
+.refaz{margin-top:16px;background:none;border:0;color:var(--luz);font:700 15px var(--texto);cursor:pointer;text-decoration:underline;min-height:44px}
+
+/* registro de crescimento */
+.tabela{margin-top:34px;background:var(--s1);border:1px solid var(--linha);border-radius:var(--raio);overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--linha);font-size:16px;white-space:nowrap}
+th{font:800 13px var(--texto);letter-spacing:.1em;text-transform:uppercase;color:var(--luz)}
+td.n{font-family:var(--titulo);font-size:30px;line-height:1}
+td.vazio{color:#ffffff55}
+tr:last-child td{border-bottom:0}
+.pt{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:var(--c)}
+.spark{width:110px;height:34px;display:block}
+.timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+.marco{background:var(--s1);border:1px dashed #ffffff40;border-radius:var(--raio);padding:20px}
+.marco.hoje{border:2px solid var(--luz);background:linear-gradient(180deg,#2a1a44,var(--s1))}
+.marco small{color:var(--mudo);font-weight:600}
+.marco h3{font-size:36px;margin:2px 0 8px}
+.marco p{color:var(--mudo);font-size:15px}
+.pill{display:inline-block;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--luz);color:#1A0B24;margin-bottom:6px}
+
+/* o que você leva */
+.agora{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:34px}
+.etapa{background:var(--s1);border:1px solid var(--linha);border-radius:var(--raio);padding:24px}
+.etapa.on{border-color:var(--luz)}
+.etapa h3{margin:10px 0 12px}
+.mods{max-width:860px;margin:26px auto 0;display:grid;gap:10px}
+.mods summary{min-height:66px;gap:14px}
+.mods .n{flex:none;width:34px;height:34px;border-radius:10px;background:#ffffff16;border:1px solid var(--linha);display:grid;place-items:center;font-weight:800;color:var(--luz)}
+.mods .t{font-weight:800}
+.mods .st{margin-left:auto;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:#ffffff16;color:var(--mudo);white-space:nowrap}
+.mods .st.ok{background:var(--c-v);color:#06220f}
+.mods summary::after{margin-left:6px}
+.mods .lista{padding:0 0 18px 0}
+.mods p.o{padding:0 0 10px;color:var(--mudo)}
+.medidor{display:flex;align-items:center;gap:12px;justify-content:center;margin-top:20px;color:var(--mudo);font-size:15px}
+.medidor b{color:var(--luz)}
+
+/* turma */
+.turma{background:linear-gradient(180deg,transparent,#1b103055 30%,transparent)}
+.beneficios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:38px}
+.ben{background:var(--s1);border:1px solid var(--linha);border-radius:var(--raio);padding:22px}
+.ben svg{width:36px;height:36px;color:var(--luz);margin-bottom:10px}
+.ben h3{font-size:26px;margin-bottom:6px}
+.ben p{color:var(--mudo);font-size:16px}
+
+/* oferta */
+.oferta{max-width:560px;margin:40px auto 0;background:linear-gradient(180deg,#2a1a44,var(--s1));border:2px solid var(--luz);border-radius:28px;padding:clamp(22px,4vw,36px);box-shadow:0 0 50px #ffd9a02e}
+.oferta .preco{font-family:var(--titulo);font-weight:800;font-size:clamp(44px,8vw,64px);line-height:1;color:var(--luz);margin:14px 0 4px;text-transform:uppercase}
+.oferta .btn{width:100%;margin-top:22px}
+.oferta .lista{margin-top:18px}
+.apresenta{max-width:300px;margin:34px auto 0}
+
+/* faq */
+.faq{max-width:820px;margin:34px auto 0;display:grid;gap:10px}
+details{background:var(--s1);border:1px solid var(--linha);border-radius:16px;padding:0 20px}
+summary{cursor:pointer;font-weight:600;min-height:58px;display:flex;align-items:center;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-left:auto;padding-left:14px;font-size:26px;color:var(--luz)}
+details[open] summary::after{content:"–"}
+details>p{padding:0 0 18px;color:var(--mudo)}
+
+footer{border-top:1px solid var(--linha);padding:30px 0 calc(30px + 70px);color:var(--mudo);font-size:14px}
+footer .in{display:grid;gap:10px}
+footer a{color:var(--luz)}
+
+.fixa{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px max(16px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-bottom));background:#07030Ff0;border-top:1px solid var(--linha);transform:translateY(110%);transition:transform .3s}
+.fixa.ver{transform:none}
+.fixa .btn{width:100%}
+
+@media(max-width:900px){
+  .cards3,.beneficios,.agora{grid-template-columns:minmax(0,1fr)}
+  .timeline{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  body{font-size:16.5px}
+  .corpo{grid-template-columns:minmax(0,1fr)}
+  .painel .cel{max-width:240px}
+  .leque{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 20px 24px;margin-inline:-20px;gap:12px}
+  .leque .cel{flex:0 0 150px;margin:0;transform:none!important;scroll-snap-align:center}
+  .acoes .btn{width:100%}
+  .timeline,.marcos{grid-template-columns:minmax(0,1fr)}
+  .tira{gap:8px}
+  .tour span{display:none}
+  .mods .st{display:none}
+}
+@media(min-width:761px){.fixa{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.kicker i{animation:none}.barra .fio,.tour .fio{transition:none}*{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="in">
+    <a class="marca" href="#topo" aria-label="Maiconteudo, voltar ao início">
+      <svg viewBox="0 0 34 22" aria-hidden="true"><path d="M1 11C6 3.500 12 1 17 1s11 2.500 16 10c-5 7.500-11 10-16 10S6 18.500 1 11Z" fill="#fff4e6"/><circle cx="17" cy="11" r="7" fill="#3a1a6e"/><circle cx="17" cy="11" r="3.400" fill="#07030f"/><circle cx="19" cy="9" r="1.200" fill="#fff"/></svg>
+      Maiconteudo
+    </a>
+    <div class="tour" aria-label="Quanto você já viu da página"><span id="tourTxt">Tour 0/7</span><div class="trilho"><div class="fio" id="tourFio"></div></div></div>
+  </div>
+</header>
+
+<main id="topo">
+
+<!-- HERO -->
+<section class="hero" data-tour="0">
+  <div class="in">
+    <span class="kicker"><i></i>Dia 0 · atualizado em <span data-hoje>13/12/2026</span></span>
+    <h1 style="margin-top:18px">4 canais.<br><span>Do zero. Sem filtro.</span></h1>
+    <p class="sub">Estou construindo 4 canais de vídeo animado desde o começo e mostro tudo: tela gravada, números reais, o que dá certo e o que não dá. Se você quer aprender a fazer vídeos como eu faço e crescer junto com quem também está começando, tem lugar pra você aqui.</p>
+    <div class="acoes">
+      <a class="btn" href="#canais">Começar o tour</a>
+      <a class="btn sec" href="#entrar">Ir direto pra turma</a>
+    </div>
+
+    <div class="leque" aria-label="Telas gravadas dos 4 canais">
+      <div class="cel"><div class="tela"><img src="media/maiconteudo_poster.jpg" alt="Tela gravada do canal maiconteúdo no YouTube Studio" width="360" height="710"></div></div>
+      <div class="cel"><div class="tela"><img src="media/duduprego_poster.jpg" alt="Tela gravada do canal Dudu Prego" width="360" height="710"></div></div>
+      <div class="cel"><div class="tela"><img src="media/vacilos_poster.jpg" alt="Tela gravada do canal Vacilos Lendários" width="360" height="710"></div></div>
+      <div class="cel"><div class="tela"><img src="media/artmindmoney_poster.jpg" alt="Tela gravada do canal Art Mind Money" width="360" height="710"></div></div>
+    </div>
+
+    <div class="tira" aria-label="Números de hoje, somando os 4 canais">
+      <div><b data-n="4">4</b><span>canais</span></div>
+      <div><b id="totalInsc" data-n="316">316</b><span>inscritos somados</span></div>
+      <div><b>Dia 0</b><span>do acompanhamento</span></div>
+    </div>
+    <p class="nota" style="margin-top:14px">Números reais, tirados do YouTube Studio em <span data-hoje>13/12/2026</span>. É o ponto de partida.</p>
+  </div>
+</section>
+
+<!-- 1. PAINEL DOS CANAIS -->
+<section id="canais" data-tour="1">
+  <div class="in">
+    <div class="centro">
+      <span class="passo">Passo 1 · Os canais</span>
+      <h2>Escolha um canal e veja por dentro</h2>
+      <p class="sub">Gravações de tela feitas por mim, no celular, dentro do YouTube Studio. Toque nas abas pra trocar de canal. Cada um tem link pra você conferir ao vivo.</p>
+    </div>
+    <div style="margin-top:30px" class="abas" id="abasCanal" role="tablist" aria-label="Canais"></div>
+    <div class="painel" id="painel" role="tabpanel" aria-live="polite"></div>
+
+    <div class="rank">
+      <h3>Todos os Shorts, lado a lado</h3>
+      <p class="nota">Cada barra é um Short de verdade, de qualquer um dos 4 canais. Tem Short com 1 view e Short com 2.509: uns estouram, a maioria não.</p>
+      <div class="barras" id="rank"></div>
+      <p class="nota" style="margin-top:14px">Views dos Shorts que aparecem nas gravações, em <span data-hoje>13/12/2026</span>. Os números mudam todo dia.</p>
+    </div>
+    <div class="cards3">
+      <div class="achado"><b id="a1">4 de 4</b><p>canais já tiveram um Short com mais de 1.000 views, mesmo o que tem só 4 inscritos.</p></div>
+      <div class="achado"><b>~30x</b><p>É a diferença, no Dudu Prego, entre um Short (1.341 views) e um vídeo longo (cerca de 40 views). Por enquanto, Short é o que está rendendo.</p></div>
+      <div class="achado"><b>Ainda é pouco</b><p>Os números são pequenos e eu mostro assim mesmo. É por isso que a turma é pra quem começa comigo, e não pra quem procura milagre.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. GANCHOS -->
+<section id="ganchos" data-tour="2">
+  <div class="in">
+    <div class="centro">
+      <span class="passo">Passo 2 · O jeito que os vídeos ficam</span>
+      <h2>Os primeiros segundos</h2>
+      <p class="sub">Esses são quadros reais de Shorts meus. Repare no padrão: texto grande na tela e uma pergunta ou uma curiosidade logo de cara. Toque em um pra ver o que eu fiz e quantas views teve, inclusive o que não deu certo.</p>
+    </div>
+    <div class="galeria" id="galeria" role="group" aria-label="Quadros de Shorts"></div>
+    <div class="detalhe" id="detalhe" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- 3. QUIZ + PLANO -->
+<section id="quiz" data-tour="3">
+  <div class="in">
+    <div class="centro">
+      <span class="passo">Passo 3 · Agora é com você</span>
+      <h2>Qual canal é a sua cara?</h2>
+      <p class="sub">Duas perguntas e eu monto um plano de 90 dias pra você começar do mesmo jeito que eu comecei.</p>
+    </div>
+    <div class="quiz" id="quizBox" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- 4. REGISTRO DE CRESCIMENTO -->
+<section id="jornada" data-tour="4">
+  <div class="in">
+    <div class="centro">
+      <span class="passo">Passo 4 · O crescimento</span>
+      <h2>Registro de crescimento</h2>
+      <p class="sub">Hoje é o Dia 0. Eu volto aqui em cada marco com tela gravada e número real, mesmo que o resultado seja ruim. Quem estiver na turma vê isso de dentro, em tempo real.</p>
+    </div>
+    <div class="tabela"><table id="tab" aria-label="Inscritos por canal ao longo do tempo"></table></div>
+    <p class="nota" style="margin-top:10px">Inscritos por canal. As linhas de evolução aparecem aqui assim que houver mais de um registro.</p>
+    <div class="timeline">
+      <div class="marco hoje"><span class="pill">Você está aqui</span><h3>Dia 0</h3><small data-d="0"></small><p>Ponto de partida dos 4 canais.</p></div>
+      <div class="marco"><h3>Dia 30</h3><small data-d="30"></small><p>Nova gravação de tela e novos números dos 4 canais.</p></div>
+      <div class="marco"><h3>Dia 60</h3><small data-d="60"></small><p>O que cresceu, o que não cresceu e o que eu mudei por causa disso.</p></div>
+      <div class="marco"><h3>Dia 90</h3><small data-d="90"></small><p>Balanço completo: o que funcionou pra mim e o que você pode copiar.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. O QUE VOCÊ LEVA -->
+<section id="metodo" data-tour="5">
+  <div class="in">
+    <div class="centro">
+      <span class="passo">Passo 5 · O ensino</span>
+      <h2>O que você leva comigo</h2>
+      <p class="sub">Eu não vendo o que eu ainda não fiz. Vendo o caminho que estou fazendo agora, passo a passo, com os prompts, os checklists e os exemplos reais dos meus canais.</p>
+    </div>
+    <div class="agora">
+      <div class="etapa on">
+        <span class="tag" style="--c:var(--luz)">Etapa 1 · agora</span>
+        <h3>Acompanhar e começar junto</h3>
+        <ul class="lista">
+          <li>Ver os 4 canais por dentro, com números e telas reais</li>
+          <li>Entender como cada vídeo nasce, da ideia ao post</li>
+          <li>Dicas diretas pra você abrir e tocar o seu canal</li>
+          <li>Suporte comigo e a turma pra tirar dúvida</li>
+        </ul>
+      </div>
+      <div class="etapa">
+        <span class="tag" style="--c:var(--c-a)">Etapa 2 · em construção</span>
+        <h3>Aulas com prompts prontos</h3>
+        <p class="desc">Sete módulos, cada um com o que eu uso de verdade. Eu libero conforme vou gravando, e quem está na turma recebe primeiro. Toque em um módulo pra ver o que vem dentro.</p>
+      </div>
+    </div>
+    <div class="mods" id="mods"></div>
+    <p class="medidor" id="medidor"></p>
+  </div>
+</section>
+
+<!-- 6. TURMA -->
+<section class="turma" id="turma" data-tour="6">
+  <div class="in">
+    <div class="centro">
+      <span class="passo">Passo 6 · A turma</span>
+      <h2>A turma que começa junto</h2>
+      <p class="sub">Um grupo de network pra quem está começando agora. Cada um mostra o seu resultado, troca ideia e cresce com os outros. Quem entra agora entra desde o primeiro dia, junto com os meus canais.</p>
+    </div>
+    <div class="beneficios">
+      <div class="ben">
+        <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 28V8M4 28h28M10 22l7-7 5 5 9-10"/></svg>
+        <h3>Mostre seus resultados</h3><p>Posta seu print e seu número, o bom e o ruim. Ver os outros crescendo também te puxa pra frente.</p>
+      </div>
+      <div class="ben">
+        <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="5"/><circle cx="26" cy="13" r="4"/><path d="M3 30c0-5 4-8 9-8s9 3 9 8M22 22c5 0 9 2 11 7"/></svg>
+        <h3>Network de verdade</h3><p>Troca de ideias, parcerias entre canais e gente do mesmo nível pra conversar, sem competição.</p>
+      </div>
+      <div class="ben">
+        <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h26v17H15l-7 6v-6H5z"/><path d="M12 14h12M12 19h7"/></svg>
+        <h3>Suporte comigo</h3><p>Dúvida de vídeo, de canal ou de número? Pergunta no grupo e eu respondo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. ENTRAR -->
+<section id="entrar" data-tour="7">
+  <div class="in">
+    <div class="centro">
+      <span class="passo">Passo 7 · Sua vez</span>
+      <h2>Entre enquanto eu estou começando</h2>
+      <p class="sub">O valor de fundador vale enquanto os canais ainda estão no começo. Quem entra agora cresce junto desde o Dia 0.</p>
+    </div>
+    <div class="apresenta" id="apresenta" hidden></div>
+    <div class="oferta">
+      <span class="tag" style="--c:var(--luz)">Turma fundadora</span>
+      <div class="preco" id="preco">Valor de fundador</div>
+      <p class="nota" id="precoNota">Chama no Instagram e eu te passo o valor e como entrar.</p>
+      <ul class="lista">
+        <li>Acesso ao grupo de network da turma</li>
+        <li>Acompanhamento dos 4 canais por dentro, com números e telas</li>
+        <li>Dicas e suporte direto comigo</li>
+        <li>Aulas da Etapa 2 com prompts e checklists, conforme eu for liberando</li>
+      </ul>
+      <a class="btn" id="cta" href="https://www.instagram.com/omaiconteudo/" target="_blank" rel="noopener">Quero entrar na turma</a>
+      <p class="nota" style="margin-top:12px;text-align:center">Compra online tem 7 dias de arrependimento previstos em lei.</p>
+    </div>
+
+    <div class="faq">
+      <details><summary>Você já é famoso ou ganha dinheiro com isso?</summary><p>Não. Estou começando, e é por isso que mostro o número real de cada canal. O que eu vendo é o caminho que estou fazendo agora e uma turma pra fazer junto.</p></details>
+      <details><summary>Isso garante que meu canal vai crescer?</summary><p>Não, e ninguém pode garantir views, inscritos ou dinheiro. O que eu te mostro é o que está funcionando pra mim. O que depende de você é a constância.</p></details>
+      <details><summary>As aulas já estão prontas?</summary><p>Ainda não: estão em construção e eu libero módulo por módulo. Você vê na página quais já saíram. Quem entra agora acompanha a criação e recebe primeiro.</p></details>
+      <details><summary>Preciso aparecer ou saber editar?</summary><p>Não precisa aparecer: meus canais são de animação. As telas desta página eu mesmo gravei no celular, acompanhando tudo por ele.</p></details>
+      <details><summary>Os números da página são reais?</summary><p>São. Vêm de gravações de tela do YouTube Studio feitas em <span data-hoje>13/12/2026</span>, e você pode conferir ao vivo pelos links de cada canal. Vou atualizar nos marcos de 30, 60 e 90 dias.</p></details>
+      <details><summary>Como eu entro no grupo?</summary><p>Depois que você entrar, eu te mando o link do grupo. Lá você se apresenta com o seu canal e a sua meta.</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="in">
+    <div>Maiconteudo · <a href="https://www.youtube.com/@maiconteudo" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.tiktok.com/@omaiconteudo" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.instagram.com/omaiconteudo/" target="_blank" rel="noopener">Instagram</a> · <a href="../">Início</a></div>
+    <div>Os resultados mostrados são os meus e não são promessa de resultado pra você. Esta página não é afiliada ao YouTube.</div>
+  </div>
+</footer>
+
+<div class="fixa" id="fixa"><a class="btn" href="#entrar">Entrar na turma fundadora</a></div>
+
+<script>
+{
+  /* ================= O QUE VOCÊ EDITA (tudo em um lugar) ================= */
+  const CONFIG={
+    dia0:"2026-12-13",   // data do "Dia 0" (AAAA-MM-DD)
+    linkCompra:"",       // cole aqui o link de pagamento (Kiwify etc.). Vazio = o botão leva ao Instagram
+    preco:"",            // ex.: "R$ 49,90". Vazio = mostra "Valor de fundador"
+    precoNota:"",        // ex.: "pagamento único". Vazio = usa o texto padrão
+    videoApresentacao:"" // ex.: "media/oi.mp4" (vídeo seu falando, vertical). Vazio = não aparece
+  };
+
+  // Registro de crescimento: adicione uma linha nova a cada marco (Dia 30, 60, 90...)
+  const REGISTROS=[
+    {data:"2026-12-13",inscritos:{maiconteudo:261,duduprego:37,vacilos:14,artmindmoney:4}}
+  ];
+
+  // Os 4 canais
+  const CANAIS={
+    maiconteudo:{nome:"maiconteúdo",cor:"var(--c-m)",arroba:"@maiconteudo",url:"https://www.youtube.com/@maiconteudo",tag:"Curiosidades e histórias",
+      video:"media/maiconteudo.mp4",poster:"media/maiconteudo_poster.jpg",
+      desc:"Curiosidades, histórias, explicações e mensagens que fazem pensar, tudo em animação. É o canal principal e o mais avançado dos quatro.",
+      testo:"Mistura de animação 2D com visual neon (Bíblia, curiosidades) e personagem 3D (corpo humano, dia a dia).",
+      aprendi:["Os 3 Shorts que aparecem aqui passaram de 1.200 views.","O mais visto junta uma curiosidade com uma imagem neon: \"A Bíblia deixa pistas disso\", 2.509 views.","Ponto de atenção: Short traz view, mas eu ainda estou aprendendo a transformar view em inscrito."],
+      shorts:[["A Bíblia deixa pistas disso",2509],["Porque espirramos? (3D)",1701],["O primeiro milagre de Jesus",1242]]},
+    duduprego:{nome:"Dudu Prego",cor:"var(--c-d)",arroba:"@duduprego",url:"https://www.youtube.com/@duduprego",tag:"Comédia animada",
+      video:"media/duduprego.mp4",poster:"media/duduprego_poster.jpg",
+      desc:"Um personagem engraçado, a mãe dele e situações do dia a dia. Aqui eu testo vídeos longos e Shorts lado a lado.",
+      testo:"Vídeos longos (de 3 a 7 minutos) contra Shorts com o mesmo humor.",
+      aprendi:["Os 3 vídeos longos mais recentes têm 38, 44 e 45 views. Os Shorts ficaram entre 760 e 1.341.","Por enquanto, Short rende cerca de 30x mais que vídeo longo neste canal.","Os que mais funcionaram têm um bicho ou objeto engraçado como centro da piada (papagaio, lâmpada mágica)."],
+      shorts:[["Esse papagaio vale 1 milhão",1341],["O Dudu invadiu o casamento de QUEM?!",1280],["37 anos pensando em pedir em casamento",1082],["O Dudu achou uma lâmpada mágica",760]]},
+    vacilos:{nome:"Vacilos Lendários",cor:"var(--c-v)",arroba:"@vaciloslendarios",url:"https://www.youtube.com/@vaciloslendarios",tag:"Futebol animado",
+      video:"media/vacilos.mp4",poster:"media/vacilos_poster.jpg",
+      desc:"Histórias reais do futebol contadas em animação, com os lances mais marcantes. É o canal mais novo: só 2 vídeos, o melhor lugar pra ver um começo de verdade.",
+      testo:"Lances históricos com placar na tela e legenda em forma de pergunta.",
+      aprendi:["Com 2 vídeos e 14 inscritos, um Short passou de 1.100 views (a cabeçada do Zidane).","O segundo acabou de sair e tem 1 view: ainda não dá pra concluir nada."],
+      shorts:[["A cabeçada (Zidane, final da Copa 2006)",1147],["O dia em que o Ronaldo quase ficou fora da final (recém-postado)",1]]},
+    artmindmoney:{nome:"Art Mind Money",cor:"var(--c-a)",arroba:"@ArtMindMoney",url:"https://www.youtube.com/@ArtMindMoney",tag:"Motivação em inglês",
+      video:"media/artmindmoney.mp4",poster:"media/artmindmoney_poster.jpg",
+      desc:"Animações neon com bonecos de palito sobre disciplina, talento e persistência. É em inglês pra testar um público global.",
+      testo:"Série numerada (\"Day 6: who breaks the wall?\") e perguntas \"Who…?\" com três personagens.",
+      aprendi:["Com só 4 inscritos, 4 Shorts passaram de 1.100 views.","Dois ficaram perto de 100 views (\"Shortcut vs Mastery\" e \"Day 100\"): vou comparar o formato deles com os que foram bem."],
+      shorts:[["Who Escapes the Flooding Vault?",1613],["Talent + Discipline = OBSESSION?",1228],["Who Reaches the Lighthouse?",1148],["They said you'd quit.",1116],["Who Survives the Glass Bridge?",284],["Shortcut vs Mastery",100],["One Day Changes Nothing (100 days)",91]]}
+  };
+
+  // Galeria de ganchos (quadros reais). v = views na data da gravação
+  const GANCHOS=[
+    {k:"maiconteudo",img:"media/gancho_biblia.jpg",alt:"Short A Bíblia deixa pistas disso",v:2509,t:"A BÍBLIA DEIXA PISTAS DISSO",o:"Afirmação curiosa em duas linhas, a segunda em destaque de cor, com uma imagem neon que ilustra a ideia. É o Short mais visto de todos os meus canais."},
+    {k:"maiconteudo",img:"media/gancho_espirro.jpg",alt:"Short Porque espirramos em 3D",v:1701,t:"Porque espirramos?",o:"Pergunta do dia a dia com personagem 3D expressivo: ele começa em \"Aaah…\" e termina em \"ATCHIM!\". A graça está na expressão do personagem."},
+    {k:"duduprego",img:"media/gancho_papagaio.jpg",alt:"Short Esse papagaio vale 1 milhão",v:1341,t:"LOURO · o problema da família",o:"Título grande sobre um cenário colorido, com o bicho como centro da piada. A pergunta \"vale 1 milhão?\" vem na descrição."},
+    {k:"duduprego",img:"media/gancho_lampada.jpg",alt:"Short A lâmpada mágica",v:760,t:"A LÂMPADA MÁGICA",o:"Objeto clássico (o gênio da lâmpada) com reviravolta, texto grande em duas linhas. Foi bem menos que o do papagaio, então é um ponto pra eu comparar."},
+    {k:"vacilos",img:"media/gancho_zidane.jpg",alt:"Short A cabeçada do Zidane",v:1147,t:"VACILÔMETRO · FRA 0 x 0 ITA",o:"Placar na tela e legenda em forma de pergunta (\"o que aconteceu?\"). O lance histórico faz o trabalho de prender a atenção."},
+    {k:"artmindmoney",img:"media/gancho_parede.jpg",alt:"Short Day 6 who breaks the wall",v:1228,t:"DAY 6 · WHO BREAKS THE WALL?",o:"Série numerada (Day 1, Day 6, Day 68…) com três personagens disputando: Talent, Discipline e Obsession. Quem assiste torce por um deles."},
+    {k:"artmindmoney",img:"media/gancho_tempestade.jpg",alt:"Short Who crosses the storm",v:1148,t:"WHO CROSSES THE STORM?",o:"Pergunta \"Who…?\" com três personagens fazendo uma travessia. Mesmo formato do Short da parede, com cenário diferente."},
+    {k:"artmindmoney",img:"media/gancho_dia100.jpg",alt:"Short Day 100",v:91,t:"DAY 100 · This took 100 days.",o:"Esse não decolou: 91 views. Mostro aqui de propósito. Vou testar o que mudar nele antes de tirar conclusão."}
+  ];
+
+  // Módulos do ensino. liberado:true quando você publicar o módulo
+  const MODULOS=[
+    {t:"Nicho e personagem",liberado:false,o:"Como escolher o tema e criar um personagem que se repete nos vídeos.",l:["Prompt pronto pra criar o seu personagem","Checklist pra escolher o nicho (comédia, futebol, curiosidades ou motivação, os 4 que eu testo)","Exemplo real de um dos meus canais"]},
+    {t:"Roteiro e gancho",liberado:false,o:"O que colocar nos primeiros segundos pra prender a pessoa.",l:["Os tipos de gancho que eu uso, com os quadros reais da galeria acima","Prompt pronto pra gerar vários ganchos de uma vez","Checklist do roteiro antes de animar"]},
+    {t:"Animação com IA",liberado:false,o:"Do pedido ao vídeo pronto, com o meu fluxo.",l:["Prompts específicos pra gerar cenas e personagens consistentes","Passo a passo completo do meu fluxo","Os erros que eu já cometi e como evitar"]},
+    {t:"Voz, legenda e acabamento",liberado:false,o:"O que deixa o vídeo com cara de pronto.",l:["Como eu coloco legenda e texto grande na tela","Prompt pra título e legenda","Checklist de revisão antes de postar"]},
+    {t:"Postar e manter a constância",liberado:false,o:"A parte que mais separa quem cresce de quem desiste.",l:["Rotina semanal pronta (a do plano de 90 dias desta página)","Como organizar mais de um canal sem se perder","Modelo de calendário de postagem"]},
+    {t:"Ler os números",liberado:false,o:"O que olhar no YouTube Studio, nas telas que eu mostro aqui.",l:["Como comparar um Short que foi bem com um que não foi","Quando insistir e quando mudar o formato","O registro de crescimento que eu uso nos meus canais"]},
+    {t:"O caminho até monetizar",liberado:false,o:"Os passos até o Programa de Parcerias do YouTube, explicados de forma simples.",l:["O que o YouTube exige (as regras mudam, então eu atualizo)","O que eu faço pra chegar lá nos 4 canais","Atualizações conforme as regras mudarem"]}
+  ];
+
+  // Quiz
+  const PERFIS={
+    comedia:{k:"duduprego",titulo:"Comédia animada",txt:"Você assiste humor e situações do dia a dia. O jeito mais direto é um personagem engraçado com a mesma família ou rotina em cada vídeo, como no Dudu Prego."},
+    futebol:{k:"vacilos",titulo:"Futebol animado",txt:"Você vive futebol. Lances e histórias reais contados em animação funcionam bem: o assunto já prende a atenção, como nos Vacilos Lendários."},
+    curiosidade:{k:"maiconteudo",titulo:"Curiosidades e histórias",txt:"Você gosta de aprender coisas e se surpreender. Perguntas e afirmações curiosas, com imagem forte, são o caminho, como no maiconteúdo."},
+    motivacao:{k:"artmindmoney",titulo:"Motivação e mindset",txt:"Você curte disciplina e superação. Séries numeradas com personagens simples funcionam e podem ser feitas até em outro idioma, como no Art Mind Money."}
+  };
+  const PERGUNTAS=[
+    {q:"Que tipo de vídeo você mais assiste?",o:[["Humor e situações do dia a dia","comedia"],["Futebol","futebol"],["Curiosidades e histórias","curiosidade"],["Motivação e mindset","motivacao"]]},
+    {q:"Quanto tempo por dia você tem pra isso?",o:[["Uns 15 minutos",3],["Uns 30 minutos",5],["1 hora ou mais",7]]}
+  ];
+
+  /* ================= FUNÇÕES ================= */
+  const $=id=>document.getElementById(id);
+  const fmt=n=>n.toLocaleString("pt-BR");
+  const reduz=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const dataBR=d=>d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric"});
+  const d0=new Date(CONFIG.dia0+"T12:00:00");
+  const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+
+  // datas
+  for(const e of document.querySelectorAll("[data-hoje]"))e.textContent=dataBR(d0);
+  for(const e of document.querySelectorAll("[data-d]")){const d=new Date(d0);d.setDate(d.getDate()+ +e.dataset.d);e.textContent=dataBR(d)}
+
+  // total de inscritos (do último registro)
+  const ultimo=REGISTROS[REGISTROS.length-1];
+  const total=Object.values(ultimo.inscritos).reduce((a,b)=>a+b,0);
+  $("totalInsc").textContent=fmt(total);$("totalInsc").dataset.n=total;
+
+  // oferta
+  if(CONFIG.linkCompra)$("cta").href=CONFIG.linkCompra;
+  if(CONFIG.preco){$("preco").textContent=CONFIG.preco;$("precoNota").textContent=CONFIG.precoNota||"Valor de fundador, enquanto os canais estão no começo."}
+  if(CONFIG.videoApresentacao){const w=$("apresenta"),c=el("div","cel"),t=el("div","tela"),v=document.createElement("video");
+    v.src=CONFIG.videoApresentacao;v.controls=true;v.playsInline=true;v.preload="metadata";v.setAttribute("aria-label","Vídeo de apresentação do Maicon");t.append(v);c.append(t);w.append(c);w.hidden=false}
+
+  // barras reutilizáveis
+  function barras(cont,lista,porCanal){
+    cont.textContent="";
+    const max=Math.max(...lista.map(x=>x.n));
+    for(const x of lista){
+      const li=el("div","barra");li.style.setProperty("--c",x.cor);
+      const rot=el("div","rot");rot.append(el("span",null,(porCanal?x.canal+" · ":"")+x.t),el("b",null,fmt(x.n)+(x.n===1?" view":" views")));
+      const tr=el("div","trilho"),f=el("div","fio");tr.append(f);li.append(rot,tr);cont.append(li);
+      const w=Math.max(1.5,x.n/max*100)+"%";
+      if(reduz)f.style.width=w;else requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.width=w}));
+    }
+  }
+
+  // painel dos canais
+  const abas=$("abasCanal"),painel=$("painel");
+  let videoAtual=null;
+  function mostraCanal(k){
+    const c=CANAIS[k];
+    painel.style.setProperty("--c",c.cor);
+    for(const a of abas.children)a.setAttribute("aria-selected",String(a.dataset.k===k));
+    painel.textContent="";
+    const corpo=el("div","corpo");
+    // celular
+    const cel=el("div","cel"),tela=el("div","tela"),v=document.createElement("video");
+    v.src=c.video;v.poster=c.poster;v.muted=true;v.loop=true;v.playsInline=true;v.preload="metadata";v.setAttribute("aria-label","Gravação de tela do canal "+c.nome);
+    const b=el("button","play");b.type="button";b.setAttribute("aria-label","Pausar ou tocar o vídeo");
+    const st=()=>{b.textContent=v.paused?"▶":"❚❚"};v.addEventListener("play",st);v.addEventListener("pause",st);st();
+    b.addEventListener("click",()=>{v.paused?v.play().catch(()=>{}):v.pause()});
+    tela.append(v,b);cel.append(tela);
+    // texto
+    const info=el("div");
+    const tag=el("span","tag",c.tag);
+    const h=el("h3",null,c.nome);
+    const a=el("a","arroba",c.arroba+" ↗");a.href=c.url;a.target="_blank";a.rel="noopener";
+    const desc=el("p","desc",c.desc);
+    const melhor=[...c.shorts].sort((x,y)=>y[1]-x[1])[0];
+    const dados=el("div","dados");
+    const d1=el("div"),n1=el("b",null,fmt(ultimo.inscritos[k]));d1.append(n1,el("span",null,"inscritos"));
+    const d2=el("div"),n2=el("b",null,fmt(melhor[1]));d2.append(n2,el("span",null,"views no melhor Short (\""+melhor[0]+"\")"));
+    dados.append(d1,d2);
+    const bl1=el("div","bloco");bl1.append(el("h4",null,"O que eu estou testando"),el("p",null,c.testo));
+    const bl2=el("div","bloco");bl2.append(el("h4",null,"O que já deu pra ver"));const ul=el("ul","lista");for(const t of c.aprendi)ul.append(el("li",null,t));bl2.append(ul);
+    const bl3=el("div","bloco");bl3.append(el("h4",null,"Views de cada Short"));const bb=el("div","barras");bl3.append(bb);
+    const link=el("a","btn peq sec","Abrir no YouTube ↗");link.href=c.url;link.target="_blank";link.rel="noopener";link.style.marginTop="20px";
+    info.append(tag,h,a,desc,dados,bl1,bl2,bl3,link);
+    corpo.append(cel,info);painel.append(corpo);
+    barras(bb,c.shorts.map(([t,n])=>({t,n,cor:c.cor})).sort((x,y)=>y.n-x.n),false);
+    videoAtual=v;
+    if(!reduz)v.play().catch(()=>{});
+  }
+  for(const [k,c] of Object.entries(CANAIS)){
+    const a=el("button","aba");a.type="button";a.role="tab";a.dataset.k=k;a.style.setProperty("--c",c.cor);
+    a.append(el("i"),document.createTextNode(c.nome));a.addEventListener("click",()=>mostraCanal(k));abas.append(a);
+  }
+  mostraCanal("maiconteudo");
+  // pausa o vídeo do painel quando sai da tela
+  if("IntersectionObserver"in window&&!reduz){
+    new IntersectionObserver(es=>{for(const e of es){if(!videoAtual)continue;if(e.isIntersecting)videoAtual.play().catch(()=>{});else videoAtual.pause()}},{threshold:.35}).observe(painel);
+  }
+
+  // ranking geral
+  const todos=Object.values(CANAIS).flatMap(c=>c.shorts.map(([t,n])=>({canal:c.nome,cor:c.cor,t,n}))).sort((a,b)=>b.n-a.n);
+  barras($("rank"),todos,true);
+  const canaisLista=Object.values(CANAIS);
+  $("a1").textContent=canaisLista.filter(c=>Math.max(...c.shorts.map(s=>s[1]))>=1000).length+" de "+canaisLista.length;
+
+  // galeria de ganchos
+  const gal=$("galeria"),det=$("detalhe");
+  function mostraGancho(i){
+    const g=GANCHOS[i],c=CANAIS[g.k];
+    for(const b of gal.children)b.setAttribute("aria-pressed",String(+b.dataset.i===i));
+    det.style.setProperty("--c",c.cor);det.textContent="";
+    det.append(el("span","vw2",c.nome+" · "+fmt(g.v)+(g.v===1?" view":" views")),el("b",null,g.t),el("p",null,g.o));
+  }
+  GANCHOS.forEach((g,i)=>{
+    const c=CANAIS[g.k];
+    const b=el("button","g");b.type="button";b.dataset.i=i;b.style.setProperty("--c",c.cor);b.setAttribute("aria-pressed","false");
+    const cel=el("div","cel"),t=el("div","tela"),im=document.createElement("img");im.src=g.img;im.alt=g.alt;im.loading="lazy";im.width=360;im.height=710;
+    t.append(im);cel.append(t);b.append(cel,el("span","vw",fmt(g.v)+(g.v===1?" view":" views")),el("span","cn",c.nome));
+    b.addEventListener("click",()=>mostraGancho(i));gal.append(b);
+  });
+  mostraGancho(0);
+
+  // quiz + plano de 90 dias
+  const quiz=$("quizBox");
+  const resp={};
+  function pergunta(i){
+    quiz.textContent="";
+    const pg=el("div","pg");PERGUNTAS.forEach((_,j)=>pg.append(el("i",j<=i?"on":"")));
+    quiz.append(pg,el("h3",null,PERGUNTAS[i].q));
+    const ops=el("div","opcoes");
+    for(const [t,v] of PERGUNTAS[i].o){const b=el("button","op",t);b.type="button";b.addEventListener("click",()=>{resp[i]=v;i+1<PERGUNTAS.length?pergunta(i+1):resultado()});ops.append(b)}
+    quiz.append(ops);
+  }
+  function resultado(){
+    const p=PERFIS[resp[0]],c=CANAIS[p.k];let ritmo=resp[1];
+    quiz.textContent="";
+    const r=el("div","resultado");r.style.setProperty("--c",c.cor);
+    r.append(el("span","tag","Seu perfil"),el("h3",null,p.titulo),el("p","desc",p.txt));
+    const ex=el("p","nota","Olha como esse formato está indo no meu canal: "+c.nome+", "+fmt(ultimo.inscritos[p.k])+" inscritos, melhor Short com "+fmt(Math.max(...c.shorts.map(s=>s[1])))+" views.");ex.style.marginTop="10px";r.append(ex);
+    const plano=el("div","plano");
+    const lab=el("label"),sp=el("span",null,"Quantos vídeos por semana você aguenta?"),bv=el("b");lab.append(sp,bv);lab.htmlFor="rg";
+    const rg=document.createElement("input");rg.type="range";rg.id="rg";rg.min=1;rg.max=14;rg.value=ritmo;
+    const marcos=el("div","marcos");
+    const ate=dias=>Math.round(+rg.value*dias/7);
+    const pinta=()=>{bv.textContent=rg.value+" por semana";marcos.textContent="";
+      for(const [d,txt] of [[30,"Olhe qual teve mais views e o que ele tem de diferente."],[60,"Repita o que funcionou e troque o que não funcionou."],[90,"Compare o Dia 90 com o Dia 0 do seu canal."]]){
+        const m=el("div","m3");m.append(el("b",null,ate(d)),el("span",null,"vídeos até o Dia "+d+". "+txt));marcos.append(m)}};
+    rg.addEventListener("input",pinta);pinta();
+    plano.append(lab,rg,marcos,el("p","nota","Número de vídeos é só conta de constância, não promessa de resultado. Quem posta mais aprende mais rápido o que funciona."));
+    plano.lastChild.style.marginTop="12px";
+    const cta=el("a","btn","Quero fazer isso com a turma");cta.href="#entrar";cta.style.marginTop="18px";
+    const refaz=el("button","refaz","Refazer o quiz");refaz.type="button";refaz.addEventListener("click",()=>pergunta(0));
+    const linha=el("div");linha.append(cta,el("br"),refaz);
+    quiz.append(r,plano,linha);
+  }
+  pergunta(0);
+
+  // registro de crescimento
+  const tab=$("tab");
+  const nomes=Object.keys(CANAIS);
+  function sparkline(k){
+    const pts=REGISTROS.map(r=>r.inscritos[k]);if(pts.length<2)return null;
+    const mx=Math.max(...pts),mn=Math.min(...pts),w=110,h=34;
+    const xy=pts.map((v,i)=>[i/(pts.length-1)*(w-6)+3,h-4-(mx===mn?.5:(v-mn)/(mx-mn))*(h-8)]);
+    const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox","0 0 "+w+" "+h);s.setAttribute("class","spark");s.setAttribute("aria-hidden","true");
+    const pl=document.createElementNS(s.namespaceURI,"polyline");pl.setAttribute("points",xy.map(p=>p.join(",")).join(" "));pl.setAttribute("fill","none");pl.setAttribute("stroke",CANAIS[k].cor.startsWith("var(")?getComputedStyle(document.documentElement).getPropertyValue(CANAIS[k].cor.slice(4,-1)).trim():CANAIS[k].cor);pl.setAttribute("stroke-width","3");pl.setAttribute("stroke-linecap","round");
+    s.append(pl);return s;
+  }
+  {
+    const thead=document.createElement("thead"),tr=document.createElement("tr");
+    tr.append(el("th",null,"Canal"));
+    REGISTROS.forEach((r,i)=>tr.append(el("th",null,(i===0?"Dia 0 · ":"")+dataBR(new Date(r.data+"T12:00:00")))));
+    for(const d of [30,60,90]){const x=new Date(d0);x.setDate(x.getDate()+d);tr.append(el("th",null,"Dia "+d+" · "+dataBR(x)))}
+    tr.append(el("th",null,"Evolução"));thead.append(tr);tab.append(thead);
+    const tb=document.createElement("tbody");
+    for(const k of nomes){
+      const r=document.createElement("tr"),c=el("td");const pt=el("span","pt");pt.style.setProperty("--c",CANAIS[k].cor);c.append(pt,document.createTextNode(CANAIS[k].nome));r.append(c);
+      for(const reg of REGISTROS)r.append(el("td","n",fmt(reg.inscritos[k])));
+      for(let i=0;i<3;i++)r.append(el("td","vazio","—"));
+      const sp=el("td");const s=sparkline(k);if(s)sp.append(s);else{sp.className="vazio";sp.textContent="aguardando o Dia 30"}r.append(sp);
+      tb.append(r);
+    }
+    const rt=document.createElement("tr");rt.append(el("td",null,"Total"));
+    for(const reg of REGISTROS)rt.append(el("td","n",fmt(Object.values(reg.inscritos).reduce((a,b)=>a+b,0))));
+    for(let i=0;i<3;i++)rt.append(el("td","vazio","—"));rt.append(el("td"));
+    tb.append(rt);tab.append(tb);
+  }
+
+  // módulos
+  const mods=$("mods");
+  MODULOS.forEach((m,i)=>{
+    const d=document.createElement("details"),s=document.createElement("summary");
+    s.append(el("span","n",i+1),el("span","t",m.t),el("span","st"+(m.liberado?" ok":""),m.liberado?"Liberado":"Em construção"));
+    const ul=el("ul","lista");for(const x of m.l)ul.append(el("li",null,x));
+    d.append(s,el("p","o",m.o),el("p","o","Você leva:"),ul);mods.append(d);
+  });
+  {const n=MODULOS.filter(m=>m.liberado).length;
+   $("medidor").append(document.createTextNode("Módulos liberados: "),el("b",null,n+" de "+MODULOS.length),document.createTextNode(n===0?" · estou gravando, e a turma fundadora recebe primeiro":""))}
+
+  // números contando
+  const conta=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;const x=e.target;conta.unobserve(x);
+    if(reduz)continue;const n=+x.dataset.n,fim=x.textContent,t0=performance.now();
+    const passo=t=>{const k=Math.min(1,(t-t0)/1200);x.textContent=k<1?fmt(Math.round(n*(1-(1-k)**3))):fim;if(k<1)requestAnimationFrame(passo)};requestAnimationFrame(passo)}},{threshold:.6});
+  for(const x of document.querySelectorAll("[data-n]"))conta.observe(x);
+
+  // progresso do tour (secções que a pessoa já viu)
+  const secs=[...document.querySelectorAll("[data-tour]")].filter(s=>+s.dataset.tour>0),vistas=new Set();
+  const atualiza=()=>{$("tourTxt").textContent="Tour "+vistas.size+"/"+secs.length;$("tourFio").style.width=(vistas.size/secs.length*100)+"%"};
+  atualiza();
+  if("IntersectionObserver"in window){
+    // conta como "visto" se 25% da seção apareceu OU se ela ocupa boa parte da tela (seções altas no celular)
+    const ob=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&(e.intersectionRatio>=.25||e.intersectionRect.height>=innerHeight*.4)){vistas.add(e.target.id);atualiza()}},{threshold:[0,.1,.25,.5]});
+    secs.forEach(s=>ob.observe(s));
+  }
+
+  // barra fixa no celular
+  const fixa=$("fixa"),hero=document.querySelector(".hero"),oferta=$("entrar");
+  const ajusta=()=>{const r=hero.getBoundingClientRect(),o=oferta.getBoundingClientRect();fixa.classList.toggle("ver",r.bottom<0&&!(o.top<innerHeight*.8&&o.bottom>0))};
+  addEventListener("scroll",ajusta,{passive:true});ajusta();
+}
+</script>
+</body>
+</html>
